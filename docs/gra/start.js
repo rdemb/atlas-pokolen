@@ -51,7 +51,7 @@ async function launch() {
     const install=navigator.serviceWorker.register('./offline.js').then(()=>navigator.serviceWorker.ready).catch(()=>null);
     await Promise.race([install,new Promise(resolve=>setTimeout(resolve,2400))]);
   }
-  const manifest=await (await fetch('paczka.json?v=11',{cache:'no-cache'})).json();
+  const manifest=await (await fetch('paczka.json?v=12',{cache:'no-cache'})).json();
   let city=0,wasm=0;
   function show() {
     const pct=Math.min(99,Math.floor(100*(city+wasm)/(manifest.total+manifest.wasm)));
@@ -81,7 +81,7 @@ launch().catch(error=>{
   console.error(error);
   el('info').textContent=error instanceof Error && !/^(?:Failed|Network|Load|Out of|WebAssembly)/.test(error.message)
     ? error.message : 'Nie udało się otworzyć miasta. Sprawdź sieć i wolną pamięć urządzenia.';
-  el('help').textContent='Pierwsze wejście wymaga pobrania około 220 MB. Zamknij zbędne karty lub spróbuj w innej przeglądarce z WebGL 2.';
+  el('help').textContent='Pierwsze wejście wymaga pobrania około 225 MB. Zamknij zbędne karty lub spróbuj w innej przeglądarce z WebGL 2.';
   if(!navigator.onLine) {
     el('info').textContent='W tym urządzeniu brakuje części gry do uruchomienia offline.';
     el('help').textContent='Połącz się z siecią i otwórz grę ponownie pod tym samym adresem. Zachowaj dane witryny, żeby nie stracić postępów.';

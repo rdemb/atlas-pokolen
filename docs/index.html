@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas Pokoleń — Mirsk. Drugi liść</title>
+<title>Atlas Pokoleń — Mirsk, 1884–1909</title>
 <meta name="theme-color" content="#12251f">
-<meta name="description" content="Gra historyczna 3D z Dolnego Śląska. Wróć do Mirska z lat 1884 i 1909, zobacz prototyp i wybierz, komu powierzysz rodzinny wzór.">
-<meta property="og:title" content="Atlas Pokoleń · Drugi liść">
+<meta name="description" content="Gra historyczna 3D z Dolnego Śląska. Wyślij przesyłkę pierwszym pociągiem z Mirska i po 25 latach odkryj, kto pamięta twój znak.">
+<meta property="og:title" content="Atlas Pokoleń · Na powrotny">
 <meta property="og:description" content="Mirsk, 1884 i 1909. Poznaj historię dwóch pokoleń i zobacz, jak powstaje gra.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <link rel="icon" href="znak.svg" type="image/svg+xml">
 <link rel="preload" href="media/noto-serif.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styl.css?v=9">
-<script src="strona.js?v=7" defer></script>
+<link rel="stylesheet" href="styl.css?v=10">
+<script src="strona.js?v=84" defer></script>
 </head>
 <body>
 <a href="#rozdzial" class="skip">Przejdź do opowieści</a>
 <header id="poczatek">
  <div class="page bar">
   <a class="brand" href="#poczatek"><img src="znak.svg" width="38" height="38" alt="">Atlas Pokoleń</a>
-  <nav aria-label="Spis treści"><a href="#rozdzial">Opowieść</a><a href="#galeria">Kadry z gry</a><a href="#projekt">O projekcie</a></nav>
+  <nav aria-label="Spis treści"><a href="#rozdzial">Opowieść</a><a href="#ulice">Miasto</a><a href="#galeria">Kadry z gry</a><a href="#projekt">O projekcie</a></nav>
   <a class="git" href="https://github.com/rdemb/atlas-pokolen">GitHub <span class="arrow" aria-hidden="true"></span></a>
  </div>
 </header>
@@ -29,41 +29,48 @@
   <img class="sky" src="media/ratusz.webp" width="1152" height="648" fetchpriority="high" alt="Rynek Mirska w prototypie gry. Jesienne słońce oświetla wieżę ratuszową i stragany.">
   <video id="panorama" class="sky" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-src="media/mirsk.mp4"></video>
   <div class="page front">
-   <div class="kicker"><b></b>Dolny Śląsk &nbsp; / &nbsp; 1884 – 1909</div>
+   <div class="kicker"><b></b>Mirsk &nbsp; / &nbsp; Dolny Śląsk &nbsp; / &nbsp; 1884 – 1909</div>
    <h1 id="nazwa"><span>Atlas</span><br><span>Pokoleń</span></h1>
-   <p>Matka prosi cię o ukrycie wzoru na tkaninie. Po&nbsp;dwudziestu pięciu latach wracasz do Mirska, żeby odkryć, kto go stworzył.</p>
+   <p>Do Mirska przyjeżdża pierwszy pociąg. Wyślij nim coś od siebie. Za&nbsp;25&nbsp;lat ktoś wysiądzie tu właśnie z&nbsp;twojego powodu.</p>
    <div class="actions"><a class="primary" href="gra/"><i aria-hidden="true"></i>Zagraj w Mirsku</a><a class="sub" id="open" href="media/ida.mp4">Obejrzyj scenę <span class="arrow" aria-hidden="true"></span></a></div>
-   <div class="size">Testy 0.8.3 · WebGL 2 · ok. 220 MB przy pierwszym wejściu</div>
+   <div class="size">Testy 0.8.4 · WebGL 2 · ok. 225 MB przy pierwszym wejściu</div>
   </div>
-  <div class="page caption"><span>Rozdział I &nbsp; · &nbsp; Mirsk</span><div class="sequence"><span>Mirsk &nbsp; / &nbsp; 1909</span><div class="timeline" aria-hidden="true"><div id="timebar"></div></div><button hidden id="motion" aria-label="Włącz animację rynku" title="Włącz animację rynku" aria-controls="panorama"><span aria-hidden="true"></span></button></div></div>
+  <div class="page caption"><span><a href="#rozdzial">↓ &nbsp; Na powrotny</a></span><div class="sequence"><span>Mirsk &nbsp; / &nbsp; 1909</span><div class="timeline" aria-hidden="true"><div id="timebar"></div></div><button hidden id="motion" aria-label="Włącz animację rynku" title="Włącz animację rynku" aria-controls="panorama"><span aria-hidden="true"></span></button></div></div>
  </section>
- <section id="rozdzial" class="page scene block" aria-labelledby="tytul">
-  <div class="story">
-   <div class="kicker"><b></b>1 listopada 1884</div>
-   <h2 id="tytul">Drugi liść</h2>
-   <p>Masz dziewięć lat. Z ulicy ktoś woła, że przyjechał pociąg z Gryfowa. Matka nawet nie podnosi głowy znad krosna. Wsuwa ci w rękę skrawek adamaszku. Drugiemu liściowi brakuje trzech ząbków. Wczoraj utknął tam twój guzik.</p>
-   <blockquote>„Schowaj nasz wzór, zanim wrócę.”</blockquote>
-   <fieldset id="nici" hidden><legend>Jaką nicią oznaczysz uszkodzony liść?</legend>
-    <div class="swatches">
-     <button data-thread="indigo" aria-pressed="true"><i></i>Indygo</button>
-     <button data-thread="madder" aria-pressed="false"><i></i>Marzana</button>
-     <button data-thread="flax" aria-pressed="false"><i></i>Len</button>
-    </div>
-   </fieldset>
-   <fieldset id="wybor" hidden><legend>Komu powierzysz tkaninę?</legend>
-    <div class="choices"><button data-choice="frieda" aria-pressed="false">Ciotce Friedzie</button><button data-choice="kupiec" aria-pressed="false">Kupcowi</button></div>
-   </fieldset>
-   <div id="skutek" role="status" aria-live="polite">
-    <svg id="motif" hidden viewBox="0 0 170 62" fill="none" aria-hidden="true">
-     <path stroke="currentColor" stroke-width="1.7" d="M1 54C36 53 73 47 99 30S135 11 163 6M66 45C80 10 92 5 163 6Q134 41 110 43L105 40L99 45L93 42Q81 46 66 45ZM80 38Q85 22 107 11M96 31L114 13M104 27L131 11M83 39Q108 35 126 36M105 28L138 24"/>
-     <path id="stitch" stroke="var(--yarn)" stroke-width="3" stroke-linecap="round" pathLength="1" d="M81 47L91 41 94 49 99 42 104 48 110 40 114 45 127 36"/>
-    </svg>
-    <strong>Jesień 1909</strong><p id="slad">Wracasz sprzedać ostatnie krosno po matce. W belce znajdujesz kartkę z prośbą o zachowanie dwóch nazwisk.</p>
+ <section id="rozdzial" class="page departure" aria-labelledby="tytul">
+  <article>
+   <div class="kicker"><b></b>1 listopada 1884 &nbsp; / &nbsp; Rynek</div>
+   <h2 id="tytul">Na powrotny</h2>
+   <p>Słychać jeszcze orkiestrę. Woźnica odstawia kosz na bruk i z miną urzędnika robi ostatni spis towarów.</p>
+   <blockquote>„Pół miasta witało pociąg, a na powrotny mam jedną cebulę. I&nbsp;to moją. Co dorzucisz?”</blockquote>
+   <div class="waybill" hidden>
+    <fieldset><legend>01 &nbsp; Co wysyłasz do Gryfowa?</legend>
+     <div class="goods"><button type="button" aria-pressed="true" data-good="0">Chleb</button><button type="button" aria-pressed="false" data-good="1">Adamaszek</button><button type="button" aria-pressed="false" data-good="2">Len</button></div>
+    </fieldset>
+    <fieldset><legend>02 &nbsp; Zostaw swój znak</legend>
+     <div class="seals"><button type="button" data-seal="0" aria-label="Gwiazda" title="Gwiazda" aria-pressed="true"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 4 25 16 38 16 28 24 32 37 21 29 10 37 14 24 4 16 17 16 Z"/></svg></button><button type="button" data-seal="1" aria-label="Koło" title="Koło" aria-pressed="false"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 6a15 15 0 1 1 0 30a15 15 0 1 1 0-30"/></svg></button><button type="button" data-seal="2" aria-label="Jodła" title="Jodła" aria-pressed="false"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 37V5L7 31H35L21 5"/></svg></button><button type="button" data-seal="3" aria-label="Fala" title="Fala" aria-pressed="false"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 21Q9 2 15 21T27 21T39 21"/></svg></button><button type="button" data-seal="4" aria-label="Góry" title="Góry" aria-pressed="false"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 32 16 8 23 22 29 14 39 32Z"/></svg></button><button type="button" data-seal="5" aria-label="Serce" title="Serce" aria-pressed="false"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 36 7 22C-4 8 14 1 21 13C28 1 46 8 35 22Z"/></svg></button></div>
+    </fieldset>
    </div>
-   <small id="hint" hidden>To interaktywna scena na stronie. Jej wybory nie zmieniają zapisu w grze.</small>
+   <noscript><a class="primary" href="gra/">Otwórz grę</a></noscript>
+  </article>
+  <div class="dispatch">
+   <figure><img src="media/mirsk84/woz.webp" width="1440" height="810" loading="lazy" alt="Wóz z beczką na drodze w stronę Kwisy w grze Atlas Pokoleń."></figure>
+   <div class="ticket">
+    <div class="kicker">Mirsk &nbsp; → &nbsp; Gryfów <span>1 XI 1884</span></div>
+    <div id="manifest" aria-live="polite" aria-atomic="true">
+     <strong id="parcel">Przesyłka z Mirska</strong>
+     <p id="slad">Twój wybór wróci jesienią 1909 roku, kiedy otworzy się linia do uzdrowiska.</p>
+    </div>
+    <a class="primary" id="send" href="gra/"><i aria-hidden="true"></i>Rozpocznij opowieść</a>
+    <small>Wybór trafi do nowej kampanii. Wcześniejszy zapis pozostanie bez zmian.</small>
+   </div>
   </div>
-  <figure><img src="media/targ.webp" loading="lazy" width="1440" height="810" alt="Kwiaciarka Ida przed straganem wśród kamienic i żółtych liści."><figcaption><span>Rynek w Mirsku</span> <span>Scena z 1909 r.</span></figcaption></figure>
  </section>
+ <section class="century" aria-label="Historia Mirska"><div class="page chronology">
+  <div><time>1884</time><h3>Przyjazd z Gryfowa</h3><p>1 listopada otwiera się linia do Mirska. W mieście działały już tkalnie adamaszku. Miejscowe pieczywo chwalono nawet w słowniku geograficznym.</p></div>
+  <div><time>1897</time><h3>Kwisa wzbiera</h3><p>Według Feliksa Chojnackiego lipcowa powódź uszkodziła przeprawy i porwała zapasy lnu. W izbie nad sklepem możesz przeczytać, jak tę noc zapamiętała jedna z bohaterek gry.</p></div>
+  <div><time>1909</time><h3>Pociągi do wód</h3><p>Jesienią rusza połączenie z Bad Flinsberg, dzisiejszym Świeradowem-Zdrojem. Czy ci, którzy do tej pory przesiadali się tu na wozy, wciąż będą robić zakupy na rynku?</p></div>
+ </div></section>
  <section class="page ride" id="ulice" aria-labelledby="spacer">
   <figure>
    <img id="kwisa" src="media/aleja81.webp" loading="lazy" width="1440" height="810" alt="Jesienna aleja przy Kwisie. Wzdłuż drogi ciągnie się szpaler drzew i drewniana poręcz.">
@@ -79,11 +86,18 @@
    <div class="kicker"><b></b>Spacer po Mirsku &nbsp; / &nbsp; 36 miejsc</div>
    <h2 id="spacer">Płótno dla piekarki</h2>
    <p>Oskar miał przynieść płótno, zanim piekarka wyjmie chleb z pieca. Na placu przed dworcem został po nim tylko woźnica z osobliwą historią.</p>
-   <p>Otwórz mapę klawiszem M i ruszaj nad Kwisę. Gdy zacznie padać, uważaj na śliski bruk. Od tego, czy dostarczysz suche płótno, zależy, ile bułek dostaniesz od Miny.</p>
-   <p>Zmień pogodę klawiszem B lub dotknij jej nazwy. Na mapie wybierz „Zapisz i wyjdź”. Gdy wrócisz, możesz podjąć wędrówkę w tym samym miejscu.</p>
-   <p>Rozpoznasz miasto bez mapy? W spacerze wybierz „Poznajesz Mirsk?” lub naciśnij V. Możesz też <a href="porownanie.html" style="color:#edc47f;text-decoration:underline">porównać osiem widoków i obejrzeć katalog 42 fasad</a> bez pobierania gry.</p>
+   <p>Otwórz mapę klawiszem M i ruszaj nad Kwisę. Od tego, czy dostarczysz suche płótno, zależy, ile bułek dostaniesz od Miny. Po deszczu bruk robi się śliski, a w Młynówce wzbiera woda.</p>
+   <p>Chcesz ruszyć wozem? Wybierz „Ostatnią przesyłkę” (F). Jedź z pomocnikiem albo poproś drugą osobę przy tym samym ekranie, żeby przytrzymała beczkę na zakręcie.</p>
+   <p>Rozpoznasz miasto bez mapy? W spacerze wybierz „Poznajesz Mirsk?” lub naciśnij V. Możesz też <a href="porownanie.html" style="color:var(--ochre);text-decoration:underline">porównać 12 ujęć i obejrzeć katalog 42 fasad</a> bez pobierania gry.</p>
    <a class="primary" href="gra/?przygoda=miasto"><i aria-hidden="true"></i>Spaceruj po Mirsku</a>
-   <small>Próba dla jednej osoby. Współczesny plan miasta z interpretacją dawnych widoków. Postęp spaceru zapisuje się osobno na tym urządzeniu.</small>
+   <small>Współczesny plan miasta z interpretacją dawnych widoków. Postęp spaceru zapisuje się na tym urządzeniu.</small>
+   <details><summary>Co jeszcze znajdziesz po drodze?</summary>
+    <p><strong>Ślad wody (H).</strong> Karl pisze z Berlina. Chciałby usłyszeć, jak brzmi ranek w Mirsku. Przejdź od browaru przez dawną Gerbergasse do fontanny nad Kwisą. Wybierz, co odpisać.</p>
+    <p><strong>List i kronika (K).</strong> Po wysłaniu kartki wróć do spaceru. W opowieści „Dwa końce listu” znajdź brakującą część wiadomości. W kronice zdecyduj, jak zapamiętamy pożegnanie na dworcu.</p>
+    <p><strong>Drzewo dla wnuków (J).</strong> Posadź drzewo w 1884 roku. Wróć po 25 latach i rozsądź spór o miejsce w jego cieniu.</p>
+    <p><strong>Ostatnia przesyłka (F).</strong> Klawisze W i S zmieniają tempo, a strzałki w lewo i w prawo stabilizują beczkę. T przełącza między pomocnikiem a duetem. Wybierz dostawę na targ rzemieślników (1) albo ratowanie zapasów (2). Uszkodzenia ładunku wpłyną na wynik.</p>
+    <p>Zmień pogodę klawiszem B lub dotknij jej nazwy. Na mapie wybierz „Zapisz i wyjdź”. Gdy wrócisz, możesz podjąć wędrówkę w tym samym miejscu.</p>
+   </details>
   </div>
  </section>
  <section class="page ride" id="w-siodle" aria-labelledby="trasa">
@@ -94,14 +108,24 @@
   <div>
    <div class="kicker"><b></b>W siodle &nbsp; / &nbsp; 1909</div>
    <h2 id="trasa">List bez adresu</h2>
-   <p>W dniu otwarcia kolei na rynku zgubił się czteroletni chłopiec. Po latach jego syn przynosi kopertę z rysunkiem liścia. Kto wtedy odnalazł dziecko?</p>
+   <p>Syn krawca wręcza ci list bez adresu. Do koperty przypiął kieszeń skrojoną na ukos. Kto ją wymyślił i co ma z tym wspólnego pierwszy pociąg z Gryfowa?</p>
    <p>Dosiądź Róży. Odszukaj Friedę albo zajrzyj do księgi kupca. Gdy na bruku zrobi się tłoczno, możesz zsiąść i dokończyć drogę pieszo.</p>
    <a class="primary" href="gra/?przygoda=list"><i aria-hidden="true"></i>Wyrusz w siodle</a>
    <small>Próba dla jednej osoby, bez zmian w zapisie. W kampanii odblokujesz ją po pierwszym rozdziale.</small>
   </div>
  </section>
  <section class="dark" id="galeria" aria-labelledby="kadry"><div class="page block">
-  <div class="kicker"><b></b>Pracownia gry &nbsp; / &nbsp; 0.6.1</div>
+  <div class="kicker"><b></b>Wspólny rynek &nbsp; / &nbsp; Test online</div>
+  <h2>Pierwsze zamówienie</h2>
+  <p class="lead">Gospoda przy drodze do wód czeka na dostawę. Dołącz do innych mieszkańców przy grządce lnu. Z każdym zbiorem na kramie pojawiają się motki, płótno, wreszcie gotowa paczka.</p>
+  <p class="lead">W menu gry wybierz „Wspólny rynek”, potem „Dołącz”. L wskazuje grządkę, V pozwala siać, podlewać lub zbierać. Na telefonie zajrzyj do menu „Więcej”. Zbiory są wspólne do restartu serwera. Twoja przesyłka z 1884 roku należy do osobnej kampanii.</p>
+  <div class="frames newshots">
+   <a class="shot" href="media/mirsk84/fontanna-b.webp"><img src="media/mirsk84/fontanna-b.webp" alt="Fontanna na tle zakrzywionej pierzei przy Głowackiego." loading="lazy" width="1440" height="810"><span>Przy promenadzie</span></a>
+   <a class="shot" href="media/mirsk84/deszcz.webp"><img src="media/mirsk84/deszcz.webp" alt="Po deszczu lśni bruk przy Młynówce na dawnej Gerbergasse." loading="lazy" width="1440" height="810"><span>Po deszczu</span></a>
+   <a class="shot" href="media/mirsk84/browar-b.webp"><img src="media/mirsk84/browar-b.webp" alt="Widok ku dawnej warzelni przy ulicy Zdrojowej." loading="lazy" width="1440" height="810"><span>Przed browarem</span></a>
+  </div>
+  <a class="sub townlink" href="porownanie.html">Zobacz, jak zmienił się Mirsk w 12 kadrach <span class="arrow" aria-hidden="true"></span></a>
+  <div class="kicker"><b></b>Archiwum gry &nbsp; / &nbsp; 0.6.1</div>
   <h2 id="kadry">Ludzie z rynku</h2>
   <p class="lead">Wybierz kadr, żeby obejrzeć go z bliska. Wszystkie ujęcia pochodzą z prototypu w Godocie.</p>
   <div class="frames">
@@ -125,10 +149,13 @@
   <div><div class="kicker"><b></b>Historia i fikcja</div>
    <h2 id="badania">Co wiemy o Mirsku?</h2>
    <p>1 listopada 1884 roku do Mirska dotarła kolej. W lokalnym opracowaniu Feliksa Chojnackiego znajdziemy też informację o montażu lamp na rynku w 1896 roku. W grze latarnie pojawiają się w późniejszej epoce.</p>
-   <p>Rodzina tkaczek, wzór liści, losy chłopca z „Listu bez adresu” i rozmowy z mieszkańcami to fikcja. Widok straganów, kolor elewacji i rozmieszczenie latarni są naszą interpretacją. Szukamy datowanych planów i fotografii, które pomogą ją zweryfikować.</p>
+   <p>W latach 1884 i 1909 Mirsk nosił nazwę Friedeberg am Queis. Ludzie, nadane przez nich przesyłki, gospoda i jej zamówienia są fikcją. Wygląd dawnej Burgstraße, dzisiejszej Głowackiego, to interpretacja. Znamy widok fontanny, lecz jej położenie i obecność w 1909 roku pozostają niepewne. Szukamy datowanych planów i fotografii, które pomogą ją zweryfikować.</p>
    <details><summary>Źródła historyczne</summary>
    <ul><li><a href="https://www.atlaskolejowy.net/pl/dolnoslaskie/?id=baza&amp;poz=801">Atlas Kolejowy Polski, stacja Mirsk</a></li>
+    <li><a href="https://dir.icm.edu.pl/pl/Slownik_geograficzny/Tom_II/408">„Słownik geograficzny Królestwa Polskiego”, t. II, 1881, s. 408–409</a></li>
+    <li><a href="https://mirsk.eu/z-p-l-skarbkow/">Przędzalnia lnu w Skarbkowie</a></li>
     <li><a href="https://mirsk.eu/jak-to-w-mirsku-z-kolejami-bywalo/">Feliks Chojnacki, „Jak to w Mirsku z kolejami bywało”</a></li>
+    <li>Feliks Chojnacki o <a href="https://mirsk.eu/co-bylo-a-nie-jest-5/">browarze przy Zdrojowej</a>, <a href="https://mirsk.eu/co-bylo-a-nie-jest-6/">Młynówce</a>, <a href="https://mirsk.eu/co-bylo-a-nie-jest-15/">Burgstraße</a> i <a href="https://mirsk.eu/co-bylo-a-nie-jest-11/">fontannie przy moście</a></li>
     <li><a href="https://mirsk.eu/burmistrz-przelomu-wiekow/">Feliks Chojnacki, „Burmistrz przełomu wieków”</a></li></ul></details>
   </div>
   <aside><img src="znak.svg" width="44" height="44" alt=""><h3>Jak powstaje gra?</h3>
@@ -136,7 +163,7 @@
   <p><strong>Trwają otwarte testy.</strong> Zwiedź rynek samodzielnie lub spotkaj się z innymi graczami. Pierwsze uruchomienie wymaga WebGL 2, wolnej pamięci i stabilnego połączenia.</p>
   <a class="primary" href="gra/">Zagraj w przeglądarce <span aria-hidden="true">→</span></a>
   <details><summary>Jak zacząć?</summary>
-  <p>Kliknij „Stwórz postać” lub wciśnij Enter. Wybierz imię, zajęcie, strój i kolor. U otwiera spacer po mieście, M pokazuje mapę, a E rozpoczyna rozmowę w pobliżu jednego z czworga bohaterów. Klawisz P otwiera spacer po rynku w 1909 roku. Poruszaj się przez WASD, rozmawiaj przez C. Kliknij w obraz, żeby rozglądać się myszą, albo użyj strzałek. Na telefonie obróć ekran i użyj przycisków dotykowych.</p>
+  <p>Kliknij „Stwórz postać” lub wciśnij Enter. Wybierz imię, zajęcie, strój i kolor. W prologu wybierz towar i znak. Potwierdź nadanie przesyłki. U otwiera spacer po mieście, M pokazuje mapę, a E rozpoczyna rozmowę w pobliżu jednego z czworga bohaterów. Klawisz P otwiera spacer po rynku w 1909 roku. Poruszaj się przez WASD, rozmawiaj przez C. Kliknij w obraz, żeby rozglądać się myszą, albo użyj strzałek. Na telefonie obróć ekran i użyj przycisków dotykowych.</p>
   <p>W trybie online wybierz „Wspólny rynek” albo O, potem „Dołącz”. Enter otwiera czat. Klawisze 1, 2 i 3 zapraszają na kawę, piwo lub herbatę. M wycisza czat, Esc wraca do menu.</p></details>
   <details id="kopia" hidden><summary>Kopia spaceru i przenoszenie między urządzeniami</summary>
    <p>Zakończ spacer przez „Zapisz i wyjdź” i zamknij kartę z grą. Plik zawiera tylko postęp spaceru po Mirsku. Historia rodziny i konna przygoda mają oddzielne zapisy.</p>

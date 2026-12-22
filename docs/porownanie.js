@@ -3,6 +3,8 @@ const byId=id=>document.getElementById(id);
 const article=n=>'https://mirsk.eu/co-bylo-a-nie-jest-'+n+'/';
 const market='https://mirsk.eu/rynek/';
 const kolej='https://mirsk.eu/jak-to-w-mirsku-z-kolejami-bywalo/';
+const previous={folder:'mirsk83',from:'0.8.2',to:'0.8.3'};
+const current={folder:'mirsk84',from:'0.8.3',to:'0.8.4'};
 const shots=[
  ['zachod','Rynek zachodni','Zachodnia pierzeja','Od lewej poszukaj wąskiego domu ze schodkowym szczytem. Za nim jest kamienica z bramą po prawej i szerszy zajazd z przejazdem po lewej.','Opis jednej karty mówi o wschodzie. Podpis „Westseite” na drugiej oraz kolejność zajazdu i hotelu przemawiają za zachodem. Tak ustawiliśmy je w modelu.',['Karta z opisem',article(19)],['Westseite',article(22)]],
  ['dworzec','Dworzec','Od strony placu Dworcowego','Wysunięta ceglana część środkowa ma trójkątne zwieńczenie nad drzwiami i trzy łukowe okna powyżej. Po bokach zmienia się wysokość dachu.','Przyjmujemy wygląd po 1906 roku. Data wykonania fotografii pozostaje niepewna. Proporcje pomagają ustalić współczesne obrysy i pomiary wysokości.',['Dawny dworzec',article(7)],['Dzieje kolei',kolej]],
@@ -11,9 +13,14 @@ const shots=[
  ['betleja','Betleja','Dawny kościół ewangelicki','Obejrzyj zwieńczenie wieży, łuk portalu i rytm wysokich okien wzdłuż nawy.','Dzisiejsza ruina pozwala umiejscowić wieżę. Kształt nieistniejącej nawy i pełna wysokość dawnego hełmu pozostają hipotezą.',['Wieże nad rynkiem',article(22)],['Widok od rynku',market]],
  ['hotel','Hotel','Pod Czarnym Orłem','Dawny hotel można odnaleźć po czterech osiach okien, szerokim parterze i orle w szczycie.','Orientację podpowiadają nazwy dwóch lokali widoczne na pełnej pocztówce. Dzisiejszy numer 15 pomaga wskazać miejsce. Kolor tynku i krój liter są interpretacją.',['Pełna karta','https://mirsk.eu/wp-content/uploads/2018/10/rynek_zachod5.jpg'],['Opis rynku',market]],
  ['peron','Peron','Od strony torów','Po drugiej stronie gmachu spójrz na dawną nazwę miasta, ceglane podziały ścian i linię toru.','Model zawiera fragment jednego toru na podstawie współczesnej osi. Układ rozjazdów i wyposażenie dawnego peronu wymagają osobnego opracowania.',['Widok z torów','https://mirsk.eu/wp-content/uploads/2015/08/mirsk_stacja.jpg'],['Kolej w Mirsku',kolej]],
- ['laka','Góry Izerskie','Z południowego skraju miasta','Porównaj zasięg widocznej zabudowy, linię lasów i odległe grzbiety. Ten sam profil pogody wpływa na światło w dolinie i na zboczach.','Wysokości pochodzą ze współczesnych danych terenowych. Położenie pojedynczych drzew i wygląd dawnych pól są umowne. Późniejsza panorama pochodzi z innego punktu.',['Okolice Mroczkowic',article(13)],['Źródła danych','materialy.html']]
+ ['laka','Góry Izerskie','Z południowego skraju miasta','Porównaj zasięg widocznej zabudowy, linię lasów i odległe grzbiety. Ten sam profil pogody wpływa na światło w dolinie i na zboczach.','Wysokości pochodzą ze współczesnych danych terenowych. Położenie pojedynczych drzew i wygląd dawnych pól są umowne. Późniejsza panorama pochodzi z innego punktu.',['Okolice Mroczkowic',article(13)],['Źródła danych','materialy.html']],
+ ['browar','Browar','Dawny browar przy Zdrojowej','Spójrz na trzy pionowe rzędy okien i wejście po lewej. Na dwóch poziomach fasady pojawiły się szyldy browaru.','Karta 22 nie ma pewnej daty. Adres Zdrojowa 9 przyjęliśmy za opisem lokalnego autora. Kolory, liternictwo i układ okien w bocznej ścianie są przybliżone.',['Karta 22 · Browar',article(5)],['Widok dawnej ulicy',article(20)]],
+ ['gerbergasse','Młynówka','Kościuszki, dawna Gerbergasse','Spójrz ponad płot na cztery niewielkie okna pod szczytem domu nr 9. Przy brzegu Młynówki biegną słupki z niską poręczą. W głębi ulicy widać wieżę ratusza.','Na karcie 01 widać otwarte koryto. Szerokość kanału, kładka i sklepione przepusty są hipotezą. Widok po zakryciu kanału pomaga rozpoznać domy.',['Karta 01 · Dawna ulica',article(6)],['Po zakryciu kanału',article(19)]],
+ ['burg','Głowackiego','Od mostu w stronę rynku','Znajdź bramę w zaokrąglonym narożniku. Przesuń linię wzdłuż gzymsów i zobacz, jak ściana skręca razem z ulicą.','Zestawiliśmy widok Burgstraße na karcie 10 ze współczesnym obrysem domu przy Głowackiego 21 i 23. Dzisiejsze numery pomagają w orientacji. Historyczne podziały parcel i wykończenie bramy wymagają potwierdzenia.',['Karta 10 · Burgstraße',article(15)],['Widok od mostu','https://mirsk.eu/wp-content/uploads/2020/07/prom1.jpg']],
+ ['fontanna','Fontanna','Przy promenadzie nad Kwisą','Zajrzyj do ogrodu przy moście. Niska obręcz fontanny i słupki wyznaczają początek promenady. Za nimi rozpoznasz łuk narożnej kamienicy.','Na karcie 09 widać okrągłą misę i niskie wygrodzenie. Nie wiemy, czy fontanna stała tu już w 1909 roku. Jej dokładne położenie, wielkość i wygląd strumienia wody pozostają przypuszczeniem.',['Karta 09 · Promenada',article(15)],['Widok fontanny','https://mirsk.eu/wp-content/uploads/2020/07/prom2.jpg']]
 ];
-const photo=file=>'media/mirsk83/'+file+'.webp';
+const embeddedPhotos=null;
+const photo=file=>embeddedPhotos?embeddedPhotos[file]:'media/'+file+'.webp';
 function shift(value){
  byId('slide').value=value;
  byId('view').style.setProperty('--pos',value+'%');
@@ -24,11 +31,14 @@ function shift(value){
 function show(index){
  const [id,short,title,note,scope,...links]=shots[index];
  [...byId('choices').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
- byId('before').src=photo(id+'-a');
- byId('after').src=photo(id+'-b');
- byId('before').alt=title+' w 0.8.2';
- byId('after').alt=title+' w 0.8.3';
- byId('counter').textContent='Widok   0'+(index+1)+'   /   08';
+ const {folder,from,to}=index<8?previous:current;
+ byId('from').textContent=from;
+ byId('to').textContent=to;
+ byId('before').src=photo(folder+'/'+id+'-a');
+ byId('after').src=photo(folder+'/'+id+'-b');
+ byId('before').alt=title+' w wersji '+from;
+ byId('after').alt=title+' w wersji '+to;
+ byId('counter').textContent='Widok '+String(index+1).padStart(2,'0')+' / '+shots.length+' · '+from+' → '+to;
  byId('name').textContent=title;
  byId('note').textContent=note;
  byId('scope').textContent=scope;
@@ -45,8 +55,8 @@ byId('slide').oninput=e=>shift(e.target.value);
 byId('old').onclick=()=>shift(100);
 byId('new').onclick=()=>shift(0);
 byId('half').onclick=()=>shift(50);
-byId('pan').src=photo('panorama');
-show(0);
+byId('pan').src=photo('mirsk83/panorama');
+show(shots.findIndex(shot=>shot[0]==='fontanna'));
 const houses=[
  [
   "pl. Wolności 8",

@@ -1,38 +1,29 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
-const yarn = {
-  indigo:['#253e70','granatową nić','granatowy ścieg'],
-  madder:['#9f3d37','ceglastą nić','czerwony ścieg'],
-  flax:['#a4814a','niebarwioną nić','jasny ścieg']
-};
-const choices=document.querySelectorAll('[data-choice]');
-const swatches=document.querySelectorAll('[data-thread]');
-let thread='indigo',route='';
-function outcome() {
-  const [ink,cord,stitch]=yarn[thread];
-  byId('skutek').style.setProperty('--yarn',ink);
-  if(!route) {
-    byId('slad').textContent='Po dwudziestu pięciu latach zostanie ci jeden trop. Kto jeszcze rozpozna '+stitch+'?';
-  } else if(route==='frieda') {
-    byId('slad').textContent='Frieda wypruwa z podszewki płaszcza znajomą próbkę. Pod światło widać '+cord+' i dwa inicjały. „Twoja matka rysowała liście. Ja przeliczałam je na nitki”. W księdze jest miejsce na jedno nazwisko.';
-  } else {
-    byId('slad').textContent='W kantorku kupca znajdujesz próbnik z Gryfowa. Ten sam liść, ten sam '+stitch+'. Ktoś odpruł metkę z nazwiskiem matki. Na odwrocie widnieje kwit wypłaty. Podpisała go ciotka Frieda.';
-  }
-  if(!motionPreference.matches && byId('stitch').animate) {
-    byId('stitch').animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:760,easing:'ease-out'});
-  }
-}
+const goods=[...document.querySelectorAll('[data-good]')];
+const seals=[...document.querySelectorAll('[data-seal]')];
+const letters=[
+  'Bochenek jest jeszcze ciepły. Piekarka chciałaby wiedzieć, czy w Gryfowie też jedzą piętkę po drodze.',
+  'Pod światło na obrusie widać liście. W co drugim brakuje ząbków. Frieda mówi, że tak właśnie miało być.',
+  'Woźnica dwa razy poprawia sznurek. „Wierz mi, choć raz spróbuj zbierać len z bruku, to też tak będziesz wiązać”.'
+];
 function select(items,button) {
   items.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
 }
-swatches.forEach(b=>{
-  b.style.setProperty('--thread',yarn[b.dataset.thread][0]);
-  b.onclick=()=>{thread=b.dataset.thread;select(swatches,b);outcome();};
-});
-choices.forEach(b=>{b.onclick=()=>{route=b.dataset.choice;select(choices,b);outcome();};});
-for(const id of ['nici','wybor','hint','motif'])byId(id).removeAttribute('hidden');
-outcome();
+function prepareParcel(){
+  const item=goods.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  const mark=seals.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  byId('parcel').textContent=goods[item].textContent+'  ·  '+seals[mark].title;
+  byId('slad').textContent=letters[item];
+  byId('send').href='gra/?paczka='+(3*mark+item);
+  if(!motionPreference.matches && byId('manifest').animate) {
+    byId('manifest').animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
+  }
+}
+for(const group of [goods,seals])for(const button of group)button.onclick=()=>{select(group,button);prepareParcel();};
+document.querySelector('.waybill').hidden=false;
+prepareParcel();
 
 const slider = byId('range');
 const line = document.querySelector('.handle');
@@ -158,8 +149,11 @@ if(walkBackup) {
     if(!Array.isArray(r.seen)||r.seen.length>36||r.seen.some(v=>!integer(v,0,35))||new Set(r.seen).size!==r.seen.length)return null;
     if(!Array.isArray(r.answers)||r.answers.length>4||r.answers.some(v=>!integer(v,0,1)))return null;
     if(r.delivered!==(r.answers.length===4?r.cloth:-1))return null;
+    const {water=0,tree=0,book=0,cart=0,flow=0}=r;
+    if(!integer(water,0,5)||!integer(tree,0,8)||!integer(book,0,6))return null;
+    if((book>0&&water<4)||!integer(cart,0,4)||!number(flow,0,1))return null;
     const {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost}=r;
-    return {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost};
+    return {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost,water,tree,book,cart,flow};
   }
   function showSlot() {
     save.disabled=load.disabled=true;

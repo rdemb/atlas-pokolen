@@ -174,3 +174,58 @@ aside details a{text-decoration:underline}
 #kopia button:not(:disabled){background:var(--ink);color:var(--sand)}
 #kopia button:disabled{opacity:.52;cursor:default}
 #zapisInfo{border-left:3px solid #b38540;padding:7px 12px;background:#eee6d4}
+
+/* Na powrotny */
+header{box-shadow:inset 0 -1px #e9c78e38}
+.hero .primary,.ticket .primary{box-shadow:0 6px 22px #0f241d2c}
+.front p{max-width:min(462px,43vw)}
+.departure{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:clamp(34px,6.6vw,105px);padding-block:clamp(58px,6.8vw,106px)}
+.departure article,.dispatch{min-width:0}
+.departure h2{margin-bottom:20px}
+.departure blockquote{margin:18px 0 30px}
+.departure legend{color:#805723}
+.dispatch{position:relative}
+.dispatch img{aspect-ratio:1.55;object-fit:cover;box-shadow:0 4px 24px #462b0a16}
+.ticket{isolation:isolate;position:relative;margin:-42px 6% 0;padding:27px clamp(18px,2.4vw,36px);background:#fffaf0;box-shadow:0 10px 28px #6842111e;border:1px solid #c4b698}
+.ticket .kicker{border-bottom:1px dashed #b7a785;padding-bottom:14px;justify-content:space-between;gap:12px}
+#manifest{margin:18px 0 22px}
+#manifest strong{font:400 clamp(24px,2.3vw,34px)/1.3 var(--serif);letter-spacing:-.03em}
+#manifest p{margin-top:9px;font-size:16px;min-height:5em}
+.ticket .primary{width:100%;justify-content:center;background:#153b32;color:#fff4d8}
+.ticket .primary:hover{background:#285649}
+.ticket small{margin-top:14px;font-size:13px}
+.goods,.seals{display:grid;gap:8px;margin:12px 0 22px;grid-template-columns:1fr 1.4fr 1fr}
+.seals{grid-template-columns:repeat(6,1fr);margin-bottom:0}
+.waybill button{min-width:0;padding:12px 3px;border-color:#938971}
+.seals button{min-height:52px;padding:7px 4px}
+.seals svg{width:34px;display:block;margin:auto;max-width:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.waybill button:hover{background:#dfd3b6}
+.waybill button[aria-pressed=true]{color:#fff4db;background:#163e35;border-color:#163e35}
+.seals button[aria-pressed=true]{color:#f5cf90}
+.century{background:#e8dfcb;color:#172e29;border-block:1px solid #c8bfa9}
+.chronology{display:grid;grid-template-columns:repeat(3,1fr);padding-block:clamp(45px,5.3vw,87px)}
+.chronology>div{padding-right:clamp(18px,3vw,43px);position:relative}
+.chronology>div:last-child{padding-right:0}
+.chronology time{font:32px/1.3 var(--serif);color:var(--ochre)}
+.chronology>div:after{content:'';position:absolute;top:61px;left:0;right:0;height:1px;background:#a29770}
+.chronology>div:before{content:'';position:absolute;top:57px;z-index:1;left:2px;height:9px;width:9px;background:#84531c;transform:rotate(45deg)}
+.chronology h3{margin:48px 0 14px;font-size:clamp(23px,2.13vw,34px)}
+.chronology p{font-size:16px}
+.newshots{margin-top:40px}
+.townlink{color:var(--gold);margin-block:24px 73px;font-size:17px}
+@media(min-width:940px){.hero .primary,.waybill button{transition:color .18s,background .18s}}
+@media(max-width:940px){.front p{max-width:412px}.ticket{margin:-18px 0 0}.departure blockquote{font-size:24px}.goods{gap:4px}.goods button{font-size:14px}}
+@media(max-width:760px){
+ .front p{max-width:34ch}
+ .departure{grid-template-columns:1fr;gap:26px}
+ .chronology{grid-template-columns:1fr;gap:27px}
+ .chronology>div{border-left:1px solid #b5a488;padding:0 0 0 22px}
+ .chronology>div:after{display:none}.chronology>div:before{top:12px;left:-5px}
+ .chronology h3{margin:4px 0 10px;font-size:26px}
+ .chronology time{font-size:24px}
+ .seals{gap:5px}.goods{gap:6px}
+ .ticket .kicker{font-size:10px}
+ .ticket .primary{font-size:15px;padding-inline:8px}
+ .dispatch img{aspect-ratio:16/9}
+ #manifest p{min-height:0}
+}
