@@ -6,6 +6,20 @@
   const host = 'https://atlas-pokolen.212-227-86-22.sslip.io';
   const loopback = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   const items = [...section.querySelectorAll('article[data-pack]')];
+  if (location.origin === 'https://rdemb.github.io') {
+    // Dane gry offline pozostają na tej domenie. Tylko VPS przechowuje ZIP i APK.
+    section.querySelector('.install-head p').textContent =
+      'Do wspólnego Mirska wejdź przez przeglądarkę. Paczki na Windows i Android pobierzesz z serwera gry po sprawdzeniu sumy pliku.';
+    for (const item of items) {
+      const link = document.createElement('a');
+      link.href = host + '/#pobieranie';
+      link.textContent = item.dataset.pack === 'win' ? 'Przejdź do pobrania ZIP →' : 'Przejdź do pobrania APK →';
+      link.rel = 'noreferrer';
+      item.querySelector('.pack-controls').replaceChildren(link);
+    }
+    note.hidden = true;
+    return;
+  }
   const fileURL = file => new URL('/pobieranie/0.8.7/' + file, location.origin);
   async function packagesAvailable() {
     if (loopback) return true;
@@ -42,7 +56,7 @@
     web.querySelector('h3').textContent = 'iPhone i iPad';
     web.querySelector('p').textContent = 'W Safari otwórz stronę instalacji. W menu udostępniania wybierz „Do ekranu początkowego”. Otwórz grę z ikony, korzystając z Wi-Fi.';
     web.querySelector('.on-phone').remove();
-    section.querySelector('.pack-tip').textContent = 'Około 229 MB · Wymagany WebGL 2. Pliki ZIP i APK czekają na osobną publikację.';
+    section.querySelector('.pack-tip:last-child').textContent = 'Około 229 MB · Wymagany WebGL 2. Pobieranie ZIP i APK jest chwilowo niedostępne.';
     return;
   }
   if (!window.isSecureContext || !window.crypto?.subtle || !window.ReadableStream || !window.AbortController) {

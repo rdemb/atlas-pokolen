@@ -10,7 +10,9 @@ Przy pierwszym wejściu przeglądarka pobiera około 229 MB. Wymaga WebGL 2 i wy
 
 [Pobierz grę](https://rdemb.github.io/atlas-pokolen/#pobieranie) lub przejdź prosto do [instalacji offline](https://rdemb.github.io/atlas-pokolen/gra/instalacja.html). Wersję internetową można zapisać na komputerze i telefonie. Spacer oraz opowieści działają bez sieci. Czat i wspólna rozgrywka wymagają połączenia.
 
-ZIP dla Windows x64 i APK na Androida ARM64 czekają na osobną publikację na serwerze gry. Witryna sprawdza długość pliku i SHA-256 przed zapisem. Windows nie ma podpisu wydawcy. APK ma osobny podpis testowy. Kod źródłowy gry i klucze podpisu pozostają prywatne.
+[ZIP dla Windows x64 i APK dla Androida ARM64](https://atlas-pokolen.212-227-86-22.sslip.io/#pobieranie) są dostępne na serwerze gry. Witryna sprawdza długość pliku i SHA-256 przed zapisem. Windows nie ma podpisu wydawcy. APK ma osobny podpis testowy. Kod źródłowy gry i klucze podpisu pozostają prywatne.
+
+Do publicznego Mirska online dołącz [w przeglądarce](https://atlas-pokolen.212-227-86-22.sslip.io/gra/). Połączenie obejmuje rynek i ulice. Wydane ZIP i APK obsługują grę solo i połączenie lokalne lub przez Tailscale. Postęp jest oddzielny dla każdej domeny i aplikacji.
 
 W [galerii](https://rdemb.github.io/atlas-pokolen/porownanie.html?widok=domy) doszło 11 porównań architektury i 8 portretów. Opis materiałów uwzględnia zakres potwierdzenia starych widoków Mirska.
 
