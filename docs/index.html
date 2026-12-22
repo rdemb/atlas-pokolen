@@ -12,8 +12,8 @@
 <meta property="og:locale" content="pl_PL">
 <link rel="icon" href="znak.svg" type="image/svg+xml">
 <link rel="preload" href="media/noto-serif.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styl.css">
-<script src="strona.js" defer></script>
+<link rel="stylesheet" href="styl.css?v=5">
+<script src="strona.js?v=5" defer></script>
 </head>
 <body>
 <a href="#rozdzial" class="skip">Przejdź do opowieści</a>
@@ -26,29 +26,41 @@
 </header>
 <main>
  <section class="hero" aria-labelledby="nazwa">
-  <img class="sky" src="media/ratusz.webp" width="1440" height="810" fetchpriority="high" alt="Rynek Mirska w prototypie gry. Jesienne słońce oświetla wieżę ratuszową i stragany.">
+  <img class="sky" src="media/ratusz.webp" width="1152" height="648" fetchpriority="high" alt="Rynek Mirska w prototypie gry. Jesienne słońce oświetla wieżę ratuszową i stragany.">
+  <video id="panorama" class="sky" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-src="media/mirsk.mp4"></video>
   <div class="page front">
    <div class="kicker"><b></b>Dolny Śląsk &nbsp; / &nbsp; 1884 – 1909</div>
-   <h1 id="nazwa">Atlas<br>Pokoleń</h1>
+   <h1 id="nazwa"><span>Atlas</span><br><span>Pokoleń</span></h1>
    <p>Matka prosi cię o ukrycie wzoru na tkaninie. Po&nbsp;dwudziestu pięciu latach wracasz do Mirska, żeby odkryć, kto go stworzył.</p>
    <div class="actions"><a class="primary" href="gra/"><i aria-hidden="true"></i>Zagraj w Mirsku</a><a class="sub" id="open" href="media/ida.mp4">Obejrzyj scenę <span class="arrow" aria-hidden="true"></span></a></div>
    <div class="size">Wersja testowa · WebGL 2 · ok. 209 MB przy pierwszym wejściu</div>
   </div>
-  <div class="page caption"><span>Rozdział I &nbsp; · &nbsp; Mirsk</span><span>Prototyp 0.6.1 &nbsp; / &nbsp; Kadr z gry</span></div>
+  <div class="page caption"><span>Rozdział I &nbsp; · &nbsp; Mirsk</span><div class="sequence"><span>Mirsk &nbsp; / &nbsp; 1909</span><div class="timeline" aria-hidden="true"><div id="timebar"></div></div><button hidden id="motion" aria-label="Włącz animację rynku" title="Włącz animację rynku" aria-controls="panorama"><span aria-hidden="true"></span></button></div></div>
  </section>
  <section id="rozdzial" class="page scene block" aria-labelledby="tytul">
   <div class="story">
    <div class="kicker"><b></b>1 listopada 1884</div>
    <h2 id="tytul">Drugi liść</h2>
-   <p>Masz dziewięć lat. Na rynku gra orkiestra, a&nbsp;matka wciąż siedzi przy krośnie. Dostajesz od niej próbkę adamaszku. W jednym z liści brakuje ząbków. To tam wczoraj utknął twój guzik.</p>
+   <p>Masz dziewięć lat. Z ulicy ktoś woła, że przyjechał pociąg z Gryfowa. Matka nawet nie podnosi głowy znad krosna. Wsuwa ci w rękę skrawek adamaszku. Drugiemu liściowi brakuje trzech ząbków. Wczoraj utknął tam twój guzik.</p>
    <blockquote>„Schowaj nasz wzór, zanim wrócę.”</blockquote>
+   <fieldset id="nici" hidden><legend>Jaką nicią oznaczysz uszkodzony liść?</legend>
+    <div class="swatches">
+     <button data-thread="indigo" aria-pressed="true"><i></i>Indygo</button>
+     <button data-thread="madder" aria-pressed="false"><i></i>Marzana</button>
+     <button data-thread="flax" aria-pressed="false"><i></i>Len</button>
+    </div>
+   </fieldset>
    <fieldset id="wybor" hidden><legend>Komu powierzysz tkaninę?</legend>
     <div class="choices"><button data-choice="frieda" aria-pressed="false">Ciotce Friedzie</button><button data-choice="kupiec" aria-pressed="false">Kupcowi</button></div>
    </fieldset>
    <div id="skutek" role="status" aria-live="polite">
+    <svg id="motif" hidden viewBox="0 0 170 62" fill="none" aria-hidden="true">
+     <path stroke="currentColor" stroke-width="1.7" d="M1 54C36 53 73 47 99 30S135 11 163 6M66 45C80 10 92 5 163 6Q134 41 110 43L105 40L99 45L93 42Q81 46 66 45ZM80 38Q85 22 107 11M96 31L114 13M104 27L131 11M83 39Q108 35 126 36M105 28L138 24"/>
+     <path id="stitch" stroke="var(--yarn)" stroke-width="3" stroke-linecap="round" pathLength="1" d="M81 47L91 41 94 49 99 42 104 48 110 40 114 45 127 36"/>
+    </svg>
     <strong>Jesień 1909</strong><p id="slad">Wracasz sprzedać ostatnie krosno po matce. W belce znajdujesz kartkę z prośbą o zachowanie dwóch nazwisk.</p>
    </div>
-   <small id="hint" hidden>To próbka opowieści. Możesz sprawdzić oba warianty.</small>
+   <small id="hint" hidden>To interaktywna scena na stronie. Jej wybory nie zmieniają zapisu w grze.</small>
   </div>
   <figure><img src="media/targ.webp" loading="lazy" width="1440" height="810" alt="Kwiaciarka Ida przed straganem wśród kamienic i żółtych liści."><figcaption><span>Rynek w Mirsku</span> <span>Scena z 1909 r.</span></figcaption></figure>
  </section>

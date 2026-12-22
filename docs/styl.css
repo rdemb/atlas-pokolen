@@ -117,3 +117,39 @@ aside details a{text-decoration:underline}
 .sources h2{font-size:clamp(23px,3vw,34px);margin:1.55em 0 .45em}
 .sources a{color:var(--ochre);text-decoration:underline}
 .sources p{margin-bottom:1em}
+#panorama{opacity:0;pointer-events:none;transition:opacity .85s ease}
+#panorama.visible{opacity:1}
+.sequence,.swatches,.swatches button{display:flex;align-items:center}
+.sequence{gap:16px}
+.timeline{width:clamp(64px,9vw,140px);height:2px;background:#fffcde54}
+#timebar{height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+#motion{border-radius:100%;display:grid;place-items:center;width:44px;height:44px;line-height:1;padding:0;background:#11272080;border:1px solid #fff4d78a;color:var(--sand)}
+#motion:hover{background:#10231f}
+#motion span{width:0;height:0;border-left:10px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;transform:translateX(1px)}
+#motion.running span{width:10px;height:13px;border:0;border-inline:3px solid currentColor;transform:none}
+#motif{float:right;width:115px;height:42px;color:#987748;margin:-6px 0 0 10px}
+.swatches{gap:10px;flex-wrap:wrap;margin:8px 0 21px}
+.swatches button{border:0;border-bottom:2px solid transparent;gap:8px;font-size:15px;padding:8px 5px}
+.swatches button[aria-pressed=true]{border-bottom-color:var(--thread)}
+.swatches button i{background:repeating-linear-gradient(110deg,#fff3 0 1px,transparent 1px 3px),var(--thread);width:22px;height:15px;border-radius:4px;box-shadow:inset 0 0 0 1px #0001}
+#skutek{min-height:201px}
+@keyframes enter{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sew{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .front h1 span{display:inline-block;animation:enter .86s cubic-bezier(.13,.74,.2,1) both}
+ .front h1 span:last-child{animation-delay:.11s}
+ .front .kicker b{transform-origin:left;animation:sew .9s ease-out both}
+ .front p,.actions,.size{animation:enter .78s .22s ease-out both}
+ .front .actions{animation-delay:.33s}.size{animation-delay:.42s}
+ .primary{transition:background .22s,transform .22s}.primary:hover{transform:translateY(-2px)}
+ .arrow{transition:transform .24s}.sub:hover .arrow,.git:hover .arrow{transform:translate(2px,-2px)}
+}
+@media(max-width:740px){.sequence{gap:9px}.caption{bottom:12px}.timeline{width:52px}.swatches{gap:4px}.swatches button{font-size:14px}.front{padding-block-end:108px}#skutek{min-height:0}#panorama{object-position:55% top}}
+@media(max-width:420px){.timeline{display:none}.front .actions{gap:13px}}
+@media(prefers-reduced-motion:reduce){#panorama{transition:none}}
+.hero .sky{object-position:center top}
+#panorama{transition:opacity .5s ease}
+#panorama.visible.dissolve{opacity:0}
+#panorama.visible:not(.dissolve){transition-duration:.2s}
+@media(max-width:740px){.hero .sky{object-position:55% top}}
+@media(prefers-reduced-motion:reduce){#panorama.visible,#panorama.visible.dissolve{transition:none;opacity:1}}
