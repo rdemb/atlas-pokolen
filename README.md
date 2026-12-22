@@ -4,15 +4,25 @@ Historyczna gra 3D o losach dwóch pokoleń na Dolnym Śląsku. Pierwszy rozdzia
 
 [Zagraj w przeglądarce](https://rdemb.github.io/atlas-pokolen/gra/) · [Strona gry, kadry i historia](https://rdemb.github.io/atlas-pokolen/)
 
-Przy pierwszym wejściu przeglądarka pobiera około 209 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
+Przy pierwszym wejściu przeglądarka pobiera około 212 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
 
 | Wybór w menu | Rozgrywka |
 | --- | --- |
 | Enter | Własna postać i fabuła z lokalnym zapisem |
+| L | [List bez adresu](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=list) · konna przygoda z dwiema drogami do celu |
 | P | Spacer po rynku w 1909 r. WASD porusza postacią, C rozpoczyna rozmowę |
 | O, potem Enter | Dołączenie do wspólnego rynku jako gość |
 | I | Widok Mirska i Gór Izerskich. Współczesny model terenu z elementami interpretacji |
 | K | Warsztat tkacki |
+
+## List bez adresu · 0.7.0
+
+Z menu można przetestować przejażdżkę w 1909 roku bez zmiany profilu. Po zakończeniu „Drugiego liścia” naciśnij **L** na rynku w 1909 roku albo wybierz **Więcej → W siodle**. W kampanii zapisywane są etapy zadania oraz jednorazowa wypłata 25 fenigów. Po przerwie wracasz do miejsca rozpoczęcia wyprawy. Ponownie wybierz jazdę, aby kontynuować zadanie od ostatniego doręczenia.
+
+- W prowadzi stępem, Shift + W włącza kłus na wolnej drodze, A i D obracają klacz. Puść W, żeby wyhamować.
+- X pozwala zsiąść i wsiąść. Podejdź do adresata i naciśnij E. V wyłącza kołysanie kamery, Esc wstrzymuje jazdę.
+- Na telefonie lewy drążek steruje kierunkiem i tempem. Prawym kciukiem rozglądasz się dookoła.
+- Jazda działa w trybie dla jednego gracza. Fabuła o chłopcu jest fikcyjna. Historycznym punktem wyjścia jest otwarcie kolei z Gryfowa 1 listopada 1884 roku.
 
 ## Wspólny rynek
 
