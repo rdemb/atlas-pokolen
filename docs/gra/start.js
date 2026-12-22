@@ -64,17 +64,21 @@ async function launch() {
     onProgress(n){wasm=Math.max(wasm,Math.min(n,manifest.wasm));show();},
     onExit(){location.replace('../');}
   });
-  const [,pack]=await Promise.all([engine.init('index'),unpack(manifest,n=>{city+=n;show();})]);
+  let [,pack]=await Promise.all([engine.init('index'),unpack(manifest,n=>{city+=n;show();})]);
   el('bar').value=100;
   el('info').textContent='Otwieram rynek i przygotowuję światło…';
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-  await engine.preloadFile(pack,'index.pck');
+  // Pass the binary buffer directly. preloadFile also looks up fileSizes[file],
+  // which coerces a large Uint8Array into a string and exceeds V8 limits.
+  engine.copyToFS('index.pck',pack.buffer);
+  pack=null;
   await engine.start({args:['--main-pack','index.pck']});
   el('load').hidden=true;
   document.body.classList.add('ready');
   el('canvas').focus();
 }
 launch().catch(error=>{
+  console.error(error);
   el('info').textContent=error instanceof Error && !/^(?:Failed|Network|Load|Out of|WebAssembly)/.test(error.message)
     ? error.message : 'Nie udało się otworzyć miasta. Sprawdź sieć i wolną pamięć urządzenia.';
   el('help').textContent='Pierwsze wejście wymaga pobrania około 208 MB. Zamknij zbędne karty lub spróbuj w innej przeglądarce z WebGL 2.';

@@ -1,5 +1,5 @@
 'use strict';
-const version='atlas-mirsk-shell-061-2';
+const version='atlas-mirsk-shell-061-3';
 const shell=['./','index.html','start.js','index.js','index.audio.position.worklet.js','index.audio.worklet.js','paczka.json','mirsk.webmanifest','atlas192.png','atlas512.png','../media/targ.webp','../media/noto-serif.ttf'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
