@@ -2,7 +2,7 @@
 import asyncio, json, statistics, sys, tempfile, time
 from websockets.asyncio.client import connect
 from websockets.exceptions import InvalidStatus
-from rynek import World, serving, ORIGIN, control
+from rynek import World, serving, ORIGIN, MIRROR, control
 
 async def read(ws, kind):
     async with asyncio.timeout(7):
@@ -75,7 +75,9 @@ async def stress(url):
         await asyncio.gather(*tasks,return_exceptions=True)
 
 async def main():
-    if sys.argv[1:]==['public']:
+    global ORIGIN
+    if sys.argv[1:]==['mirror']:ORIGIN=MIRROR
+    if sys.argv[1:] in (['public'],['mirror']):
         return await pair('wss://atlas-pokolen.212-227-86-22.sslip.io/mirsk')
     if sys.argv[1:]==['service']:
         return await pair('ws://127.0.0.1:28480/mirsk')
@@ -85,4 +87,4 @@ async def main():
             url='ws://127.0.0.1:%s/mirsk'%s.sockets[0].getsockname()[1]
             await pair(url,path)
             if sys.argv[1:]==['100']:await stress(url)
-asyncio.run(main())
+if __name__=="__main__":asyncio.run(main())

@@ -201,6 +201,7 @@ class World:
         return 'OK'
 
 ORIGIN='https://rdemb.github.io'
+MIRROR='https://atlas-pokolen.212-227-86-22.sslip.io'
 CONTROL='/run/atlas-mirsk/kustosz.sock'
 
 async def admin(world,reader,writer):
@@ -231,7 +232,7 @@ async def serving(world,port=PORT,path=CONTROL):
     async with await asyncio.start_unix_server(
             lambda r,w: admin(world,r,w),path=path,limit=512) as local:
         os.chmod(path,0o600)
-        async with serve(world.connect,'127.0.0.1',port,origins=[ORIGIN],
+        async with serve(world.connect,'127.0.0.1',port,origins=[ORIGIN,MIRROR],
                          compression=None,max_size=640,max_queue=8,
                          close_timeout=2,open_timeout=4,ping_interval=10,
                          ping_timeout=12,logger=log,server_header=None) as server:
