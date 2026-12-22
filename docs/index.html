@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Pokoleń — Mirsk. Drugi liść</title>
+<meta name="theme-color" content="#12251f">
+<meta name="description" content="Gra historyczna 3D z Dolnego Śląska. Wróć do Mirska z lat 1884 i 1909, zobacz prototyp i wybierz, komu powierzysz rodzinny wzór.">
+<meta property="og:title" content="Atlas Pokoleń · Drugi liść">
+<meta property="og:description" content="Mirsk, 1884 i 1909. Poznaj historię dwóch pokoleń i zobacz, jak powstaje gra.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="znak.svg" type="image/svg+xml">
+<link rel="preload" href="media/noto-serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styl.css">
+<script src="strona.js" defer></script>
+</head>
+<body>
+<a href="#rozdzial" class="skip">Przejdź do opowieści</a>
+<header id="poczatek">
+ <div class="page bar">
+  <a class="brand" href="#poczatek"><img src="znak.svg" width="38" height="38" alt="">Atlas Pokoleń</a>
+  <nav aria-label="Spis treści"><a href="#rozdzial">Opowieść</a><a href="#galeria">Kadry z gry</a><a href="#projekt">O projekcie</a></nav>
+  <a class="git" href="https://github.com/rdemb/atlas-pokolen">GitHub <span aria-hidden="true">↗</span></a>
+ </div>
+</header>
+<main>
+ <section class="hero" aria-labelledby="nazwa">
+  <img class="sky" src="media/ratusz.webp" width="1440" height="810" fetchpriority="high" alt="Rynek Mirska w prototypie gry. Jesienne słońce oświetla wieżę ratuszową i stragany.">
+  <div class="page front">
+   <div class="kicker"><b></b>Dolny Śląsk &nbsp; / &nbsp; 1884 – 1909</div>
+   <h1 id="nazwa">Atlas<br>Pokoleń</h1>
+   <p>Matka prosi cię o ukrycie wzoru na tkaninie. Po&nbsp;dwudziestu pięciu latach wracasz do Mirska, żeby odkryć, kto go stworzył.</p>
+   <div class="actions"><a class="primary" href="gra/"><i aria-hidden="true"></i>Zagraj w Mirsku</a><a class="sub" id="open" href="media/ida.mp4">Obejrzyj scenę <span aria-hidden="true">↗</span></a></div>
+   <div class="size">Wersja testowa · WebGL 2 · ok. 208 MB przy pierwszym wejściu</div>
+  </div>
+  <div class="page caption"><span>Rozdział I &nbsp; · &nbsp; Mirsk</span><span>Prototyp 0.6.1 &nbsp; / &nbsp; Kadr z gry</span></div>
+ </section>
+ <section id="rozdzial" class="page scene block" aria-labelledby="tytul">
+  <div class="story">
+   <div class="kicker"><b></b>1 listopada 1884</div>
+   <h2 id="tytul">Drugi liść</h2>
+   <p>Masz dziewięć lat. Na rynku gra orkiestra, a&nbsp;matka wciąż siedzi przy krośnie. Dostajesz od niej próbkę adamaszku. W jednym z liści brakuje ząbków. To tam wczoraj utknął twój guzik.</p>
+   <blockquote>„Schowaj nasz wzór, zanim wrócę.”</blockquote>
+   <fieldset id="wybor" hidden><legend>Komu powierzysz tkaninę?</legend>
+    <div class="choices"><button data-choice="frieda" aria-pressed="false">Ciotce Friedzie</button><button data-choice="kupiec" aria-pressed="false">Kupcowi</button></div>
+   </fieldset>
+   <div id="skutek" role="status" aria-live="polite">
+    <strong>Jesień 1909</strong><p id="slad">Wracasz sprzedać ostatnie krosno po matce. W belce znajdujesz kartkę z prośbą o zachowanie dwóch nazwisk.</p>
+   </div>
+   <small id="hint" hidden>To próbka opowieści. Możesz sprawdzić oba warianty.</small>
+  </div>
+  <figure><img src="media/targ.webp" loading="lazy" width="1440" height="810" alt="Kwiaciarka Ida przed straganem wśród kamienic i żółtych liści."><figcaption><span>Rynek w Mirsku</span> <span>Scena z 1909 r.</span></figcaption></figure>
+ </section>
+ <section class="dark" id="galeria" aria-labelledby="kadry"><div class="page block">
+  <div class="kicker"><b></b>Pracownia gry &nbsp; / &nbsp; 0.6.1</div>
+  <h2 id="kadry">Ludzie z rynku</h2>
+  <p class="lead">Wybierz kadr, żeby obejrzeć go z bliska. Wszystkie ujęcia pochodzą z prototypu w Godocie.</p>
+  <div class="frames">
+   <a class="shot" href="media/ida.webp"><img src="media/ida.webp" alt="Ida w sukni i kapeluszu, z koszem jabłek w dłoni." loading="lazy" width="1440" height="810"><span>Ida, kwiaciarka</span></a>
+   <a class="shot" href="media/karl.webp"><img src="media/karl.webp" alt="Karl w ciemnej marynarce przed straganem z owocami." loading="lazy" width="1440" height="810"><span>Karl, listonosz</span></a>
+   <a class="shot" href="media/kosz.webp"><img src="media/kosz.webp" alt="Dłoń obejmuje wiklinowy pałąk. W koszu leżą jabłka." loading="lazy" width="1440" height="810"><span>Splot wikliny</span></a>
+  </div>
+  <div class="compare">
+   <div class="wipe" id="panel">
+    <img src="media/po.webp" width="1440" height="810" loading="lazy" alt="Portret Idy po zmianach w wersji 0.6.1">
+    <img id="old" src="media/przed.webp" width="1440" height="810" loading="lazy" alt="Portret Idy w wersji 0.6.0" hidden>
+    <div class="handle" hidden><span>↔</span></div>
+    <input id="range" type="range" min="0" max="100" value="34" aria-label="Udział obrazu z wersji 0.6.0 w porównaniu" hidden>
+   </div>
+   <div><div class="kicker">0.6.0 &nbsp; → &nbsp; 0.6.1</div><h3>Ta sama Ida</h3>
+   <p>Spójrz na jej brwi, światło w oczach i wykończenie bluzki. W trakcie rozmowy Ida podąża wzrokiem za graczem. Gdy rusza, kosz kołysze się w rytm kroków.</p>
+   <p class="guide" hidden>Przesuń linię w kadrze. Po lewej zobaczysz poprzednią wersję, po prawej obecną.</p></div>
+  </div>
+ </div></section>
+ <section class="page block notes" id="projekt" aria-labelledby="badania">
+  <div><div class="kicker"><b></b>Historia i fikcja</div>
+   <h2 id="badania">Co wiemy o Mirsku?</h2>
+   <p>1 listopada 1884 roku do Mirska dotarła kolej. W lokalnym opracowaniu Feliksa Chojnackiego znajdziemy też informację o montażu lamp na rynku w 1896 roku. W grze latarnie pojawiają się w późniejszej epoce.</p>
+   <p>Rodzina tkaczek, wzór liści i rozmowy z mieszkańcami to fikcja. Widok straganów, kolor elewacji i rozmieszczenie latarni są naszą interpretacją. Szukamy datowanych planów i fotografii, które pomogą ją zweryfikować.</p>
+   <details><summary>Źródła historyczne</summary>
+   <ul><li><a href="https://www.atlaskolejowy.net/pl/dolnoslaskie/?id=baza&amp;poz=801">Atlas Kolejowy Polski, stacja Mirsk</a></li>
+    <li><a href="https://mirsk.eu/jak-to-w-mirsku-z-kolejami-bywalo/">Feliks Chojnacki, „Jak to w Mirsku z kolejami bywało”</a></li>
+    <li><a href="https://mirsk.eu/burmistrz-przelomu-wiekow/">Feliks Chojnacki, „Burmistrz przełomu wieków”</a></li></ul></details>
+  </div>
+  <aside><img src="znak.svg" width="44" height="44" alt=""><h3>Jak powstaje gra?</h3>
+  <p>Mirsk to pierwsze miasto projektu. W prototypie można już przejść przez rynek, odwiedzić warsztat i usiąść przy krośnie. W przyszłości chcemy wspólnie odtworzyć kolejne miejscowości.</p>
+  <p><strong>Trwają otwarte testy.</strong> Zwiedź rynek samodzielnie lub spotkaj się z innymi graczami. Pierwsze uruchomienie wymaga WebGL 2, wolnej pamięci i stabilnego połączenia.</p>
+  <a class="primary" href="gra/">Zagraj w przeglądarce <span aria-hidden="true">→</span></a>
+  <details><summary>Jak zacząć?</summary>
+  <p>Wybierz Enter, żeby zacząć własną historię. Klawisz P otwiera spacer po rynku w 1909 roku. Poruszaj się przez WASD, rozmawiaj przez C. Na telefonie obróć ekran i użyj przycisków dotykowych.</p>
+  <p>W trybie online wybierz „Wspólny rynek” albo O, potem „Dołącz”. Enter otwiera czat. Klawisze 1, 2 i 3 zapraszają na kawę, piwo lub herbatę. M wycisza czat, Esc wraca do menu.</p></details>
+  <details><summary>Wspólny rynek i prywatność</summary>
+  <p>Bez konta. Wszyscy goście widzą wiadomości. Używaj pseudonimu i nie podawaj danych osobowych. Serwer przydziela numer gościa i obsługuje ruch, czat i spotkania w pamięci. Monety gościa znikają po wyjściu. Kampania i jej zapis pozostają na Twoim urządzeniu.</p>
+  <p>Testowy limit wynosi 100 jednoczesnych sesji. W pobliżu widać do 12 innych gości. Płynność zależy od urządzenia i sieci. <a href="materialy.html">Więcej o danych i prawach</a>.</p></details>
+  <a class="sub" href="https://github.com/rdemb/atlas-pokolen">Zobacz projekt na GitHubie <span aria-hidden="true">↗</span></a></aside>
+ </section>
+</main>
+<footer><div class="page bar"><a class="brand" href="#poczatek"><img src="znak.svg" width="32" height="32" alt="">Atlas Pokoleń</a><a href="materialy.html">Materiały i prawa</a><a href="#poczatek">Na górę ↑</a></div></footer>
+<dialog id="viewer" aria-labelledby="label">
+ <div class="top"><h3 id="label">Scena z rynku</h3><button id="close" aria-label="Zamknij podgląd">×</button></div>
+ <video id="film" playsinline controls preload="none" poster="media/mijanie.webp" aria-describedby="opis" hidden></video>
+ <img id="still" alt="" hidden>
+ <p id="opis"></p>
+</dialog>
+</body></html>

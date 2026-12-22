@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#10231f">
+<title>Zagraj · Atlas Pokoleń — Mirsk</title>
+<link rel="manifest" href="mirsk.webmanifest">
+<link rel="icon" href="atlas192.png">
+<link rel="apple-touch-icon" href="atlas192.png">
+<style>
+@font-face{font-family:Atlas;src:url(../media/noto-serif.ttf)}
+*{box-sizing:border-box}
+html,body{background:#10231f;color:#f5efdf;margin:0;height:100%;overflow:hidden;overscroll-behavior:none;font:16px/1.5 system-ui,sans-serif}
+canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+#load{position:fixed;inset:0;display:grid;align-content:center;padding:max(6%,env(safe-area-inset-left));background:linear-gradient(90deg,rgba(8,28,23,.96),rgba(8,28,23,.68) 49%,rgba(8,28,23,.16)),url(../media/targ.webp) center/cover}
+[hidden]{display:none!important}
+h1{font:400 clamp(36px,6.7vw,98px)/1.14 Atlas,Georgia,serif;letter-spacing:-.05em;margin:.22em 0}
+a,button{color:#edd4a7;font:inherit;cursor:pointer;text-underline-offset:.25em}
+button{color:#10231f;background:#e9c78e;border-radius:4px;padding:.65rem 1rem;border:none;margin-right:1rem}
+p{margin:0;max-width:43ch}small{color:#e9c78e;letter-spacing:.17em;font-weight:600;text-transform:uppercase}
+progress{appearance:none;display:block;width:min(410px,86vw);height:5px;border:none;background:#fff3;margin:1.55rem 0 1rem;accent-color:#e9c78e}
+progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress-value{background:#e9c78e}progress::-moz-progress-bar{background:#e9c78e}
+#help{margin:1rem 0;opacity:.85;font-size:.94rem}.links{margin-top:1.3rem}
+#rotate{display:none;position:fixed;inset:0;text-align:center;place-content:center;background:#10231f;padding:1.5rem}
+@media (orientation:portrait) and (pointer:coarse){body.ready #rotate{display:grid}}
+@media(max-height:460px){#load{padding:4vh 8vw}#help,.links,progress{margin:.65rem 0}h1{font-size:38px}}
+</style>
+<script defer src="index.js"></script><script defer src="start.js"></script>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Atlas Pokoleń, historyczna gra 3D"></canvas>
+<main id="load">
+<small>Dolny Śląsk &nbsp; / &nbsp; Rozdział I</small>
+<h1>Mirsk</h1>
+<progress id="bar" max="100" value="0" aria-label="Ładowanie gry"></progress>
+<p id="info" role="status">Przygotowuję grę…</p>
+<p id="help">P otwiera spacer solo. Wybierz O i Enter, żeby dołączyć do wspólnego rynku. Na telefonie obróć ekran i dotknij wybranego trybu.</p>
+<noscript>Włącz JavaScript, aby uruchomić grę.</noscript>
+<div class="links"><button hidden id="again">Spróbuj ponownie</button><a href="../">← Wróć do strony gry</a></div>
+</main>
+<div id="rotate"><small>Atlas Pokoleń</small><h1>Obróć ekran</h1><p>W poziomie zobaczysz cały rynek i przyciski sterowania.</p><div class="links"><button id="anyway">Graj w pionie</button></div></div>
+</body></html>
