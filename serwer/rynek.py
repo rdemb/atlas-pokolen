@@ -1,0 +1,256 @@
+"""Atlas Pokoleń. Wspólny rynek Mirska. Dane wyłącznie w RAM."""
+from heapq import nsmallest
+import asyncio, json, logging, math, time, unicodedata, os, sys, socket, contextlib
+from dataclasses import dataclass, field
+from websockets.asyncio.server import serve
+from websockets.exceptions import ConnectionClosed
+
+LIMIT=100
+PORT=28480
+DRINKS=('kawa','piwo','herbata')
+def clean(s):
+    if not isinstance(s,str): return ''
+    s=unicodedata.normalize('NFC',s)
+    return ' '.join(''.join(c for c in s if c.isprintable()).split())[:84]
+
+@dataclass
+class Guest:
+    key:int
+    ws:object
+    loc:list=field(default_factory=list)
+    coins:int=0
+    quiet:bool=False
+    times:dict=field(default_factory=dict)
+    out:asyncio.Queue=field(default_factory=lambda:asyncio.Queue(128))
+    def ready(self,key,period):
+        now=time.monotonic()
+        if now<self.times.get(key,0): return False
+        self.times[key]=now+period
+        return True
+    def push(self,msg):
+        if self.out.full():
+            if self.ready('closing',5): asyncio.create_task(self.ws.close(4003,'slow'))
+            return
+        self.out.put_nowait(msg)
+    async def write(self):
+        try:
+            while True: await self.ws.send(json.dumps(await self.out.get(),ensure_ascii=False,separators=(',',':')))
+        except ConnectionClosed: pass
+
+class World:
+    def __init__(self):
+        self.people={}
+        self.serial=0
+        self.invitations={}
+        self.next_event=0
+        self.ledger=[]
+        self.given=0
+        self.traffic=[]
+        self.started=time.monotonic()
+        self.last=self.started
+        self.climate=(15.,0,0)
+        self.water=.42
+        self.growth=-1.
+        self.harvest=0
+        self.forced=None
+    def cycle(self,now):
+        dt=max(0.,min(4.,now-self.last))
+        self.last=now
+        elapsed=now-self.started
+        h=15.+elapsed/30.
+        season=int(elapsed//2160)%4
+        sky=(0,1,2,1,0,0,2,0)[int(elapsed//90)%8]
+        if self.forced: h,season,sky=self.forced
+        self.climate=(h%24,season,sky)
+        day=max(0.,math.sin(math.pi*((h%24)-6.)/12.))
+        # Przyspieszony model podłoża w skrzyni z lnem.
+        self.water=min(1.,max(0.,self.water+dt*((.004 if sky==2 and season!=3 else 0)-.0008*day)))
+        if self.growth>=0:
+            hydration=min(1.,self.water*2.7,(1.18-self.water)*2.8)
+            self.growth=min(1.,self.growth+dt/150.*day*hydration*(1.,.91,.54,0.)[season])
+        self.all(['sky',round(h%24,3),season,sky,round(self.water,3),round(self.growth,3),self.harvest])
+    def garden(self,p):
+        if not p.loc or math.dist(p.loc[:2],[-16.,26.])>3.:return
+        if not p.ready('garden',1.):return
+        if self.growth<0:
+            self.growth=0.
+            self.note('Gość '+str(p.key)+' wysiewa len. Wspólnie dbajcie o sadzonki.')
+        elif self.growth>=1.:
+            self.harvest+=1
+            self.growth=-1.
+            self.note('Zebrano len. Wspólny dorobek rynku rośnie o wiązkę.')
+        elif self.water<.65:
+            self.water+=.15
+            p.push(['note','Podlano len.'])
+        else:p.push(['note','Ziemia jest wilgotna. Zostaw rośliny na słońcu.'])
+    def all(self,msg):
+        for p in self.people.values(): p.push(msg)
+    def note(self,msg): self.all(['note',msg])
+    def remove_invite(self,k):
+        if self.invitations.pop(k,None): self.all(['end',k])
+    async def snapshots(self):
+        while True:
+            await asyncio.sleep(.1)
+            if not self.people: continue
+            if time.monotonic()-self.last>=1.:self.cycle(time.monotonic())
+            for key,inv in list(self.invitations.items()):
+                if inv['expires']<=time.monotonic(): self.remove_invite(key)
+            positions=[[p.key,*p.loc] for p in self.people.values() if p.loc]
+            for p in self.people.values():
+                if not p.loc:continue
+                x,z,_=p.loc
+                near=nsmallest(12,(r for r in positions if r[0]!=p.key),
+                               key=lambda r:(r[1]-x)**2+(r[2]-z)**2)
+                p.push(['frame',near,len(self.people)])
+    def act(self,p,m):
+        if type(m)!=list or not m or type(m[0])!=str: return
+        op=m[0]
+        if op=='go' and len(m)==4 and p.ready('go',.035):
+            if all(type(x) in (float,int) and -75<=x<=75 for x in m[1:]):p.loc=[round(x,3) for x in m[1:]]
+        elif op=='say' and len(m)==2 and not p.quiet and p.ready('say',.8):
+            text=clean(m[1])
+            now=time.monotonic()
+            self.traffic=[t for t in self.traffic if now-t<1]
+            if len(self.traffic)>=12:
+                p.push(['note','Czat jest zajęty. Spróbuj za chwilę.'])
+            elif text:
+                self.traffic.append(now)
+                self.all(['say',p.key,text])
+        elif op=='invite' and len(m)==2 and m[1] in DRINKS and p.loc and not p.quiet and p.ready('invite',10):
+            # Gospodarz wybiera dowolne dostępne miejsce przez swoją pozycję.
+            self.remove_invite(p.key)
+            self.next_event+=1
+
+            msg=['invite',p.key,m[1],*p.loc[:2],self.next_event]
+            self.invitations[p.key]=dict(msg=msg,expires=time.monotonic()+60,joined={p.key})
+            self.all(msg)
+        elif op=='join' and len(m)==3 and type(m[1])==int and type(m[2])==int and p.loc and not p.quiet and p.ready('join',.45):
+            inv=self.invitations.get(m[1])
+            if not inv or inv['msg'][5]!=m[2] or p.key in inv['joined'] or inv['expires']<=time.monotonic():return
+            spot=inv['msg'][3:5]
+            if any(math.dist(q.loc[:2],spot)>3.5 for q in (p,self.people[m[1]])):
+                p.push(['note','Oboje podejdźcie w pobliże miejsca spotkania.'])
+                return
+            inv['joined'].add(p.key)
+            self.all(['toast',m[1],p.key,inv['msg'][2]])
+        elif op=='garden':self.garden(p)
+        elif op=='cancel': self.remove_invite(p.key)
+    async def connect(self,ws):
+        if ws.request.path!='/mirsk' or len(self.people)>=LIMIT:
+            await ws.send('["full"]')
+            await ws.close(4001,'full')
+            return
+        self.serial+=1
+        p=Guest(self.serial,ws)
+        self.people[p.key]=p
+        p.push(["hello",p.key,LIMIT])
+        for inv in list(self.invitations.values())[-12:]:p.push(inv['msg'])
+        self.note(f'Gość {p.key} wchodzi na rynek.')
+        writer=asyncio.create_task(p.write())
+        start=time.monotonic()
+        n=0
+        try:
+            async for raw in ws:
+                if time.monotonic()-start>=1:start,n=time.monotonic(),0
+                n+=1
+                if n>45 or not isinstance(raw,str):
+                    await ws.close(4002,'rate')
+                    break
+                try:self.act(p,json.loads(raw))
+                except (ValueError,RecursionError): continue
+        except ConnectionClosed:pass
+        finally:
+            writer.cancel()
+            await asyncio.gather(writer,return_exceptions=True)
+            del self.people[p.key]
+            self.remove_invite(p.key)
+            for inv in self.invitations.values():inv['joined'].discard(p.key)
+            self.note(f'Gość {p.key} opuszcza rynek.')
+    async def owner(self,line):
+        # Tylko lokalne gniazdo uniksowe. Brak ścieżki z WebSocket.
+        cmd,_,args=line.strip().partition(' ')
+        if cmd=='lista':return str([(p.key,p.coins,p.quiet) for p in self.people.values()])
+        if cmd=='historia':return str(self.ledger)
+        if cmd=='niebo':
+            if args=='auto':self.forced=None
+            else:
+                params=args.split()
+                if len(params)!=3 or not all(v.isascii() and v.isdigit() and len(v)<=2 for v in params):return 'niebo GODZINA SEZON STAN'
+                h,se,sk=map(int,params)
+                if h>=24 or se>=4 or sk>=3:return 'Nieprawidłowa pogoda'
+                self.forced=(h,se,sk)
+            self.cycle(time.monotonic())
+        elif cmd=='wydarzenie' and clean(args):self.note('Kustosz • '+clean(args))
+        else:
+            who,_,amount=args.partition(' ')
+            if not who.isascii() or not who.isdigit() or len(who)>9:return 'Podaj numer gościa'
+            p=self.people.get(int(who))
+            if not p:return 'Brak gościa'
+            if cmd=='dar' and amount.isascii() and amount.isdigit() and len(amount)<=2 and 1<=int(amount)<=25:
+                if self.given+int(amount)>200:return 'Budżet wyczerpany'
+                self.given+=int(amount)
+                p.coins+=int(amount)
+                p.push(['gift',p.coins])
+            elif cmd in ('wycisz','odcisz'):
+                p.quiet=cmd=='wycisz'
+                if p.quiet:self.remove_invite(p.key)
+                p.push(['note','Kustosz wyciszył Twoje wiadomości.' if p.quiet else 'Możesz znów pisać.'])
+            elif cmd=='usun':await p.ws.close(4004,'moderation')
+            else:return 'Nieprawidłowe polecenie'
+        self.ledger=(self.ledger+[(cmd,clean(args))])[-30:]
+        return 'OK'
+
+ORIGIN='https://rdemb.github.io'
+CONTROL='/run/atlas-mirsk/kustosz.sock'
+
+async def admin(world,reader,writer):
+    try:
+        # Gniazdo 0600 w prywatnym katalogu. Nigdy przez sieć.
+        raw=await asyncio.wait_for(reader.readline(),3)
+        result=await world.owner(raw.decode('utf-8'))
+        writer.write((result+'\n').encode())
+        await writer.drain()
+    except (TimeoutError,ValueError,OSError):
+        pass
+    finally:
+        writer.close()
+
+def control(line,path=CONTROL):
+    with socket.socket(socket.AF_UNIX) as s:
+        s.settimeout(4)
+        s.connect(path)
+        s.sendall((line+'\n').encode())
+        return s.makefile('r',encoding='utf-8').readline().strip()
+
+@contextlib.asynccontextmanager
+async def serving(world,port=PORT,path=CONTROL):
+    log=logging.getLogger('atlas-mirsk')
+    log.disabled=True
+    with contextlib.suppress(FileNotFoundError):
+        os.unlink(path)
+    async with await asyncio.start_unix_server(
+            lambda r,w: admin(world,r,w),path=path,limit=512) as local:
+        os.chmod(path,0o600)
+        async with serve(world.connect,'127.0.0.1',port,origins=[ORIGIN],
+                         compression=None,max_size=640,max_queue=8,
+                         close_timeout=2,open_timeout=4,ping_interval=10,
+                         ping_timeout=12,logger=log,server_header=None) as server:
+            snapshots=asyncio.create_task(world.snapshots())
+            try:
+                yield server
+            finally:
+                snapshots.cancel()
+                await asyncio.gather(snapshots,return_exceptions=True)
+
+async def run():
+    os.umask(0o077)
+    async with serving(World()):
+        print('MIRSK GOTOWY • limit',LIMIT,flush=True)
+        await asyncio.Future()
+
+if __name__=='__main__':
+    if len(sys.argv)>1:
+        print(control(' '.join(sys.argv[1:])))
+    else:
+        try:asyncio.run(run())
+        except KeyboardInterrupt:pass

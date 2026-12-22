@@ -1,0 +1,19 @@
+
+atlas-pokolen.212-227-86-22.sslip.io {
+	bind 212.227.86.22
+	header -Server
+	@market {
+		path /mirsk
+		header Origin https://rdemb.github.io
+		header Upgrade websocket
+	}
+	handle @market {
+		reverse_proxy 127.0.0.1:28480
+	}
+	handle /zdrowie {
+		respond "Atlas Pokolen - Mirsk" 200
+	}
+	handle {
+		respond 404
+	}
+}
