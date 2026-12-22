@@ -6,7 +6,15 @@ Historyczna gra 3D o losach dwóch pokoleń na Dolnym Śląsku. W rozdziale **�
 
 Przy pierwszym wejściu przeglądarka pobiera około 229 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
 
-## Pobieranie i kadry · 0.8.7
+## Razem w Mirsku · 0.8.8 w przeglądarce i aplikacji internetowej
+
+Wybierz **Mirsk online → Dołącz → Razem** lub naciśnij O, Enter i R. Podejdź na 5 metrów i zaproś gościa po numerze. Uczestnicy spaceru mogą sprawdzić kierunek i odległość do siebie. Wybierz **Opuść grupę**, by zakończyć spacer. Wspólny czat działa w całym mieście. Możesz też rozmawiać z grupą (2–6 osób) lub z graczami w promieniu 12 metrów.
+
+Zbierzcie drewno na placu Dworcowym, przygotujcie płótno przy grządce lnu i zawieście szyld na Prostej. Każde zadanie wymaga podejścia na 8 metrów. Przynajmniej dwie osoby muszą wnieść wkład. Pracownia służy wszystkim do restartu serwera. Nowa grupa może zacząć od księgi na Prostej. Wspólnie decydujecie, jak potoczą się losy uczniów i gospody. Rozdziały 1884, 1896 i 1909 dotyczą tylko fikcyjnej historii grupy. Gra nie zmienia daty całego świata. Sesja działa bez kont. Po rozłączeniu wszystkich osób historia grupy przepada.
+
+Przyjrzeliśmy się też odblaskom w oczach i mokremu brukowi, poprawiliśmy przebieg trzech odcinków sieci ulic i hamowanie na rynku. Wóz w przygodzie lokalnej reaguje na obciążenia w stałym kroku 60 Hz.
+
+## Pobieranie i kadry · ZIP i APK 0.8.7
 
 [Pobierz grę](https://rdemb.github.io/atlas-pokolen/#pobieranie) lub przejdź prosto do [instalacji offline](https://rdemb.github.io/atlas-pokolen/gra/instalacja.html). Wersję internetową można zapisać na komputerze i telefonie. Spacer oraz opowieści działają bez sieci. Czat i wspólna rozgrywka wymagają połączenia.
 
@@ -107,7 +115,7 @@ Z menu można przetestować przejażdżkę w 1909 roku bez zmiany profilu. Po za
 
 Odrębny spacer gościnny z czatem dla wszystkich obecnych, spotkaniami przy napoju, pogodą i uprawą lnu. Bez rejestracji. Nie podawaj prywatnych danych. Postęp fabularny pozostaje na urządzeniu.
 
-Enter otwiera czat. Klawisze 1, 2 i 3 zapraszają do spotkania, M wycisza rozmowy, Esc wraca do menu. Limit testowy wynosi 100 sesji. W krótkiej próbie lokalnej połączyliśmy 100 symulowanych klientów. Taka próba nie mierzy płynności gry ani jakości sieci 100 graczy. Przez publiczne WSS sprawdzono dwie sesje. Otwarty test dotyczy rynku. Całe historyczne miasto jest w opracowaniu.
+Enter otwiera czat. Klawisze 1, 2 i 3 zapraszają do spotkania, M wycisza rozmowy, Esc wraca do menu. Limit testowy wynosi 100 sesji. W krótkiej próbie lokalnej połączyliśmy 100 symulowanych klientów. Taka próba nie mierzy płynności gry ani jakości sieci 100 graczy. Przez publiczne WSS sprawdzono dwie sesje. Test internetowy obejmuje rynek i sieć ulic. Całe historyczne miasto jest w opracowaniu.
 
 ## Prawa
 

@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- const BUILD=15, RELEASE='0.8.7';
+ const BUILD=16, RELEASE='0.8.8';
  const by=id=>document.getElementById(id);
  const setup=!!by('download');
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -19,7 +19,7 @@
  function showRelease(){
   const key='atlas-pokolen.mirsk.nowosci';
   try{if(localStorage.getItem(key)===RELEASE)return;}catch{}
-  news('Co nowego w '+RELEASE+'? Nowa mimika, płynniejsze kroki, detale kamienic i zajazd przy Mickiewicza 22.');
+  news('Co nowego w '+RELEASE+'? W Mirsku online wybierz Razem. Zaproś znajomych, załóżcie pracownię i wybierzcie jej przyszłość.');
   try{localStorage.setItem(key,RELEASE);}catch{}
  }
  if(setup){

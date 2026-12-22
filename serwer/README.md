@@ -1,6 +1,6 @@
 # Wspólny Mirsk
 
-Serwer obsługuje wspólny spacer po mieście i starsze wersje ograniczone do rynku. Jedna sesja mieści do 100 gości. To skonfigurowany limit testowy. Gracz widzi najwyżej 12 najbliższych osób. Wszyscy mają wspólny czat, czas, pogodę i uprawę lnu na rynku. Fabuła, zadania, pozostałe przedmioty fizyczne oraz oszczędności bohatera pozostają lokalne.
+Serwer obsługuje wspólny spacer po mieście i starsze wersje ograniczone do rynku. Jedna sesja mieści do 100 gości. To skonfigurowany limit testowy. Gracz widzi najwyżej 12 najbliższych osób. Wszyscy mają wspólny czat, czas, pogodę i uprawę lnu na rynku. Kampania indywidualna, pozostałe przedmioty fizyczne oraz oszczędności bohatera pozostają lokalne.
 
 ## Zgodność wersji
 
@@ -11,12 +11,26 @@ Serwer obsługuje wspólny spacer po mieście i starsze wersje ograniczone do ry
 
 Zaproszenie na kawę, herbatę lub piwo jest ważne minutę w miejscu wysłania. Gospodarz i dołączający muszą być najwyżej 3,5 m od tego miejsca. Po wejściu gość dostaje do 12 aktualnych zaproszeń z rynku. Po potwierdzeniu trybu miasta dostaje dodatkowo do 12 pozostałych. Zaproszenia spoza rynku trafiają tylko do klientów obsługujących miasto. Gdy gospodarz opuszcza rynek, jego lokalne zaproszenie znika ze starszych klientów. Jeśli wróci przed upływem minuty, nadal ważne zaproszenie pojawia się ponownie.
 
+## Wspólny warsztat od 0.8.8
+
+Po wejściu do miasta klient potwierdza obsługę grup przez `["rpg",1]`. Odpowiedź zawiera etap prac, skład własnej grupy, rozdział, propozycję, liczbę zgód, własny głos, znajomość kroniki i miejsce spotkania. Polecenia wysyła się przez `["do","/polecenie"]`. Starszy serwer ignoruje tę wiadomość. Nie wolno ponawiać jej jako tekstu publicznego. Czat lokalny ma promień 12 m. Zaproszenie do grupy wymaga odległości do 5 m i przyjęcia w ciągu 45 sekund. Pozycja, czat i głosy są przetwarzane w pamięci. Serwer pośredniczy w rozmowach, bez szyfrowania między graczami.
+
+| Cel | Polecenia |
+| --- | --- |
+| Grupa | `/razem numer`, `/tak numer`, `/wyjdz` |
+| Rozmowa i orientacja | `/tu tekst`, `/my tekst`, `/cel`, `/gdzie` |
+| Pracownia | `/miasto`, `/praca`, `/ksiega` |
+| Kronika | `/nauka`, `/zlecenie`, `/dalej`, `/jeszcze` |
+
+Zmiana składu grupy lub decyzji zeruje głosy. Ostatni członek pary może ponownie zaprosić kogoś w tym samym połączeniu i wznowić rozdział. Pracownia i zbiór lnu znikają po restarcie procesu. Do aktualizacji wymagane są oba pliki `rynek.py` i `sasiedzi.py`.
+
 ## Próby lokalne
 
 Wymagane są Python 3.12 i dołączone źródła websockets 16.0 (BSD, zobacz LICENSE-websockets.txt). Poniższe polecenia uruchamia się w katalogu `serwer`. Próby sieciowe otwierają tymczasowe gniazdo uniksowe i lokalny port na 127.0.0.1. Nie wymagają działającej usługi gry, dostępu do VPS ani połączenia z internetem.
 
 | Polecenie | Zakres |
 | --- | --- |
+| `python3 -B -S -m unittest testy proba_rpg` | Próby podstawowe i grupa online, zgody, rozmowy i warsztat |
 | `python3 -B -S testy.py Session -v` | Logika sesji, uprawnienia, granice, zaproszenia i zgodność wersji bez otwierania gniazd |
 | `python3 -B -S testy.py -v` | Powyższe oraz spotkanie daleko od rynku i współpraca dwóch wersji przez lokalne WebSocket |
 | `python3 -B -S testy.py --miasto-100` | 100 połączeń w mieście, ruch, zaproszenie, toast, czat, pogoda, odmowa 101. połączenia i sprzątanie sesji |

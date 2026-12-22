@@ -1,4 +1,5 @@
 """Atlas Pokoleń. Wspólna sesja Mirska. Dane wyłącznie w RAM."""
+from sasiedzi import Neighbours
 from heapq import nsmallest
 import asyncio, json, logging, math, time, unicodedata, os, sys, socket, contextlib
 from dataclasses import dataclass, field
@@ -33,6 +34,7 @@ class Guest:
     times:dict=field(default_factory=dict)
     out:asyncio.Queue=field(default_factory=lambda:asyncio.Queue(128))
     city:bool=False
+    rpg:bool=False
     def ready(self,key,period):
         now=time.monotonic()
         if now<self.times.get(key,0): return False
@@ -51,6 +53,7 @@ class Guest:
 class World:
     def __init__(self):
         self.people={}
+        self.hood=Neighbours()
         self.serial=0
         self.invitations={}
         self.next_event=0
@@ -142,6 +145,16 @@ class World:
     def act(self,p,m):
         if type(m)!=list or not m or type(m[0])!=str: return
         op=m[0]
+        # Oddzielna wiadomość, by tekst grupy nigdy nie trafiał na kanał ogólny.
+        if op=="rpg" and len(m)==2 and type(m[1])==int and m[1]==1 and p.city and not p.rpg:
+            p.rpg=True
+            self.hood.sync(self,[p.key])
+            return
+        if op in ("do","say") and len(m)==2:
+            line=clean(m[1])
+            if op=="do" or line.startswith("/"):
+                if p.rpg and line.startswith("/"):self.hood.handle(self,p,line)
+                return
         if op=='city' and len(m)==2 and type(m[1])==int and m[1]==1 and not p.city:
             p.city=True
             p.push(['city',1])
@@ -205,6 +218,7 @@ class World:
         finally:
             writer.cancel()
             await asyncio.gather(writer,return_exceptions=True)
+            self.hood.leave(self,p.key,True)
             del self.people[p.key]
             self.remove_invite(p.key)
             for inv in self.invitations.values():inv['joined'].discard(p.key)

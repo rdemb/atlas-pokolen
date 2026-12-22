@@ -16,7 +16,7 @@ test ! -e "$app" && test ! -e "$dest" || { echo 'Instalacja już istnieje'; exit
 if grep -Fq "$domain" "$cfg"; then echo 'Host już istnieje'; exit 1; fi
 if ss -Hltn 'sport = :28480' | grep -q .; then echo 'Port zajęty'; exit 1; fi
 getent ahostsv4 "$domain" | grep -q '^212.227.86.22 '
-python3 -BE -S testy.py
+python3 -BE -S -m unittest testy proba_rpg
 python3 -BE -S proba.py
 backup=$(mktemp -d /srv/atlas-pokolen/backups/caddy.XXXXXXXX)
 echo "Kopia: $backup"
@@ -29,7 +29,7 @@ install -d -m 755 "$app"
 cp -r websockets "$app/"
 find "$app/websockets" -type d -exec chmod 755 {} +
 find "$app/websockets" -type f -exec chmod 644 {} +
-install -m 644 rynek.py proba.py LICENSE-websockets.txt ../LICENSE "$app/"
+install -m 644 rynek.py sasiedzi.py proba.py LICENSE-websockets.txt ../LICENSE "$app/"
 install -m 644 "$unit" "$dest"
 applied=0
 rollback() {
