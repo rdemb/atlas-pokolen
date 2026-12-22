@@ -4,7 +4,7 @@ Historyczna gra 3D o losach dwóch pokoleń na Dolnym Śląsku. Pierwszy rozdzia
 
 [Zagraj w przeglądarce](https://rdemb.github.io/atlas-pokolen/gra/) · [Strona gry, kadry i historia](https://rdemb.github.io/atlas-pokolen/)
 
-Przy pierwszym wejściu przeglądarka pobiera około 208 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
+Przy pierwszym wejściu przeglądarka pobiera około 209 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
 
 | Wybór w menu | Rozgrywka |
 | --- | --- |

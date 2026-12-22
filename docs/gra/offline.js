@@ -1,6 +1,6 @@
 'use strict';
-const version='atlas-mirsk-shell-061-3';
-const shell=['./','index.html','start.js','index.js','index.audio.position.worklet.js','index.audio.worklet.js','paczka.json','mirsk.webmanifest','atlas192.png','atlas512.png','../media/targ.webp','../media/noto-serif.ttf'];
+const version='atlas-mirsk-shell-061-4';
+const shell=['./','index.html','start.js?v=4','index.js','index.audio.position.worklet.js','index.audio.worklet.js','paczka.json?v=4','mirsk.webmanifest','atlas192.png','atlas512.png','../media/targ.webp','../media/noto-serif.ttf'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await cache.addAll(shell);
@@ -16,7 +16,7 @@ self.addEventListener('fetch',event=>{
   const engine=u.pathname.endsWith('/index.wasm');
   event.respondWith((async()=>{
     const cache=await caches.open(version);
-    const cached=await cache.match(r);
+    const cached=await cache.match(r,{ignoreSearch:r.mode==='navigate'});
     if(cached)return cached;
     const response=await fetch(r);
     if(engine&&response.ok)await cache.put(r,response.clone()).catch(()=>{});

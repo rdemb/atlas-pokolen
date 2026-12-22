@@ -1,11 +1,11 @@
 {
-  "total": 167775948,
+  "total": 168583088,
   "wasm": 39514754,
   "parts": [
     [
-      "mirsk-4b5b0a30de6ea73b87b2.bin",
+      "mirsk-9b5cb403f0bfd932c958.bin",
       8388608,
-      "4b5b0a30de6ea73b87b2d751ba2444b262c184791499b66c6da10cee84a5f3a1"
+      "9b5cb403f0bfd932c9588bf6bddc7cc1b78834b3737b9eac857269502dad49a8"
     ],
     [
       "mirsk-73613a757465966601ca.bin",
@@ -63,9 +63,14 @@
       "881bbf3c9b4d2b7d4bbc816c67533ee490e8e40f3ab5abdbb70050ced813b4f2"
     ],
     [
-      "mirsk-e25136fb9317c94fbd9b.bin",
+      "mirsk-8850f7b9c4f904da6094.bin",
       8388608,
-      "e25136fb9317c94fbd9b1f028f60fa24f8368f28a950120ffe05672ffeaed9fc"
+      "8850f7b9c4f904da6094c0634c30b117cb56cf3051f575db98eaafc9884da2cc"
+    ],
+    [
+      "mirsk-f8de04e11e2027d9dc57.bin",
+      806960,
+      "f8de04e11e2027d9dc57337eb5bab7303858717d6e6604ada39e526e45f34815"
     ],
     [
       "mirsk-d31c56bda287ec0af3ec.bin",
@@ -98,15 +103,15 @@
       "e8b462df74777c3738cde6f193b5757c88f90affc056e67677c7bda30d6011fc"
     ],
     [
-      "mirsk-c92e9ef2e1cb524d83bf.bin",
+      "mirsk-d846ae1ad39670f265c5.bin",
       8388608,
-      "c92e9ef2e1cb524d83bf637673c4fce86c0cb6b549ed0c435114902cf9373566"
+      "d846ae1ad39670f265c51447d1c33aa092dbc6493186970889c7c6be3572739a"
     ],
     [
-      "mirsk-623feff2d4025a1c14c7.bin",
-      3788,
-      "623feff2d4025a1c14c71a614d29a6c67165a38397b784f1497bb408dac02d97"
+      "mirsk-f32d33b03b9dd5b6d82c.bin",
+      3968,
+      "f32d33b03b9dd5b6d82c6d6a0479d0380a017ffa887d644cedbec229a1e35c58"
     ]
   ],
-  "sha256": "e324c59956be2c9fbeea8763a58e5f47c9dc874e324b9bf3c6d9dbb2e1642e5a"
+  "sha256": "94d17286051e19d1728134b37aaa85e9a98b71a5803cd41a2c61ac7ad99b9067"
 }
