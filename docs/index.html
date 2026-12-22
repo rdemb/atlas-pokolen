@@ -33,7 +33,7 @@
    <h1 id="nazwa"><span>Atlas</span><br><span>Pokoleń</span></h1>
    <p>Matka prosi cię o ukrycie wzoru na tkaninie. Po&nbsp;dwudziestu pięciu latach wracasz do Mirska, żeby odkryć, kto go stworzył.</p>
    <div class="actions"><a class="primary" href="gra/"><i aria-hidden="true"></i>Zagraj w Mirsku</a><a class="sub" id="open" href="media/ida.mp4">Obejrzyj scenę <span class="arrow" aria-hidden="true"></span></a></div>
-   <div class="size">Wersja testowa · WebGL 2 · ok. 212 MB przy pierwszym wejściu</div>
+   <div class="size">Wersja testowa · WebGL 2 · ok. 220 MB przy pierwszym wejściu</div>
   </div>
   <div class="page caption"><span>Rozdział I &nbsp; · &nbsp; Mirsk</span><div class="sequence"><span>Mirsk &nbsp; / &nbsp; 1909</span><div class="timeline" aria-hidden="true"><div id="timebar"></div></div><button hidden id="motion" aria-label="Włącz animację rynku" title="Włącz animację rynku" aria-controls="panorama"><span aria-hidden="true"></span></button></div></div>
  </section>
@@ -64,13 +64,27 @@
   </div>
   <figure><img src="media/targ.webp" loading="lazy" width="1440" height="810" alt="Kwiaciarka Ida przed straganem wśród kamienic i żółtych liści."><figcaption><span>Rynek w Mirsku</span> <span>Scena z 1909 r.</span></figcaption></figure>
  </section>
+ <section class="page ride" id="ulice" aria-labelledby="spacer">
+  <figure>
+   <img src="media/aleja.webp" loading="lazy" width="1440" height="810" alt="Jesienna aleja przy Kwisie. Wzdłuż drogi ciągnie się szpaler drzew i drewniana poręcz.">
+   <figcaption><span>Okolice Kwisy</span><span>Kadr z gry · 0.8.0</span></figcaption>
+  </figure>
+  <div>
+   <div class="kicker"><b></b>Spacer po Mirsku &nbsp; / &nbsp; 36 miejsc</div>
+   <h2 id="spacer">Płótno dla piekarki</h2>
+   <p>Oskar miał przynieść płótno, zanim piekarka wyjmie chleb z pieca. Na placu przed dworcem został po nim tylko woźnica z osobliwą historią.</p>
+   <p>Idź za wskazówką lub skręć w boczną ulicę. Mapa pod klawiszem M pokazuje ulice, place i osiedla. Możesz też zacząć spacer w wybranym miejscu.</p>
+   <a class="primary" href="gra/?przygoda=miasto"><i aria-hidden="true"></i>Spaceruj po Mirsku</a>
+   <small>Próba dla jednej osoby. Współczesny plan miasta z interpretacją dawnych widoków. Wybory obowiązują do wyjścia ze spaceru.</small>
+  </div>
+ </section>
  <section class="page ride" id="w-siodle" aria-labelledby="trasa">
   <figure>
    <img src="media/roza.webp" loading="lazy" width="1440" height="810" alt="Kasztanka Róża z białą odmianą na czole i zielonym czaprakiem czeka na rynku.">
    <figcaption><span>Róża na rynku</span><span>Kadr z gry · 0.7.0</span></figcaption>
   </figure>
   <div>
-   <div class="kicker"><b></b>Nowa przygoda &nbsp; / &nbsp; 1909</div>
+   <div class="kicker"><b></b>W siodle &nbsp; / &nbsp; 1909</div>
    <h2 id="trasa">List bez adresu</h2>
    <p>W dniu otwarcia kolei na rynku zgubił się czteroletni chłopiec. Po latach jego syn przynosi kopertę z rysunkiem liścia. Kto wtedy odnalazł dziecko?</p>
    <p>Dosiądź Róży. Odszukaj Friedę albo zajrzyj do księgi kupca. Gdy na bruku zrobi się tłoczno, możesz zsiąść i dokończyć drogę pieszo.</p>
@@ -96,7 +110,7 @@
    </div>
    <div><div class="kicker">0.6.0 &nbsp; / &nbsp; 0.6.1</div><h3>Ta sama Ida</h3>
    <p>Spójrz na jej brwi, światło w oczach i wykończenie bluzki. W trakcie rozmowy Ida podąża wzrokiem za graczem. Gdy rusza, kosz kołysze się w rytm kroków.</p>
-   <p class="guide" hidden>Przesuń linię w kadrze. Po lewej zobaczysz poprzednią wersję, po prawej obecną.</p></div>
+   <p class="guide" hidden>Przesuń linię w kadrze. Po lewej zobaczysz poprzednią wersję, po prawej wersję 0.6.1.</p></div>
   </div>
  </div></section>
  <section class="page block notes" id="projekt" aria-labelledby="badania">
@@ -110,11 +124,11 @@
     <li><a href="https://mirsk.eu/burmistrz-przelomu-wiekow/">Feliks Chojnacki, „Burmistrz przełomu wieków”</a></li></ul></details>
   </div>
   <aside><img src="znak.svg" width="44" height="44" alt=""><h3>Jak powstaje gra?</h3>
-  <p>Mirsk to pierwsze miasto projektu. W prototypie można już przejść przez rynek, odwiedzić warsztat i usiąść przy krośnie. W przyszłości chcemy wspólnie odtworzyć kolejne miejscowości.</p>
+  <p>Mirsk to pierwsze miasto projektu. W osobnym spacerze można wyjść poza rynek, dojść do dworca, przejść nad Kwisę i dotrzeć do 36 ulic, placów i osiedli z naszego wykazu adresów. W przyszłości chcemy wspólnie odtworzyć kolejne miejscowości.</p>
   <p><strong>Trwają otwarte testy.</strong> Zwiedź rynek samodzielnie lub spotkaj się z innymi graczami. Pierwsze uruchomienie wymaga WebGL 2, wolnej pamięci i stabilnego połączenia.</p>
   <a class="primary" href="gra/">Zagraj w przeglądarce <span aria-hidden="true">→</span></a>
   <details><summary>Jak zacząć?</summary>
-  <p>Wybierz Enter, żeby zacząć własną historię. Klawisz P otwiera spacer po rynku w 1909 roku. Poruszaj się przez WASD, rozmawiaj przez C. Kliknij w obraz, żeby rozglądać się myszą, albo użyj strzałek. Na telefonie obróć ekran i użyj przycisków dotykowych.</p>
+  <p>Wybierz Enter, żeby zacząć własną historię. U otwiera spacer po mieście, M pokazuje mapę, a E rozpoczyna rozmowę w pobliżu jednego z czworga bohaterów. Klawisz P otwiera spacer po rynku w 1909 roku. Poruszaj się przez WASD, rozmawiaj przez C. Kliknij w obraz, żeby rozglądać się myszą, albo użyj strzałek. Na telefonie obróć ekran i użyj przycisków dotykowych.</p>
   <p>W trybie online wybierz „Wspólny rynek” albo O, potem „Dołącz”. Enter otwiera czat. Klawisze 1, 2 i 3 zapraszają na kawę, piwo lub herbatę. M wycisza czat, Esc wraca do menu.</p></details>
   <details><summary>Wspólny rynek i prywatność</summary>
   <p>Bez konta. Wszyscy goście widzą wiadomości. Używaj pseudonimu i nie podawaj danych osobowych. Serwer przydziela numer gościa i obsługuje ruch, czat i spotkania w pamięci. Monety gościa znikają po wyjściu. Kampania i jej zapis pozostają na Twoim urządzeniu.</p>

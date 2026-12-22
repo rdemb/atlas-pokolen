@@ -4,16 +4,23 @@ Historyczna gra 3D o losach dwóch pokoleń na Dolnym Śląsku. Pierwszy rozdzia
 
 [Zagraj w przeglądarce](https://rdemb.github.io/atlas-pokolen/gra/) · [Strona gry, kadry i historia](https://rdemb.github.io/atlas-pokolen/)
 
-Przy pierwszym wejściu przeglądarka pobiera około 212 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
+Przy pierwszym wejściu przeglądarka pobiera około 220 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
 
 | Wybór w menu | Rozgrywka |
 | --- | --- |
 | Enter | Własna postać i fabuła z lokalnym zapisem |
+| U | [Spacer po Mirsku](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=miasto) · mapa miasta i „Płótno dla piekarki” |
 | L | [List bez adresu](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=list) · konna przygoda z dwiema drogami do celu |
 | P | Spacer po rynku w 1909 r. WASD porusza postacią, C rozpoczyna rozmowę |
 | O, potem Enter | Dołączenie do wspólnego rynku jako gość |
 | I | Widok Mirska i Gór Izerskich. Współczesny model terenu z elementami interpretacji |
 | K | Warsztat tkacki |
+
+## Spacer po Mirsku · 0.8.0
+
+Z rynku możesz dojść na plac Dworcowy, przez Kościuszki nad Kwisę i wrócić do piekarki. Klawisz M otwiera plan miasta. Wybierz cel myszą lub strzałkami. Enter wskazuje drogę, X przenosi w wybrane miejsce, R wznawia prowadzenie do kolejnej rozmowy. WASD porusza postacią, Shift uruchamia bieg, E lub C zaczyna rozmowę. Na telefonie użyj przycisków na ekranie i lewego drążka. Spacer jest jednoosobowy. Wybory i lista odwiedzonych miejsc są dostępne do wyjścia z tego trybu.
+
+W wycinku PRG i BDOT10k znaleźliśmy 36 nazw ulic, placów i osiedli oraz 194 nazwane odcinki o łącznej długości ok. 18,86 km. [Wykaz celów](docs/ulice.csv) zawiera też pełne nazwy PRG, liczbę odcinków i długość przykładowego dojścia. Dane opisują współczesne miasto. Historyczny wygląd domów, drzew i przepraw jest interpretacją. Część bezimiennych dróg i ścieżek tworzy odrębne fragmenty. Plan służy wyłącznie do gry.
 
 ## List bez adresu · 0.7.0
 
