@@ -11,7 +11,7 @@ async function fetchPart(cache,[name,size,hash]) {
   for(let attempt=0;attempt<3;attempt++) {
     try {
       const hit = !attempt && cache && await cache.match(path).catch(()=>null);
-      const response = hit || await fetch(path,{cache:attempt?'reload':'default',signal:AbortSignal.timeout(90000)});
+      const response = hit || await fetch(path,{cache:attempt?'reload':'default',signal:AbortSignal.timeout?.(90000)});
       if(!response.ok) throw Error('HTTP '+response.status);
       const data = await response.arrayBuffer();
       if(data.byteLength!==size || await sha(data)!==hash) throw Error('Uszkodzony fragment.');
@@ -44,8 +44,9 @@ async function unpack(manifest,report) {
 
 async function launch() {
   if(typeof Engine==='undefined') throw Error('Nie udało się wczytać silnika. Sprawdź połączenie.');
-  if(Engine.getMissingFeatures({threads:false}).length)
-    throw Error('Gra wymaga WebGL 2 i bezpiecznego połączenia HTTPS. Włącz przyspieszenie graficzne i zaktualizuj przeglądarkę.');
+  if(!window.isSecureContext) throw Error('Otwórz stronę gry przez HTTPS.');
+  if(!Engine.isWebGLAvailable(2)) throw Error('Ta przeglądarka nie udostępnia WebGL 2.');
+  if(Engine.getMissingFeatures({threads:false}).length) throw Error('Zaktualizuj przeglądarkę, aby pobrać grę.');
   if ('serviceWorker' in navigator) {
     const install=navigator.serviceWorker.register('./offline.js').then(()=>navigator.serviceWorker.ready).catch(()=>null);
     await Promise.race([install,new Promise(resolve=>setTimeout(resolve,2400))]);
@@ -77,6 +78,39 @@ launch().catch(error=>{
   el('info').textContent=error instanceof Error && !/^(?:Failed|Network|Load|Out of|WebAssembly)/.test(error.message)
     ? error.message : 'Nie udało się otworzyć miasta. Sprawdź sieć i wolną pamięć urządzenia.';
   el('help').textContent='Pierwsze wejście wymaga pobrania około 208 MB. Zamknij zbędne karty lub spróbuj w innej przeglądarce z WebGL 2.';
+  if(error?.message?.includes('WebGL 2')) {
+    el('help').textContent='Otwórz grę bezpośrednio w aktualnym Chrome, Edge, Firefox lub Safari. Włącz przyspieszenie grafiki w ustawieniach przeglądarki i uruchom ją ponownie. Nie musisz pobierać gry, żeby sprawdzić serwer.';
+  }
+  el('load').classList.add('error');
+  el('network').hidden=false;
   el('again').hidden=false;
   el('bar').hidden=true;
 });
+
+// Rzeczywista odpowiedź protokołu, bez konta, awatara i publikowania czatu.
+el('diagnose').onclick=()=>{
+  const button=el('diagnose'),status=el('status');
+  button.disabled=true;
+  status.textContent='Łączę z serwerem Mirska…';
+  let ws,ended=false;
+  const timer=setTimeout(()=>finish('Serwer nie odpowiedział w ciągu 10 sekund.'),10000);
+  function finish(msg) {
+    if(ended) return;
+    ended=true;
+    clearTimeout(timer);
+    status.textContent=msg;
+    button.disabled=false;
+    ws?.close();
+  }
+  try {
+    ws=new WebSocket('wss://atlas-pokolen.212-227-86-22.sslip.io/mirsk');
+    ws.onmessage=e=>{
+      try {
+        const [type,,limit]=JSON.parse(e.data);
+        if(type==='hello'&&Number.isInteger(limit)) finish('Połączenie działa. Serwer przyjął gościa testowego i zwolnił miejsce. Limit testowy wynosi '+limit+'.');
+        if(type==='full') finish('Połączenie działa. Wszystkie miejsca są zajęte.');
+      } catch { finish('Nieznana odpowiedź serwera.'); }
+    };
+    ws.onclose=ws.onerror=()=>finish('Nie udało się połączyć. Sprawdź dostęp do internetu i spróbuj ponownie.');
+  } catch { finish('Ta przeglądarka nie obsługuje połączenia z rynkiem.'); }
+};

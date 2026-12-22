@@ -21,7 +21,7 @@ button{color:#10231f;background:#e9c78e;border-radius:4px;padding:.65rem 1rem;bo
 p{margin:0;max-width:43ch}small{color:#e9c78e;letter-spacing:.17em;font-weight:600;text-transform:uppercase}
 progress{appearance:none;display:block;width:min(410px,86vw);height:5px;border:none;background:#fff3;margin:1.55rem 0 1rem;accent-color:#e9c78e}
 progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress-value{background:#e9c78e}progress::-moz-progress-bar{background:#e9c78e}
-#help{margin:1rem 0;opacity:.85;font-size:.94rem}.links{margin-top:1.3rem}
+#status{color:#edd4a7;font-size:.95rem;margin-bottom:.6rem}#diagnose{font-size:.92rem;color:#ffe0ac;padding:.3rem 0;text-decoration:underline;text-underline-offset:4px;background:none}#load.error{overflow:auto;align-content:safe center;padding-block:24px}#help{margin:1rem 0;opacity:.85;font-size:.94rem}.links{margin-top:1.3rem}
 #rotate{display:none;position:fixed;inset:0;text-align:center;place-content:center;background:#10231f;padding:1.5rem}
 @media (orientation:portrait) and (pointer:coarse){body.ready #rotate{display:grid}}
 @media(max-height:460px){#load{padding:4vh 8vw}#help,.links,progress{margin:.65rem 0}h1{font-size:38px}}
@@ -36,6 +36,7 @@ progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress
 <progress id="bar" max="100" value="0" aria-label="Ładowanie gry"></progress>
 <p id="info" role="status">Przygotowuję grę…</p>
 <p id="help">P otwiera spacer solo. Wybierz O i Enter, żeby dołączyć do wspólnego rynku. Na telefonie obróć ekran i dotknij wybranego trybu.</p>
+<div id="network" hidden><button id="diagnose">Sprawdź połączenie z rynkiem</button><p id="status" role="status">Test na chwilę dołącza jako gość. Nie wysyła wiadomości.</p></div>
 <noscript>Włącz JavaScript, aby uruchomić grę.</noscript>
 <div class="links"><button hidden id="again">Spróbuj ponownie</button><a href="../">← Wróć do strony gry</a></div>
 </main>
