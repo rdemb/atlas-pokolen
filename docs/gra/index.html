@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#10231f">
 <title>Zagraj · Atlas Pokoleń — Mirsk</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mirsk">
 <link rel="manifest" href="mirsk.webmanifest">
 <link rel="icon" href="atlas192.png">
 <link rel="apple-touch-icon" href="atlas192.png">
@@ -25,20 +27,25 @@ progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress
 #rotate{display:none;position:fixed;inset:0;text-align:center;place-content:center;background:#10231f;padding:1.5rem}
 @media (orientation:portrait) and (pointer:coarse){body.ready #rotate{display:grid}}
 @media(max-height:460px){#load{padding:4vh 8vw}#help,.links,progress{margin:.65rem 0}h1{font-size:38px}}
+#news{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));padding:.85rem 1rem;max-width:min(23rem,90vw);border-left:3px solid #edcd95;border-radius:4px;background:#10231ff2;color:#fff4d8;pointer-events:none;box-shadow:0 6px 26px #0003;font:15px/1.5 system-ui,sans-serif}
+body.ready #news{top:env(safe-area-inset-top,0px);bottom:auto;right:50%;transform:translateX(50%);padding:.45em .8em;max-width:90vw;width:max-content;font-size:13px}
+.links a{display:inline-block;margin-right:1rem}
+@media(max-width:700px),(max-height:460px){#news{font-size:.8rem;top:env(safe-area-inset-top,0px);bottom:auto;right:0;max-width:100%;padding:.4em .8em}#load{overflow-y:auto;align-content:safe center;padding-top:max(4rem,env(safe-area-inset-top))}}
 </style>
-<script defer src="index.js"></script><script defer src="start.js?v=13"></script>
+<script defer src="aplikacja.js?v=15"></script><script defer src="index.js"></script><script defer src="start.js?v=15"></script>
 </head>
 <body>
 <canvas id="canvas" tabindex="0" aria-label="Atlas Pokoleń, historyczna gra 3D"></canvas>
 <main id="load">
-<small>Dolny Śląsk &nbsp; / &nbsp; Wersja testowa 0.8.5</small>
+<small>Dolny Śląsk &nbsp; / &nbsp; Wersja testowa 0.8.7</small>
 <h1>Mirsk</h1>
 <progress id="bar" max="100" value="0" aria-label="Ładowanie gry"></progress>
 <p id="info" role="status">Przygotowuję grę…</p>
 <p id="help">U otwiera spacer po Mirsku. M pokazuje mapę, B zmienia pogodę, Q zapisuje spacer i wraca do menu. Na telefonie obróć ekran poziomo.</p>
 <div id="network" hidden><button id="diagnose">Sprawdź połączenie z rynkiem</button><p id="status" role="status">Test na chwilę dołącza jako gość. Nie wysyła wiadomości.</p></div>
 <noscript>Włącz JavaScript, aby uruchomić grę.</noscript>
-<div class="links"><button hidden id="again">Spróbuj ponownie</button><a href="../">← Wróć do strony gry</a></div>
+<div class="links"><button hidden id="again">Spróbuj ponownie</button><a href="instalacja.html">Pobierz grę i aktualizacje</a><a href="../">← Wróć do strony gry</a></div>
 </main>
-<div id="rotate"><small>Atlas Pokoleń</small><h1>Obróć ekran</h1><p>W poziomie zobaczysz cały rynek i przyciski sterowania.</p><div class="links"><a href="../">Wróć do strony gry</a></div></div>
+<div id="rotate"><small>Atlas Pokoleń</small><h1>Obróć ekran</h1><p>W poziomie zobaczysz cały rynek i przyciski sterowania.</p><div class="links"><a href="instalacja.html">Pobieranie i aktualizacje</a><a href="../">Wróć do strony gry</a></div></div>
+<aside id="news" role="status" hidden><span id="newsText"></span></aside>
 </body></html>

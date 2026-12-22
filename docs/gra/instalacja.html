@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10231f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mirsk">
+<title>Mirsk offline · Atlas Pokoleń</title>
+<link rel="manifest" href="mirsk.webmanifest">
+<link rel="icon" href="atlas192.png">
+<link rel="apple-touch-icon" href="atlas192.png">
+<script src="aplikacja.js?v=15" defer></script>
+<style>
+@font-face{font-family:Atlas;src:url(../media/noto-serif.ttf);font-display:swap}
+:root{color-scheme:dark;--paper:#f8efdb;--gold:#edcd95;--line:#ead6a740;--muted:#c0d0c8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);font:16px/1.58 system-ui,sans-serif;background:#10231f}
+a{color:var(--gold);text-underline-offset:.25em}
+h1,h2{font-family:Atlas,Georgia,serif;font-weight:400;margin:0;line-height:1.13}
+h1{font-size:clamp(3.1rem,6.8vw,6.5rem);letter-spacing:-.06em;max-width:9ch}
+h2{font-size:1.8rem;letter-spacing:-.035em;margin:.32em 0 .6em}
+p{margin:.5em 0;color:var(--muted)}
+main{display:grid;grid-template-columns:1fr 1.15fr;min-height:100svh}
+header{height:100svh;position:sticky;top:0;padding:clamp(2rem,5vw,5rem);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#061610b5,transparent 36%,#10231f33 46%,#10231ff7),url(../media/targ.webp) 52% center/cover}
+header>a{display:flex;gap:.8em;align-items:center;text-decoration:none;font:1.38rem Atlas,Georgia,serif;color:var(--paper)}
+header img{border-radius:11px;width:43px;height:43px}
+small{font-size:.77rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+header small{display:block;margin-bottom:1em}
+article{align-self:center;width:min(100%,46rem);margin:auto;padding:3rem clamp(1.7rem,5vw,5rem);padding-bottom:max(3rem,env(safe-area-inset-bottom))}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav a{text-decoration:none}
+section{padding:1.8rem 0;border-bottom:1px solid var(--line)}
+button,.button{font:inherit;font-weight:650;cursor:pointer;border:1px solid #e0c29685;padding:.83em 1.2em;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--gold);background:#26433c}
+button:hover,.button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.64;cursor:progress}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#download{background:var(--gold);color:#152821}
+#check{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:.4em 0;font-size:.95rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:1.2em}
+#state{min-height:1.58em;font-size:.95rem;color:var(--gold);margin-top:.92em}
+progress{display:block;accent-color:var(--gold);width:100%;height:8px;margin-top:1.3em}
+[hidden]{display:none!important}
+details{border-top:1px solid var(--line);margin-top:.9em;padding-top:.83em}
+summary{cursor:pointer;color:var(--gold);font-weight:550}
+#install{margin-top:.8rem}#release{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+#changes{font-size:.95rem;margin-bottom:.65em}
+footer{padding-top:1.45rem;font-size:.9rem}
+@media(max-width:800px){
+main{display:block}header{position:relative;height:auto;min-height:34svh;gap:3.3rem;padding:max(1.3rem,env(safe-area-inset-top)) 1.45rem 1.3rem;background-position:center,50% 45%}
+header>a{font-size:1.12rem}header img{width:35px;height:35px}header small{margin-bottom:.55em}
+h1{font-size:clamp(2.6rem,10vw,4.2rem);max-width:13ch}h2{font-size:1.56rem}article{padding:1.1rem 1.45rem 2.4rem}
+section{padding:1.45rem 0}nav{font-size:.94rem}.actions>*{flex:1 1 auto;padding:.8em .75em}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="../"><img src="atlas192.png" width="43" height="43" alt=""> Atlas Pokoleń</a>
+<div><small>Dolny Śląsk &nbsp; / &nbsp; 1909</small><h1>Mirsk offline</h1></div>
+</header>
+<article>
+<nav><a href="../">← Strona gry</a><small>Wersja testowa 0.8.7</small></nav>
+<section>
+<small>01 &nbsp; / &nbsp; Aplikacja internetowa</small>
+<h2>Dodaj ikonę do ekranu</h2>
+<p id="guide">W menu Chrome wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Na iPhonie użyj Safari.</p>
+<button type="button" id="install" hidden>Dodaj aplikację</button>
+<details><summary>Windows, Android, iPhone i iPad</summary>
+<p><strong>Windows</strong> · W Chrome lub Edge wybierz ikonę instalacji w pasku adresu, jeśli jest dostępna. Możesz też poniżej pobrać grę do pamięci przeglądarki i dodać stronę gry do zakładek.</p>
+<p><strong>iPhone i iPad</strong> · W Safari otwórz menu udostępniania, wybierz „Do ekranu początkowego”, włącz „Otwórz jako aplikację internetową”, jeśli widzisz tę opcję, i stuknij „Dodaj”.</p>
+<p><strong>Android</strong> · Otwórz tę stronę w Chrome. Stuknij ⋮ i wybierz dodanie do ekranu głównego lub instalację. Potwierdź komunikat systemowy.</p>
+<p>Otwórz ikonę z dostępem do internetu. Aplikacja może mieć oddzielną pamięć od przeglądarki. Używaj tego samego urządzenia, profilu i adresu gry.</p></details>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; <span id="size">ok. 229 MB</span></small>
+<h2>Zabierz miasto ze sobą</h2>
+<p>Przy pierwszym wejściu przez ikonę gra pobierze dane. Możesz też zapisać je tutaj. Użyj Wi-Fi i pozostaw stronę otwartą. Bez sieci działają spacer i opowieści. Mirsk online potrzebuje połączenia.</p>
+<div class="actions"><button type="button" id="download" disabled>Pobierz grę</button><a class="button" href="./">Zagraj teraz →</a></div>
+<progress id="progress" max="1" value="0" aria-label="Pobieranie Mirska" hidden></progress>
+<p role="status" id="state">Sprawdzam dostępność gry…</p>
+<noscript>Włącz JavaScript, aby zapisać grę na urządzeniu.</noscript>
+</section>
+<section>
+<div id="release"><h2>Co nowego?</h2><button id="check" type="button">Sprawdź aktualizacje</button></div>
+<p id="changes">W 0.8.7 przyjrzyj się spojrzeniom rozmówców i temu, jak przenoszą ciężar podczas skrętu. Odszukaj szyld piekarni na rynku i dawny zajazd przy Mickiewicza 22.</p>
+<p id="update" role="status">Przy wejściu online sprawdzamy nowe wydania i pobieramy zmiany. Po zamknięciu wszystkich okien gry aktualizacja uruchomi się przy kolejnym starcie.</p>
+</section>
+<footer><p>Potrzebujesz WebGL 2 i miejsca w pamięci urządzenia. System może usunąć pobrane pliki, gdy zabraknie miejsca. Usunięcie danych witryny może skasować także lokalne zapisy postaci.</p></footer>
+</article>
+</main>
+</body></html>

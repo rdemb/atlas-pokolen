@@ -1,4 +1,4 @@
-"""Atlas Pokoleń. Wspólny rynek Mirska. Dane wyłącznie w RAM."""
+"""Atlas Pokoleń. Wspólna sesja Mirska. Dane wyłącznie w RAM."""
 from heapq import nsmallest
 import asyncio, json, logging, math, time, unicodedata, os, sys, socket, contextlib
 from dataclasses import dataclass, field
@@ -8,6 +8,16 @@ from websockets.exceptions import ConnectionClosed
 LIMIT=100
 PORT=28480
 DRINKS=('kawa','piwo','herbata')
+# Ta sama płaszczyzna XZ w metrach co w terenie gry.
+def on_market(x,z):
+    return -75<=x<=75 and -75<=z<=75
+
+def valid_pose(city,x,z,yaw):
+    if not all(type(v) in (float,int) for v in (x,z,yaw)):return False
+    if not -3.15<=yaw<=3.15:return False
+    if city:return -2900<=x<=3030 and -2420<=z<=3250
+    return on_market(x,z)
+
 def clean(s):
     if not isinstance(s,str): return ''
     s=unicodedata.normalize('NFC',s)
@@ -22,6 +32,7 @@ class Guest:
     quiet:bool=False
     times:dict=field(default_factory=dict)
     out:asyncio.Queue=field(default_factory=lambda:asyncio.Queue(128))
+    city:bool=False
     def ready(self,key,period):
         now=time.monotonic()
         if now<self.times.get(key,0): return False
@@ -86,8 +97,40 @@ class World:
     def all(self,msg):
         for p in self.people.values(): p.push(msg)
     def note(self,msg): self.all(['note',msg])
+    def event(self,msg,market):
+        for p in self.people.values():
+            if p.city or market:p.push(msg)
+    def replay(self,p,market):
+        # Najpierw odfiltruj, żeby odległe zaproszenia nie wypierały lokalnych.
+        now=time.monotonic()
+        offers=[inv['msg'] for inv in self.invitations.values()
+                if inv['market']==market and inv['expires']>now]
+        for msg in offers[-12:]:p.push(msg)
     def remove_invite(self,k):
-        if self.invitations.pop(k,None): self.all(['end',k])
+        inv=self.invitations.pop(k,None)
+        if inv:self.event(['end',k],inv['market'])
+    def move(self,p,x,z,yaw):
+        if not valid_pose(p.city,x,z,yaw):return
+        p.loc=[round(v,3) for v in (x,z,yaw)]
+        inv=self.invitations.get(p.key)
+        if not inv:return
+        # Miejsce spotkania jest stałe. Po wyjściu gospodarza schowaj również
+        # jego lokalne zaproszenie w starszych klientach, aż wróci na rynek.
+        visible=on_market(*inv['msg'][3:5]) and on_market(*p.loc[:2])
+        if inv['market']!=visible and inv['expires']>time.monotonic():
+            inv['market']=visible
+            for other in self.people.values():
+                if not other.city:other.push(inv['msg'] if visible else ['end',p.key])
+    def frames(self):
+        positions=[[p.key,*p.loc] for p in self.people.values() if p.loc]
+        market=[r for r in positions if on_market(r[1],r[2])]
+        for p in self.people.values():
+            if not p.loc:continue
+            x,z,_=p.loc
+            pool=positions if p.city else market
+            near=nsmallest(12,(r for r in pool if r[0]!=p.key),
+                           key=lambda r:(r[1]-x)**2+(r[2]-z)**2)
+            p.push(['frame',near,len(self.people)])
     async def snapshots(self):
         while True:
             await asyncio.sleep(.1)
@@ -95,18 +138,16 @@ class World:
             if time.monotonic()-self.last>=1.:self.cycle(time.monotonic())
             for key,inv in list(self.invitations.items()):
                 if inv['expires']<=time.monotonic(): self.remove_invite(key)
-            positions=[[p.key,*p.loc] for p in self.people.values() if p.loc]
-            for p in self.people.values():
-                if not p.loc:continue
-                x,z,_=p.loc
-                near=nsmallest(12,(r for r in positions if r[0]!=p.key),
-                               key=lambda r:(r[1]-x)**2+(r[2]-z)**2)
-                p.push(['frame',near,len(self.people)])
+            self.frames()
     def act(self,p,m):
         if type(m)!=list or not m or type(m[0])!=str: return
         op=m[0]
-        if op=='go' and len(m)==4 and p.ready('go',.035):
-            if all(type(x) in (float,int) and -75<=x<=75 for x in m[1:]):p.loc=[round(x,3) for x in m[1:]]
+        if op=='city' and len(m)==2 and type(m[1])==int and m[1]==1 and not p.city:
+            p.city=True
+            p.push(['city',1])
+            self.replay(p,False)
+        elif op=='go' and len(m)==4 and p.ready('go',.035):
+            self.move(p,*m[1:])
         elif op=='say' and len(m)==2 and not p.quiet and p.ready('say',.8):
             text=clean(m[1])
             now=time.monotonic()
@@ -122,17 +163,19 @@ class World:
             self.next_event+=1
 
             msg=['invite',p.key,m[1],*p.loc[:2],self.next_event]
-            self.invitations[p.key]=dict(msg=msg,expires=time.monotonic()+60,joined={p.key})
-            self.all(msg)
+            market=on_market(*msg[3:5])
+            self.invitations[p.key]=dict(msg=msg,expires=time.monotonic()+60,joined={p.key},market=market)
+            self.event(msg,market)
         elif op=='join' and len(m)==3 and type(m[1])==int and type(m[2])==int and p.loc and not p.quiet and p.ready('join',.45):
             inv=self.invitations.get(m[1])
             if not inv or inv['msg'][5]!=m[2] or p.key in inv['joined'] or inv['expires']<=time.monotonic():return
+            if not p.city and not inv['market']:return
             spot=inv['msg'][3:5]
             if any(math.dist(q.loc[:2],spot)>3.5 for q in (p,self.people[m[1]])):
                 p.push(['note','Oboje podejdźcie w pobliże miejsca spotkania.'])
                 return
             inv['joined'].add(p.key)
-            self.all(['toast',m[1],p.key,inv['msg'][2]])
+            self.event(['toast',m[1],p.key,inv['msg'][2]],inv['market'] and on_market(*p.loc[:2]))
         elif op=='garden':self.garden(p)
         elif op=='cancel': self.remove_invite(p.key)
     async def connect(self,ws):
@@ -144,7 +187,7 @@ class World:
         p=Guest(self.serial,ws)
         self.people[p.key]=p
         p.push(["hello",p.key,LIMIT])
-        for inv in list(self.invitations.values())[-12:]:p.push(inv['msg'])
+        self.replay(p,True)
         self.note(f'Gość {p.key} wchodzi na rynek.')
         writer=asyncio.create_task(p.write())
         start=time.monotonic()

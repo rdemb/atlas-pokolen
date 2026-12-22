@@ -3,3 +3,14 @@ __pycache__/
 .env
 .venv/
 *.log
+
+# Paczki natywne i klucze wydawcy pozostają poza repozytorium.
+/docs/pobieranie/
+*.apk
+*.aab
+*.p12
+*.jks
+*.keystore
+*.pfx
+*.key
+export_credentials.cfg

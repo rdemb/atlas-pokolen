@@ -98,6 +98,337 @@ const streets=[
  ]
 ];
 shots.push(...streets);
+const updated={folder:'mirsk86',from:'0.8.5',to:'0.8.6'};
+const recent=[
+ [
+  "anna",
+  "Anna",
+  "Anna · 1884",
+  "Przesuń linię wzdłuż powiek i ust tkaczki. Podczas mówienia widać teraz brzeg górnych zębów.",
+  "To postać fikcyjna. Animacja korzysta z zapisanego tekstu. Kostium i fryzura są autorską interpretacją epoki.",
+  [
+   "Album w grze",
+   "gra/?przygoda=portrety"
+  ]
+ ],
+ [
+  "robert",
+  "Robert",
+  "Robert · 1909",
+  "Zwróć uwagę na wąsy kupca, cień przy skroniach i kierunek spojrzenia.",
+  "To postać fikcyjna. Animacja korzysta z zapisanego tekstu. Kostium i fryzura są autorską interpretacją epoki.",
+  [
+   "Album w grze",
+   "gra/?przygoda=portrety"
+  ]
+ ],
+ [
+  "mina",
+  "Mina",
+  "Mina · 1909",
+  "Spójrz na linię włosów nad czołem i stójkę bluzki.",
+  "To postać fikcyjna. Animacja korzysta z zapisanego tekstu. Kostium i fryzura są autorską interpretacją epoki.",
+  [
+   "Album w grze",
+   "gra/?przygoda=portrety"
+  ]
+ ],
+ [
+  "fritz",
+  "Fritz",
+  "Fritz · 1909",
+  "Zobacz, jak światło odbija się w oczach szewca w cieniu kapelusza.",
+  "To postać fikcyjna. Animacja korzysta z zapisanego tekstu. Kostium i fryzura są autorską interpretacją epoki.",
+  [
+   "Album w grze",
+   "gra/?przygoda=portrety"
+  ]
+ ],
+ [
+  "paula",
+  "Paula",
+  "Paula · 1909",
+  "Przyjrzyj się oczom i włosom Pauli od strony ucha.",
+  "To postać fikcyjna. Animacja korzysta z zapisanego tekstu. Kostium i fryzura są autorską interpretacją epoki.",
+  [
+   "Album w grze",
+   "gra/?przygoda=portrety"
+  ]
+ ],
+ [
+  "karl",
+  "Karl",
+  "Karl · 1909",
+  "Porównaj światło na policzku i ruch ust listonosza.",
+  "To postać fikcyjna. Animacja korzysta z zapisanego tekstu. Kostium i fryzura są autorską interpretacją epoki.",
+  [
+   "Album w grze",
+   "gra/?przygoda=portrety"
+  ]
+ ],
+ [
+  "wilhelm",
+  "Wilhelm",
+  "Wilhelm · 1909",
+  "Sprawdź, jak układa się zarost nad wargą woźnicy.",
+  "To postać fikcyjna. Animacja korzysta z zapisanego tekstu. Kostium i fryzura są autorską interpretacją epoki.",
+  [
+   "Album w grze",
+   "gra/?przygoda=portrety"
+  ]
+ ],
+ [
+  "ida",
+  "Ida",
+  "Ida · 1909",
+  "Spójrz pod rondo kapelusza i na wykończenie kołnierza.",
+  "To postać fikcyjna. Animacja korzysta z zapisanego tekstu. Kostium i fryzura są autorską interpretacją epoki.",
+  [
+   "Album w grze",
+   "gra/?przygoda=portrety"
+  ]
+ ],
+ [
+  "glowackiego",
+  "Głowackiego",
+  "Głowackiego · stolarka i szkło",
+  "Przesuń linię przez ramy okienne i parapety. W szybach widać przybliżony zarys sąsiedniej zabudowy.",
+  "Wygląd ram, zasłon i głębokość wnęk są interpretacją. Współczesny model pokrycia terenu pomaga obliczać odbicia. Nie znamy wyglądu każdego okna z początku XX wieku.",
+  [
+   "Metoda rekonstrukcji",
+   "materialy.html#domy"
+  ]
+ ],
+ [
+  "prosta",
+  "Prosta",
+  "Prosta · stolarka i szkło",
+  "Przesuń linię przez ramy okienne i parapety. W szybach widać przybliżony zarys sąsiedniej zabudowy.",
+  "Wygląd ram, zasłon i głębokość wnęk są interpretacją. Współczesny model pokrycia terenu pomaga obliczać odbicia. Nie znamy wyglądu każdego okna z początku XX wieku.",
+  [
+   "Metoda rekonstrukcji",
+   "materialy.html#domy"
+  ]
+ ],
+ [
+  "mickiewicza",
+  "Mickiewicza",
+  "Mickiewicza · stolarka i szkło",
+  "Przesuń linię przez ramy okienne i parapety. W szybach widać przybliżony zarys sąsiedniej zabudowy.",
+  "Wygląd ram, zasłon i głębokość wnęk są interpretacją. Współczesny model pokrycia terenu pomaga obliczać odbicia. Nie znamy wyglądu każdego okna z początku XX wieku.",
+  [
+   "Metoda rekonstrukcji",
+   "materialy.html#domy"
+  ]
+ ],
+ [
+  "betleja",
+  "Betleja",
+  "Betleja · stolarka i szkło",
+  "Przesuń linię przez ramy okienne i parapety. W szybach widać przybliżony zarys sąsiedniej zabudowy.",
+  "Wygląd ram, zasłon i głębokość wnęk są interpretacją. Współczesny model pokrycia terenu pomaga obliczać odbicia. Nie znamy wyglądu każdego okna z początku XX wieku.",
+  [
+   "Metoda rekonstrukcji",
+   "materialy.html#domy"
+  ]
+ ],
+ [
+  "prosta14",
+  "Prosta 14",
+  "Prosta 14 · stolarka i szkło",
+  "Przesuń linię przez ramy okienne i parapety. W szybach widać przybliżony zarys sąsiedniej zabudowy.",
+  "Wygląd ram, zasłon i głębokość wnęk są interpretacją. Współczesny model pokrycia terenu pomaga obliczać odbicia. Nie znamy wyglądu każdego okna z początku XX wieku.",
+  [
+   "Metoda rekonstrukcji",
+   "materialy.html#domy"
+  ]
+ ]
+];
+shots.push(...recent);
+const mirsk87={folder:"mirsk87",from:"0.8.6",to:"0.8.7"};
+shots.push(...[
+ [
+  "wschod25",
+  "Piekarnia",
+  "Piekarnia Oskara Beiera",
+  "Spójrz na dwa łuki nad sklepem i szyld pod trzema oknami. Drzwi piekarni są po prawej.",
+  "Dopasowanie do dzisiejszych numerów jest robocze. Widok z przełomu wieków nie przesądza o wyglądzie w 1884 roku. Barwy są interpretacją.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/co-bylo-a-nie-jest-21/"
+  ]
+ ],
+ [
+  "wschod31",
+  "Wschód",
+  "Trzy osie obok czterech",
+  "Porównaj naczółki okienne i niewielkie otwory pod gzymsem. Obie fasady mają inny rytm okien.",
+  "Dopasowanie do dzisiejszych numerów jest robocze. Widok z przełomu wieków nie przesądza o wyglądzie w 1884 roku. Barwy są interpretacją.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/rynek/"
+  ]
+ ],
+ [
+  "szczyty",
+  "Szczyty",
+  "Od gospody do sklepu Scholza",
+  "Odszukaj szeroki wjazd, środkową nadbudowę z dwoma oknami i półkole nad nimi.",
+  "Dopasowanie do dzisiejszych numerów jest robocze. Widok z przełomu wieków nie przesądza o wyglądzie w 1884 roku. Barwy są interpretacją.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/rynek/"
+  ]
+ ],
+ [
+  "zachod",
+  "Zachód",
+  "Zachodnia strona rynku",
+  "Prześledź po kolei linię szczytów i szerokości bram. Szyldy na kartach zmieniają się częściej niż ściany.",
+  "Dopasowanie do dzisiejszych numerów jest robocze. Widok z przełomu wieków nie przesądza o wyglądzie w 1884 roku. Barwy są interpretacją.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/rynek/"
+  ]
+ ],
+ [
+  "cukiernia",
+  "Cukiernia",
+  "Łuk przy cukierni",
+  "Sprawdź położenie witryny, drzwi i bramy. Spójrz na półkoliste obramienie okna pod dachem.",
+  "Dopasowanie do dzisiejszych numerów jest robocze. Widok z przełomu wieków nie przesądza o wyglądzie w 1884 roku. Barwy są interpretacją.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/rynek/"
+  ]
+ ],
+ [
+  "cztery",
+  "Cztery okna",
+  "Dom z rombami",
+  "Policz poziome otwory pod małym frontonem. Niżej poszukaj dwóch rombów między kondygnacjami.",
+  "Dopasowanie do dzisiejszych numerów jest robocze. Widok z przełomu wieków nie przesądza o wyglądzie w 1884 roku. Barwy są interpretacją.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/rynek/"
+  ]
+ ],
+ [
+  "hotel",
+  "Hotel",
+  "Hotel z orłem",
+  "Przesuń linię przez ostrołuk i rzeźbę orła pod oknem. Kontur figury jest uproszczony.",
+  "Dopasowanie do dzisiejszych numerów jest robocze. Widok z przełomu wieków nie przesądza o wyglądzie w 1884 roku. Barwy są interpretacją.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/rynek/"
+  ]
+ ],
+ [
+  "polnoc",
+  "Północ",
+  "Narożnik rynku",
+  "Zwróć uwagę na niską połać dachu przy narożniku. Tylna część bryły pozostaje hipotezą.",
+  "Dopasowanie do dzisiejszych numerów jest robocze. Widok z przełomu wieków nie przesądza o wyglądzie w 1884 roku. Barwy są interpretacją.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/rynek/"
+  ]
+ ],
+ [
+  "markizy",
+  "Markizy",
+  "W cieniu markiz",
+  "Porównaj szerokość płótna nad sklepami i układ lukarn. Spróbuj wypatrzyć introligatornię.",
+  "Dopasowanie do dzisiejszych numerów jest robocze. Widok z przełomu wieków nie przesądza o wyglądzie w 1884 roku. Barwy są interpretacją.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/co-bylo-a-nie-jest-21/"
+  ]
+ ],
+ [
+  "front",
+  "Zajazd",
+  "Mickiewicza 22 od ulicy",
+  "Odnajdź duży łuk pośrodku piętra i trzy osie okienne po każdej jego stronie.",
+  "Karta dokumentuje formę i pomaga zidentyfikować adres. Dach i szerokość modelu oparliśmy na współczesnych danych przestrzennych.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/co-bylo-a-nie-jest-12/"
+  ]
+ ],
+ [
+  "karta",
+  "Od rynku",
+  "W drodze pod Strzelnicę",
+  "Idąc od rynku, miniesz ten dom po prawej. Na szczycie zobaczysz dwa małe półkoliste otwory.",
+  "Karta dokumentuje formę i pomaga zidentyfikować adres. Dach i szerokość modelu oparliśmy na współczesnych danych przestrzennych.",
+  [
+   "Publikacja F. Chojnackiego",
+   "https://mirsk.eu/co-bylo-a-nie-jest-12/"
+  ]
+ ],
+ [
+  "anna",
+  "Anna",
+  "Anna · tkaczka",
+  "Porównaj odbłyski w oczach, kontur ust i różę na rondzie kapelusza.",
+  "Postać fikcyjna. Kadr z albumu mieszkańców. Tę samą chwilę wypowiedzi pokazujemy po zmianach w modelu, mimice i postawie."
+ ],
+ [
+  "robert",
+  "Robert",
+  "Robert · kupiec",
+  "Sprawdź, jak załamuje się światło na policzku i przy nasadzie nosa.",
+  "Postać fikcyjna. Kadr z albumu mieszkańców. Tę samą chwilę wypowiedzi pokazujemy po zmianach w modelu, mimice i postawie."
+ ],
+ [
+  "mina",
+  "Mina",
+  "Mina · pomocnica",
+  "Porównaj napięcie brwi, spojrzenie i kształt warg w trakcie słowa.",
+  "Postać fikcyjna. Kadr z albumu mieszkańców. Tę samą chwilę wypowiedzi pokazujemy po zmianach w modelu, mimice i postawie."
+ ],
+ [
+  "fritz",
+  "Fritz",
+  "Fritz · szewc",
+  "Przyjrzyj się brzegom powiek i włosom pod nakryciem głowy.",
+  "Postać fikcyjna. Kadr z albumu mieszkańców. Tę samą chwilę wypowiedzi pokazujemy po zmianach w modelu, mimice i postawie."
+ ],
+ [
+  "paula",
+  "Paula",
+  "Paula · przekupka",
+  "Spójrz na koloryt skóry wokół oczu i na policzkach.",
+  "Postać fikcyjna. Kadr z albumu mieszkańców. Tę samą chwilę wypowiedzi pokazujemy po zmianach w modelu, mimice i postawie."
+ ],
+ [
+  "karl",
+  "Karl",
+  "Karl · listonosz",
+  "Porównaj spojrzenie obu oczu i światło pod brwiami.",
+  "Postać fikcyjna. Kadr z albumu mieszkańców. Tę samą chwilę wypowiedzi pokazujemy po zmianach w modelu, mimice i postawie."
+ ],
+ [
+  "wilhelm",
+  "Wilhelm",
+  "Wilhelm · woźnica",
+  "Porównaj fakturę skóry i cienie wokół ust.",
+  "Postać fikcyjna. Kadr z albumu mieszkańców. Tę samą chwilę wypowiedzi pokazujemy po zmianach w modelu, mimice i postawie."
+ ],
+ [
+  "ida",
+  "Ida",
+  "Ida · kwiaciarka",
+  "Zwróć uwagę na ułożenie ust i ruch brwi.",
+  "Postać fikcyjna. Kadr z albumu mieszkańców. Tę samą chwilę wypowiedzi pokazujemy po zmianach w modelu, mimice i postawie."
+ ]
+]);
+const groups=[...document.querySelectorAll('#grupy button')];
+const section=i=>i<17?'archiwum':i<25?'starsi':i<30?'ulice':i<41?'domy':'twarze';
+const start={archiwum:12,starsi:17,ulice:25,domy:30,twarze:41};
+for(const el of groups)el.onclick=()=>show(start[el.dataset.set]);
 const embeddedPhotos=null;
 const photo=file=>embeddedPhotos?embeddedPhotos[file]:'media/'+file+'.webp';
 function shift(value){
@@ -110,7 +441,11 @@ function shift(value){
 function show(index){
  const [id,short,title,note,scope,...links]=shots[index];
  [...byId('choices').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
- const {folder,from,to}=index<8?previous:index<12?current:revised;
+ const active=section(index);
+ for(const el of groups)el.setAttribute('aria-pressed',String(el.dataset.set===active));
+ [...byId('choices').children].forEach((el,i)=>el.hidden=section(i)!==active);
+ byId('view').classList.toggle('portrait',active==='twarze'||active==='starsi');
+ const {folder,from,to}=index<8?previous:index<12?current:index<17?revised:index<30?updated:mirsk87;
  byId('from').textContent=from;
  byId('to').textContent=to;
  byId('before').src=photo(folder+'/'+id+'-a');
@@ -135,428 +470,429 @@ byId('old').onclick=()=>shift(100);
 byId('new').onclick=()=>shift(0);
 byId('half').onclick=()=>shift(50);
 byId('pan').src=photo('mirsk83/panorama');
-show(shots.findIndex(shot=>shot[0]==='prosta'));
+const initial=new URLSearchParams(location.search).get('widok');
+show(Object.hasOwn(start,initial)?start[initial]:start.domy);
 const houses=[
- [
-  "pl. Wolności 8",
-  "zachód",
-  -39.84,
-  26.66,
-  10.07,
-  -1.341468,
-  4,
-  "Narożnik u wylotu ulicy. Izba tkacka i sklep to wątek fabularny."
- ],
- [
-  "pl. Wolności 9",
-  "zachód",
-  -38.13,
-  19.76,
-  4.16,
-  -1.293157,
-  2,
-  "Wąski dom ze schodkowym szczytem. Dwa okna na piętrze i pojedyncze wyżej."
- ],
- [
-  "pl. Wolności 10",
-  "zachód",
-  -36.62,
-  14.46,
-  6.87,
-  -1.291896,
-  3,
-  "Trzy osie i brama cukierni z prawej. Nazwisko na szyldzie zależy od daty karty."
- ],
- [
-  "pl. Wolności 11",
-  "zachód",
-  -34.12,
-  5.7,
-  11.35,
-  -1.295038,
-  5,
-  "Trzy środkowe okna drugiego piętra nad pięcioma oknami niżej. Szeroki wjazd po lewej."
- ],
- [
-  "pl. Wolności 12",
-  "zachód",
-  -31.15,
-  -4.7,
-  10.29,
-  -1.289024,
-  5,
-  "Pięć osi, nad nimi dwa okna pod wyniesionym szczytem."
- ],
- [
-  "pl. Wolności 13",
-  "zachód",
-  -28.33,
-  -14.04,
-  9.23,
-  -1.264809,
-  4,
-  "Cztery osie, pilastry i trójkątny fronton z małym otworem."
- ],
- [
-  "pl. Wolności 14",
-  "zachód",
-  -25.48,
-  -23.53,
-  10.59,
-  -1.291459,
-  5,
-  "Pięć okien i trzy nad nimi. Okap przed szczytem hotelu."
- ],
- [
-  "pl. Wolności 15",
-  "zachód",
-  -22.53,
-  -33.91,
-  11.0,
-  -1.296492,
-  4,
-  "Dawny hotel Pod Czarnym Orłem. Małe okno, brama i szerokie okno sali. Cztery osie na piętrach i orzeł pod oknem szczytu."
- ],
- [
-  "pl. Wolności 16",
-  "zachód",
-  -20.07,
-  -42.73,
-  7.31,
-  -1.302265,
-  3,
-  "Trzy osie na piętrze, wyżej dwa okna i mały otwór pod kalenicą."
- ],
- [
-  "pl. Wolności 17",
-  "zachód",
-  -18.4,
-  -49.03,
-  5.72,
-  -1.321575,
-  3,
-  "Niska ścianka szczytowa nad zwartą elewacją."
- ],
- [
-  "pl. Wolności 18",
-  "zachód",
-  -16.29,
-  -55.77,
-  8.43,
-  -1.232162,
-  3,
-  "Szeroki dach narożnika i skromne obramienia."
- ],
- [
-  "pl. Wolności 19",
-  "północ",
-  -7.36,
-  -61.66,
-  10.97,
-  0.362397,
-  4,
-  "Na widoku północnym po lewej widać dwie lukarny."
- ],
- [
-  "pl. Wolności 20",
-  "północ",
-  2.42,
-  -58.24,
-  9.75,
-  0.306188,
-  5,
-  "Rytm pięciu osi i trzy lukarny w dolnej połaci dachu."
- ],
- [
-  "pl. Wolności 21",
-  "północ",
-  11.79,
-  -54.95,
-  10.11,
-  0.369304,
-  5,
-  "Podłużna witryna, z prawej wejście. Dwa piętra nad sklepem."
- ],
- [
-  "pl. Wolności 22",
-  "północ",
-  19.55,
-  -52.02,
-  6.48,
-  0.348112,
-  3,
-  "Wąska elewacja z jedną lukarną."
- ],
- [
-  "ul. Betleja 1",
-  "północ",
-  26.87,
-  -49.52,
-  8.99,
-  0.314364,
-  4,
-  "Narożnik wylotu ul. Betleja. Adres spoza placu."
- ],
- [
-  "narożnik północny",
-  "północ",
-  46.6,
-  -52.12,
-  11.21,
-  0.067874,
-  3,
-  "Zachodni skraj krótkiego odcinka przy wylocie ulicy."
- ],
- [
-  "pl. Wolności 23",
-  "północ",
-  54.28,
-  -51.3,
-  4.27,
-  0.205204,
-  2,
-  "Niski współczesny obrys. Wcześniejsza wysokość jest hipotezą."
- ],
- [
-  "pl. Wolności 24",
-  "północ",
-  61.98,
-  -50.36,
-  11.28,
-  0.09058,
-  4,
-  "Wysoki narożnik przy wschodnim wylocie rynku."
- ],
- [
-  "wylot wschodni",
-  "wschód",
-  67.34,
-  -33.5,
-  9.67,
-  1.527345,
-  3,
-  "Budynek na skraju ulicy. Brak przypisania numeru placu."
- ],
- [
-  "pl. Wolności 25",
-  "wschód",
-  63.21,
-  -25.44,
-  7.92,
-  1.807778,
-  4,
-  "Róg przy wylocie ulicy. Osie i dach są hipotezą."
- ],
- [
-  "pl. Wolności 26",
-  "wschód",
-  61.59,
-  -18.73,
-  5.9,
-  1.807778,
-  2,
-  "Wąska fasada piekarni z dwoma oknami. Przypisanie numeru niepewne."
- ],
- [
-  "pl. Wolności 27",
-  "wschód",
-  60.17,
-  -12.84,
-  6.2,
-  1.807778,
-  3,
-  "Trzy osie na wspólnym współczesnym obrysie."
- ],
- [
-  "pl. Wolności 28",
-  "wschód",
-  58.71,
-  -6.79,
-  6.26,
-  1.807778,
-  3,
-  "Trzy okna pod szczytem dwuspadowego dachu."
- ],
- [
-  "pl. Wolności 29",
-  "wschód",
-  57.21,
-  -0.6,
-  6.48,
-  1.807778,
-  3,
-  "Południowy kraniec dzisiejszego wspólnego obrysu."
- ],
- [
-  "pl. Wolności 30",
-  "wschód",
-  55.73,
-  5.46,
-  6.0,
-  1.813348,
-  3,
-  "Szczyt nad wąskim parterem handlowym."
- ],
- [
-  "pl. Wolności 31",
-  "wschód",
-  53.61,
-  12.98,
-  9.64,
-  1.864339,
-  4,
-  "Podwyższony gzyms. Rozmieszczenie według późniejszego ujęcia."
- ],
- [
-  "pl. Wolności 32",
-  "wschód",
-  51.0,
-  21.56,
-  8.29,
-  1.870803,
-  4,
-  "Wysoka attyka z okienkami nad dwoma piętrami."
- ],
- [
-  "pl. Wolności 33",
-  "wschód",
-  48.61,
-  29.48,
-  8.25,
-  1.857258,
-  3,
-  "Połowa pary domów z wysokimi połaciami od strony placu."
- ],
- [
-  "pl. Wolności 34",
-  "wschód",
-  46.4,
-  37.06,
-  7.55,
-  1.849824,
-  3,
-  "Trzy osie pod wysoką połacią. Szyld jest hipotezą."
- ],
- [
-  "ul. Kościuszki 1",
-  "wschód",
-  44.22,
-  44.68,
-  8.3,
-  1.849096,
-  3,
-  "Szczyt narożnika przy Kościuszki."
- ],
- [
-  "pl. Wolności 36",
-  "południe",
-  40.04,
-  57.4,
-  8.61,
-  -2.904262,
-  3,
-  "Skraj narożny krótkiej pierzei przy ul. Kościuszki."
- ],
- [
-  "pl. Wolności 35",
-  "południe",
-  31.25,
-  55.27,
-  9.47,
-  -2.904262,
-  3,
-  "Druga część wspólnego obrysu. Kolejność numerów wynika z punktów PRG."
- ],
- [
-  "pl. Wolności 37",
-  "południe",
-  23.38,
-  53.36,
-  6.72,
-  -2.902749,
-  3,
-  "Wąski odcinek przy granicy dwóch obrysów."
- ],
- [
-  "pl. Wolności 38",
-  "południe",
-  15.55,
-  51.37,
-  9.46,
-  -2.885076,
-  3,
-  "Trzy osie i okna w załamanej połaci."
- ],
- [
-  "pl. Wolności 1",
-  "południe",
-  2.54,
-  49.42,
-  7.32,
-  -2.863481,
-  3,
-  "Zabudowa po zachodniej stronie wylotu ulicy."
- ],
- [
-  "pl. Wolności 2",
-  "południe",
-  -5.21,
-  47.78,
-  8.57,
-  -2.991606,
-  4,
-  "Wąska attyka i gzyms przełamują rytm szczytów."
- ],
- [
-  "pl. Wolności 3",
-  "południe",
-  -12.66,
-  46.36,
-  6.62,
-  -2.90211,
-  3,
-  "Dzisiejszy niski obrys nie wyznacza wysokości dawnej fasady."
- ],
- [
-  "pl. Wolności 4",
-  "południe",
-  -19.28,
-  44.73,
-  7.01,
-  -2.900033,
-  3,
-  "Wspólny obrys z numerem 7. Podział na domy jest hipotezą."
- ],
- [
-  "podział roboczy 5",
-  "południe",
-  -25.15,
-  43.29,
-  5.09,
-  -2.900033,
-  2,
-  "Hipotetyczny podział pierzei. Brak punktu PRG z numerem 5."
- ],
- [
-  "podział roboczy 6",
-  "południe",
-  -30.09,
-  42.07,
-  5.09,
-  -2.900033,
-  3,
-  "Hipotetyczny podział pierzei. Brak punktu PRG z numerem 6."
- ],
- [
-  "pl. Wolności 7",
-  "południe",
-  -35.93,
-  40.63,
-  6.94,
-  -2.900033,
-  3,
-  "Południowo-zachodni skraj rynku przy przerwie w zabudowie."
- ]
+  [
+    "pl. Wolności 8",
+    "zachód",
+    -39.84,
+    26.66,
+    10.07,
+    -1.341468,
+    4,
+    "Narożnik u wylotu ulicy. Izba tkacka i sklep to wątek fabularny."
+  ],
+  [
+    "pl. Wolności 9",
+    "zachód",
+    -38.13,
+    19.76,
+    4.16,
+    -1.293157,
+    2,
+    "Na schodkowym domu z dwoma oknami dodaliśmy profil łuku prawego wejścia z kluczem, filarki i oprawy. Nazwa handlowa nadal umowna."
+  ],
+  [
+    "pl. Wolności 10",
+    "zachód",
+    -36.62,
+    14.46,
+    6.87,
+    -1.291896,
+    3,
+    "Drzwi pośrodku obok witryny, sklepiona brama po prawej, półkoliste zamknięcie okna w szczycie. Zostawiliśmy wyraz „Conditorei”, bo odczyty imienia właściciela różnią się między kartami."
+  ],
+  [
+    "pl. Wolności 11",
+    "zachód",
+    -34.12,
+    5.7,
+    11.35,
+    -1.295038,
+    5,
+    "Poszerzone okno z odcinkowym łukiem w węższym szczycie z poziomymi uskokami. Szeroki wjazd po lewej. Jasna tablica gospody."
+  ],
+  [
+    "pl. Wolności 12",
+    "zachód",
+    -31.15,
+    -4.7,
+    10.29,
+    -1.289024,
+    5,
+    "Środkowa nadbudowa o szerokości około 47% frontu. Dwa okna na jej pionowej ścianie i półkole wyżej. Szyld „Scholz” między piętrami, dwie sąsiednie osłony witryn według B. Inicjały pominięte."
+  ],
+  [
+    "pl. Wolności 13",
+    "zachód",
+    -28.33,
+    -14.04,
+    9.23,
+    -1.264809,
+    4,
+    "Cztery poziome otwory, nad nimi środkowy fronton z półkolem. Dwa wydłużone romby między piętrami, pilastry, bez hipotetycznego napisu „Apotheke”."
+  ],
+  [
+    "pl. Wolności 14",
+    "zachód",
+    -25.48,
+    -23.53,
+    10.59,
+    -1.291459,
+    5,
+    "W miejsce niepotwierdzonej markizy wprowadziliśmy asymetryczną tablicę „Otto Fiedler”, węższe wejście i łuk prawej bramy. Czytelny układ pięć i trzy."
+  ],
+  [
+    "pl. Wolności 15",
+    "zachód",
+    -22.53,
+    -33.91,
+    11.0,
+    -1.296492,
+    4,
+    "Ostrołuk z rozgałęzioną stolarką w szczycie, wyeksponowany orzeł pod parapetem oraz delikatne naczółki. Rzeźba pozostaje autorskim uproszczeniem."
+  ],
+  [
+    "pl. Wolności 16",
+    "zachód",
+    -20.07,
+    -42.73,
+    7.31,
+    -1.302265,
+    3,
+    "Trzy okna, potem dwa, wąskie zwieńczenie, drzwi po lewej. Drobne naczółki nad parą okien odczytano z późniejszego ujęcia."
+  ],
+  [
+    "pl. Wolności 17",
+    "zachód",
+    -18.4,
+    -49.03,
+    5.72,
+    -1.321575,
+    3,
+    "Niski dach czterospadowy w miejsce szczytu, dwa okna nad trzema, brama z lewej. Tył dachu nie jest widoczny."
+  ],
+  [
+    "pl. Wolności 18",
+    "zachód",
+    -16.29,
+    -55.77,
+    8.43,
+    -1.232162,
+    3,
+    "Szeroki dach narożnika i skromne obramienia."
+  ],
+  [
+    "pl. Wolności 19",
+    "północ",
+    -7.36,
+    -61.66,
+    10.97,
+    0.362397,
+    4,
+    "Dwie lukarny z profilami, dwie lewe osie mieszkalne, witryna i drzwi po prawej. Szyld kawiarni usunięty."
+  ],
+  [
+    "pl. Wolności 20",
+    "północ",
+    2.42,
+    -58.24,
+    9.75,
+    0.306188,
+    5,
+    "Trzy lukarny, pięć okien. Węższa pasiasta markiza i fragment napisu „Buchbinderei”. Układ wejść według ujęcia na wprost."
+  ],
+  [
+    "pl. Wolności 21",
+    "północ",
+    11.79,
+    -54.95,
+    10.11,
+    0.369304,
+    5,
+    "Pięć osi, prostsze obramienia bez trójkątnych naczółków. Szeroka markiza przed witryną kończy się przed wejściem. Szyld „Manufakturwaren” interpretowany."
+  ],
+  [
+    "pl. Wolności 22",
+    "północ",
+    19.55,
+    -52.02,
+    6.48,
+    0.348112,
+    3,
+    "Podkreśliliśmy łuk pojedynczej lukarny w mansardzie. Usunęliśmy przypuszczalny szyld piekarni."
+  ],
+  [
+    "ul. Betleja 1",
+    "północ",
+    26.87,
+    -49.52,
+    8.99,
+    0.314364,
+    4,
+    "Narożnik wylotu ul. Betleja. Adres spoza placu."
+  ],
+  [
+    "narożnik północny",
+    "północ",
+    46.6,
+    -52.12,
+    11.21,
+    0.067874,
+    3,
+    "Zachodni skraj krótkiego odcinka przy wylocie ulicy."
+  ],
+  [
+    "pl. Wolności 23",
+    "północ",
+    54.28,
+    -51.3,
+    4.27,
+    0.205204,
+    2,
+    "Niski współczesny obrys. Wcześniejsza wysokość jest hipotezą."
+  ],
+  [
+    "pl. Wolności 24",
+    "północ",
+    61.98,
+    -50.36,
+    11.28,
+    0.09058,
+    4,
+    "Wysoki narożnik przy wschodnim wylocie rynku."
+  ],
+  [
+    "wylot wschodni",
+    "wschód",
+    67.34,
+    -33.5,
+    9.67,
+    1.527345,
+    3,
+    "Budynek na skraju ulicy. Brak przypisania numeru placu."
+  ],
+  [
+    "pl. Wolności 25",
+    "wschód",
+    63.21,
+    -25.44,
+    7.92,
+    1.807778,
+    4,
+    "Cztery okna nad parterem, wyżej trzy. Niepewne przypisanie narożnika."
+  ],
+  [
+    "pl. Wolności 26",
+    "wschód",
+    61.59,
+    -18.73,
+    5.9,
+    1.807778,
+    3,
+    "Piekarnia Oskara Beiera, wejście po prawej i dwa łuki pod dachem. Numer roboczy."
+  ],
+  [
+    "pl. Wolności 27",
+    "wschód",
+    60.17,
+    -12.84,
+    6.2,
+    1.807778,
+    3,
+    "Trzy osie pod szczytem. Fragment napisu M. Fried. Numer roboczy."
+  ],
+  [
+    "pl. Wolności 28",
+    "wschód",
+    58.71,
+    -6.79,
+    6.26,
+    1.807778,
+    3,
+    "Trzy okna pod szczytem dwuspadowego dachu."
+  ],
+  [
+    "pl. Wolności 29",
+    "wschód",
+    57.21,
+    -0.6,
+    6.48,
+    1.807778,
+    3,
+    "Południowy kraniec dzisiejszego wspólnego obrysu."
+  ],
+  [
+    "pl. Wolności 30",
+    "wschód",
+    55.73,
+    5.46,
+    6.0,
+    1.813348,
+    3,
+    "Szczyt nad wąskim parterem handlowym."
+  ],
+  [
+    "pl. Wolności 31",
+    "wschód",
+    53.61,
+    12.98,
+    9.64,
+    1.864339,
+    3,
+    "Trzy osie okien z profilowanymi naczółkami."
+  ],
+  [
+    "pl. Wolności 32",
+    "wschód",
+    51.0,
+    21.56,
+    8.29,
+    1.870803,
+    4,
+    "Cztery osie okienne i niewielkie otwory pod gzymsem."
+  ],
+  [
+    "pl. Wolności 33",
+    "wschód",
+    48.61,
+    29.48,
+    8.25,
+    1.857258,
+    3,
+    "Połowa pary domów z wysokimi połaciami od strony placu."
+  ],
+  [
+    "pl. Wolności 34",
+    "wschód",
+    46.4,
+    37.06,
+    7.55,
+    1.849824,
+    3,
+    "Trzy osie pod wysoką połacią. Szyld jest hipotezą."
+  ],
+  [
+    "ul. Kościuszki 1",
+    "wschód",
+    44.22,
+    44.68,
+    8.3,
+    1.849096,
+    3,
+    "Szczyt narożnika przy Kościuszki."
+  ],
+  [
+    "pl. Wolności 36",
+    "południe",
+    40.04,
+    57.4,
+    8.61,
+    -2.904262,
+    3,
+    "Skraj narożny krótkiej pierzei przy ul. Kościuszki."
+  ],
+  [
+    "pl. Wolności 35",
+    "południe",
+    31.25,
+    55.27,
+    9.47,
+    -2.904262,
+    3,
+    "Druga część wspólnego obrysu. Kolejność numerów wynika z punktów PRG."
+  ],
+  [
+    "pl. Wolności 37",
+    "południe",
+    23.38,
+    53.36,
+    6.72,
+    -2.902749,
+    3,
+    "Wąski odcinek przy granicy dwóch obrysów."
+  ],
+  [
+    "pl. Wolności 38",
+    "południe",
+    15.55,
+    51.37,
+    9.46,
+    -2.885076,
+    3,
+    "Trzy osie i okna w załamanej połaci."
+  ],
+  [
+    "pl. Wolności 1",
+    "południe",
+    2.54,
+    49.42,
+    7.32,
+    -2.863481,
+    3,
+    "Zabudowa po zachodniej stronie wylotu ulicy."
+  ],
+  [
+    "pl. Wolności 2",
+    "południe",
+    -5.21,
+    47.78,
+    8.57,
+    -2.991606,
+    4,
+    "Wąska attyka i gzyms przełamują rytm szczytów."
+  ],
+  [
+    "pl. Wolności 3",
+    "południe",
+    -12.66,
+    46.36,
+    6.62,
+    -2.90211,
+    3,
+    "Dzisiejszy niski obrys nie wyznacza wysokości dawnej fasady."
+  ],
+  [
+    "pl. Wolności 4",
+    "południe",
+    -19.28,
+    44.73,
+    7.01,
+    -2.900033,
+    3,
+    "Wspólny obrys z numerem 7. Podział na domy jest hipotezą."
+  ],
+  [
+    "podział roboczy 5",
+    "południe",
+    -25.15,
+    43.29,
+    5.09,
+    -2.900033,
+    2,
+    "Hipotetyczny podział pierzei. Brak punktu PRG z numerem 5."
+  ],
+  [
+    "podział roboczy 6",
+    "południe",
+    -30.09,
+    42.07,
+    5.09,
+    -2.900033,
+    3,
+    "Hipotetyczny podział pierzei. Brak punktu PRG z numerem 6."
+  ],
+  [
+    "pl. Wolności 7",
+    "południe",
+    -35.93,
+    40.63,
+    6.94,
+    -2.900033,
+    3,
+    "Południowo-zachodni skraj rynku przy przerwie w zabudowie."
+  ]
 ];
 const options=byId('house');
 const plan=byId('plan');

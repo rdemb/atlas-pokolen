@@ -4,7 +4,15 @@ Historyczna gra 3D o losach dwóch pokoleń na Dolnym Śląsku. W rozdziale **�
 
 [Zagraj w przeglądarce](https://rdemb.github.io/atlas-pokolen/gra/) · [Strona gry, kadry i historia](https://rdemb.github.io/atlas-pokolen/)
 
-Przy pierwszym wejściu przeglądarka pobiera około 227 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
+Przy pierwszym wejściu przeglądarka pobiera około 229 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
+
+## Pobieranie i kadry · 0.8.7
+
+[Pobierz grę](https://rdemb.github.io/atlas-pokolen/#pobieranie) lub przejdź prosto do [instalacji offline](https://rdemb.github.io/atlas-pokolen/gra/instalacja.html). Wersję internetową można zapisać na komputerze i telefonie. Spacer oraz opowieści działają bez sieci. Czat i wspólna rozgrywka wymagają połączenia.
+
+ZIP dla Windows x64 i APK na Androida ARM64 czekają na osobną publikację na serwerze gry. Witryna sprawdza długość pliku i SHA-256 przed zapisem. Windows nie ma podpisu wydawcy. APK ma osobny podpis testowy. Kod źródłowy gry i klucze podpisu pozostają prywatne.
+
+W [galerii](https://rdemb.github.io/atlas-pokolen/porownanie.html?widok=domy) doszło 11 porównań architektury i 8 portretów. Opis materiałów uwzględnia zakres potwierdzenia starych widoków Mirska.
 
 | Wybór w menu | Rozgrywka |
 | --- | --- |
@@ -19,13 +27,23 @@ Przy pierwszym wejściu przeglądarka pobiera około 227 MB. Wymaga WebGL 2 i wy
 
 ## [Mieszkańcy Mirska](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=portrety)
 
-Wybierz B w menu. Strzałkami zmieniasz postać, T przełącza między 1884 a 1909 rokiem, Tab obraca kamerę, Enter powtarza animację bez lektora, F2 chowa panel. Dostępne są również przyciski ekranowe. Album nie zmienia postępów kampanii.
+Wybierz B w menu. Strzałkami zmieniasz postać, T przełącza między 1884 a 1909 rokiem, Tab obraca kamerę, Z zmienia zbliżenie, Enter powtarza animację bez lektora, F2 chowa panel. Dostępne są również przyciski ekranowe. Album nie zmienia postępów kampanii.
 
 W spacerze (U) otwórz „Wszystkie miejsca wolne” (O). Przy dworcu zdecyduj, czy wysłać obrusy koleją, czy wozem. Opowieść zapamiętuje zakończenie w profilu spaceru. Kontekst historyczny otwiera I.
 
+Wersja 0.8.6 dodaje wnęki okienne i przybliżone odbicia sąsiedniej zabudowy. [Porównaj twarze](https://rdemb.github.io/atlas-pokolen/porownanie.html?widok=twarze) i [zobacz ulice](https://rdemb.github.io/atlas-pokolen/porownanie.html?widok=ulice).
+
 Wersja 0.8.5 uwzględnia poprawki brył 152 domów poza rynkiem. Dane wysokościowe z 2021 roku pomagają wyznaczyć dachy. Wykończenie fasad jest interpretacją.
 
-## Na powrotny · 0.8.5
+## Z rynku do miasta · 0.8.6
+
+Z rynku w kampanii i w nowej sesji online można wyjść na sześć ulic. U lub „Ulice Mirska” otwiera spacer w bieżącym miejscu. M pokazuje 36 celów. Q przywraca rynek. Ulice przedstawiają przybliżony stan około 1909 roku, także przy wyjściu z kampanii w 1884 roku. Kampania zapamiętuje własny spacer. Spacer uruchamiany osobno z menu zachowuje dotychczasowe zapisy.
+
+W trybie „Mirsk online” Y rozwija czat ogólny. Enter otwiera pole wpisywania i wysyła wiadomość. Na telefonie wybierz „Napisz”. Historia zawiera do 40 ostatnich wpisów od chwili dołączenia. Nowa wersja serwera obsługuje wspólne pozycje, zaproszenia i pogodę także poza rynkiem. Na starszym serwerze dostępny jest tylko rynek.
+
+[Instalator na telefon](docs/gra/instalacja.html) sprawdza aktualizacje przy połączeniu z internetem. Aktualizację zastosujesz po zamknięciu wszystkich okien gry i instalatora. Lista zmian pojawia się przy pierwszym otwarciu nowej wersji.
+
+## Na powrotny · 0.8.6
 
 [Wybierz towar i własny znak](https://rdemb.github.io/atlas-pokolen/#rozdzial) albo zrób to po stworzeniu postaci. Wybór z linku dotyczy tylko nowej kampanii. Możesz go zmienić przed nadaniem paczki. Klawisze 1–3 zmieniają towar, 4–9 znak. Enter zatwierdza. W 1909 r. wraca wspomnienie przesyłki. Po podpisaniu zamówienia tkaczek pierwsza płatna trasa pod J zależy od towaru. W kolejnych dniach decyduje zawód postaci.
 
@@ -33,9 +51,9 @@ W osobnym trybie online otwierasz wspólny rynek i pomagasz przy zamówieniu dla
 
 Otwarcie pierwszej linii i uruchomienie połączenia do Bad Flinsberg jesienią 1909 r. są historyczne. Przesyłki, osoby i zlecenia to fikcja. [Kolej w Mirsku](https://mirsk.eu/jak-to-w-mirsku-z-kolejami-bywalo/) · [Historia przędzalni w Skarbkowie](https://mirsk.eu/z-p-l-skarbkow/)
 
-## Spacer po Mirsku · 0.8.5
+## Spacer po Mirsku · 0.8.6
 
-[Porównaj 17 ujęć przed i po zmianach oraz obejrzyj katalog 42 fasad](https://rdemb.github.io/atlas-pokolen/porownanie.html). W grze wybierz **Poznajesz Mirsk?** lub naciśnij **V**. Strzałki zmieniają widok, Enter odsłania nazwę i wskazówkę historyczną. Po odsłonięciu odpowiedzi X przenosi Cię do tego miejsca, a Esc pozwala wrócić na poprzednią trasę.
+[Porównaj 49 par ujęć przed i po zmianach oraz obejrzyj katalog 42 fasad](https://rdemb.github.io/atlas-pokolen/porownanie.html). W grze wybierz **Poznajesz Mirsk?** lub naciśnij **V**. Strzałki zmieniają widok, Enter odsłania nazwę i wskazówkę historyczną. Po odsłonięciu odpowiedzi X przenosi Cię do tego miejsca, a Esc pozwala wrócić na poprzednią trasę.
 
 Cztery nowe widoki prowadzą pod browar przy Zdrojowej, nad Młynówkę przy dawnej Gerbergasse (dziś Kościuszki), na Burgstraße (dziś Głowackiego) i pod fontannę przy promenadzie. Przyjrzyj się załamaniu pierzei od strony mostu. Porównaj linię dachów z widokiem dworca i rynku na tle Gór Izerskich.
 
@@ -83,7 +101,7 @@ Z menu można przetestować przejażdżkę w 1909 roku bez zmiany profilu. Po za
 - Na telefonie lewy drążek steruje kierunkiem i tempem. Prawym kciukiem rozglądasz się dookoła.
 - Jazda działa w trybie dla jednego gracza. Historia kieszeni na bilet, krawca i jego syna jest fikcyjna. Historycznym punktem wyjścia jest otwarcie kolei z Gryfowa 1 listopada 1884 roku.
 
-## Wspólny rynek
+## Mirsk online
 
 Odrębny spacer gościnny z czatem dla wszystkich obecnych, spotkaniami przy napoju, pogodą i uprawą lnu. Bez rejestracji. Nie podawaj prywatnych danych. Postęp fabularny pozostaje na urządzeniu.
 

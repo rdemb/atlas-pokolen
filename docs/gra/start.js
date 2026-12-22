@@ -47,11 +47,9 @@ async function launch() {
   if(!window.isSecureContext) throw Error('Otwórz stronę gry przez HTTPS.');
   if(!Engine.isWebGLAvailable(2)) throw Error('Ta przeglądarka nie udostępnia WebGL 2.');
   if(Engine.getMissingFeatures({threads:false}).length) throw Error('Zaktualizuj przeglądarkę, aby pobrać grę.');
-  if ('serviceWorker' in navigator) {
-    const install=navigator.serviceWorker.register('./offline.js').then(()=>navigator.serviceWorker.ready).catch(()=>null);
-    await Promise.race([install,new Promise(resolve=>setTimeout(resolve,2400))]);
-  }
-  const manifest=await (await fetch('paczka.json?v=13',{cache:'no-cache'})).json();
+  // Aktualizacja oczekująca na zamknięcie kart nie zatrzymuje bieżącej sesji.
+  if(window.mirskPWA)await Promise.race([window.mirskPWA,new Promise(resolve=>setTimeout(resolve,2400))]);
+  const manifest=await (await fetch('paczka.json?v=15',{cache:'no-cache'})).json();
   let city=0,wasm=0;
   function show() {
     const pct=Math.min(99,Math.floor(100*(city+wasm)/(manifest.total+manifest.wasm)));
@@ -62,7 +60,7 @@ async function launch() {
     executable:'index',canvas:el('canvas'),canvasResizePolicy:2,focusCanvas:true,
     fileSizes:{'index.wasm':manifest.wasm},ensureCrossOriginIsolationHeaders:false,
     onProgress(n){wasm=Math.max(wasm,Math.min(n,manifest.wasm));show();},
-    onExit(){location.replace('../');}
+    onExit(){location.replace(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'instalacja.html':'../');}
   });
   let [,pack]=await Promise.all([engine.init('index'),unpack(manifest,n=>{city+=n;show();})]);
   el('bar').value=100;
@@ -76,12 +74,13 @@ async function launch() {
   el('load').hidden=true;
   document.body.classList.add('ready');
   el('canvas').focus();
+  window.mirskFinish?.().catch(()=>{});
 }
 launch().catch(error=>{
   console.error(error);
   el('info').textContent=error instanceof Error && !/^(?:Failed|Network|Load|Out of|WebAssembly)/.test(error.message)
     ? error.message : 'Nie udało się otworzyć miasta. Sprawdź sieć i wolną pamięć urządzenia.';
-  el('help').textContent='Pierwsze wejście wymaga pobrania około 227 MB. Zamknij zbędne karty lub spróbuj w innej przeglądarce z WebGL 2.';
+  el('help').textContent='Pierwsze wejście wymaga pobrania około 229 MB. Zamknij zbędne karty lub spróbuj w innej przeglądarce z WebGL 2.';
   if(!navigator.onLine) {
     el('info').textContent='W tym urządzeniu brakuje części gry do uruchomienia offline.';
     el('help').textContent='Połącz się z siecią i otwórz grę ponownie pod tym samym adresem. Zachowaj dane witryny, żeby nie stracić postępów.';
@@ -111,7 +110,7 @@ el('diagnose').onclick=()=>{
     ws?.close();
   }
   try {
-    ws=new WebSocket('wss://atlas-pokolen.212-227-86-22.sslip.io/mirsk');
+    ws=new WebSocket(['127.0.0.1','localhost'].includes(location.hostname)?'ws://127.0.0.1:28480/mirsk':'wss://atlas-pokolen.212-227-86-22.sslip.io/mirsk');
     ws.onmessage=e=>{
       try {
         const [type,,limit]=JSON.parse(e.data);

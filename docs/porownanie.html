@@ -45,13 +45,26 @@ figcaption{font-size:14px}
 footer{margin:32px 0;border-top:1px solid var(--line);border-bottom:0}
 @media(max-width:760px){body{font-size:15px}header{font-size:12px}nav button,.dial button{padding:7px 10px;font-size:14px}aside{max-width:none;padding-left:15px}#plan{margin:auto;min-width:0;width:96%}.dial small{width:100%}#rule:after{width:32px;height:32px;line-height:30px;font-size:20px}.tag{top:6px;left:6px;font-size:11px;padding:7px}.tag.r{right:6px}}
 @media(max-width:600px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}nav button{font-size:clamp(12px,3.55vw,14px);line-height:1.2;padding:5px 3px}}
+#grupy{padding:9px 0;border-block:1px solid var(--line);margin-bottom:0}
+#grupy button{flex:1;background:none;color:var(--cream);border-color:transparent}
+#grupy button[aria-pressed=true]{color:var(--gold);background:#29443d}
+#choices button[hidden]{display:none}
+#view.portrait{max-width:970px;margin-inline:auto}
+@media(max-width:670px){#view.portrait{aspect-ratio:1}#view.portrait img{object-fit:cover}}
 </style>
 </head>
 <body>
 <header><a href="./">Atlas Pokoleń</a><a href="gra/?przygoda=miasto">Wejdź do gry ↗</a></header>
 <main>
 <h1>Jak zmienia się Mirsk</h1>
-<p>Wybierz jeden z siedemnastu widoków i przeciągnij linię po kadrze. Pięć najnowszych par pokazuje te same ulice bez korekty budynków i z korektą w wydaniu 0.8.5. Starsze pary zestawiają kolejne wersje gry. W każdej parze kamera stoi w tym samym miejscu, 1,64 m nad ziemią.</p>
+<p>Wybierz ujęcie i przesuń linię po kadrze. Kadry pochodzą z gry. W zakładkach „Fasady” i „Portrety” porównasz wersje 0.8.6 i 0.8.7. Przy portretach powtarzamy ten sam moment wypowiedzi.</p>
+<nav id="grupy" aria-label="Rodzaj porównania">
+ <button data-set="domy">Fasady · 11</button>
+ <button data-set="twarze">Portrety · 8</button>
+ <button data-set="starsi">Twarze 0.8.6 · 8</button>
+ <button data-set="ulice">Okna · 5</button>
+ <button data-set="archiwum">Archiwum · 17</button>
+</nav>
 <nav id="choices" aria-label="Wybierz widok"></nav>
 <figure id="view">
 <img id="after" width="1440" height="810" alt="Późniejszy widok">
@@ -79,5 +92,5 @@ footer{margin:32px 0;border-top:1px solid var(--line);border-bottom:0}
 <figcaption>Panorama od strony Wodnej z kamery badawczej podniesionej o 32 m. <a href="https://mirsk.eu/co-bylo-a-nie-jest-9/">Widok opisywany jako panorama z 1915 roku</a> pomaga porównać sylwety wież. W grze z okolic 1909 roku pomijamy późniejszą wieżę wodociągową.</figcaption></figure>
 </main>
 <footer><span>Kadry z Godot · Rekonstrukcja robocza</span><a href="materialy.html">Materiały i prawa</a></footer>
-<script src="porownanie.js?v=85"></script>
+<script src="porownanie.js?v=87"></script>
 </body></html>

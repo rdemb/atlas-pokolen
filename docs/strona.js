@@ -41,15 +41,18 @@ const viewer = byId('viewer');
 const video = byId('film');
 const still = byId('still');
 if (typeof viewer.showModal === 'function') {
-  document.querySelectorAll('.shot, #open').forEach(item => item.addEventListener('click', event => {
+  document.querySelectorAll('.shot, [data-movie]').forEach(item => item.addEventListener('click', event => {
     if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || event.button > 0) return;
     event.preventDefault();
-    const movie = item.id === 'open';
+    const movie = !!item.dataset.movie;
+    const prologue = item.dataset.movie === 'prolog';
+    byId('dalszy-ciag').hidden = !prologue;
     video.hidden = !movie;
     still.hidden = movie;
-    byId('label').textContent = movie ? 'Rozmowa z Idą' : item.textContent.trim();
-    byId('opis').textContent = movie ? 'Ida odpowiada na rynku i wraca na swoją trasę z koszem jabłek. Ujęcie z prototypu bez dźwięku, 6,8 s.' : item.querySelector('img').alt;
+    byId('label').textContent = prologue ? 'Od pocztówki do gry' : movie ? 'Rozmowa z Idą' : item.textContent.trim();
+    byId('opis').textContent = prologue ? 'Kamera zagląda na rynek i przed dworzec. Nad Kwisą jesień przechodzi w zimę. Po 25 latach wracamy do Anny. Film z silnika gry, z muzyką i napisami.' : movie ? 'Ida odpowiada na rynku i wraca na swoją trasę z koszem jabłek. Ujęcie z prototypu bez dźwięku, 6,8 s.' : item.querySelector('img').alt;
     if (movie) {
+      video.poster = prologue ? 'media/mirsk87/mirsk.webp' : 'media/mijanie.webp';
       video.src = item.href;
     } else {
       still.src = item.href;
@@ -85,7 +88,7 @@ function movieButton() {
   toggle.classList.toggle('running',running);
 }
 function playScene() {
-  if(!automatic || !inView || document.hidden || viewer.open) {
+  if(!automatic || !inView || document.hidden || viewer.open || document.body.classList.contains('opening')) {
     panorama.pause();
     return;
   }
@@ -108,7 +111,7 @@ if('IntersectionObserver' in window) {
 new MutationObserver(playScene).observe(viewer,{attributes:true,attributeFilter:['open']});
 motionPreference.addEventListener?.('change',()=>{automatic=!motionPreference.matches && !navigator.connection?.saveData;playScene();});
 document.addEventListener('visibilitychange',playScene);
-playScene();
+document.addEventListener('atlas-motion', playScene);
 const weatherBar=byId('pogoda');
 if(weatherBar) {
   const panel=byId('kwisa');
@@ -227,7 +230,7 @@ for(const button of people)button.addEventListener('click',()=>{
   const key=button.dataset.person;
   const [name,quote,alt]=portraits[key];
   select(people,button);
-  byId('portrait').src='media/mirsk85/'+key+'.webp';
+  byId('portrait').src='media/mirsk87/'+key+'.webp';
   byId('portrait').alt=alt;
   byId('sitter').textContent=name;
   byId('memory').textContent='„'+quote+'”';
