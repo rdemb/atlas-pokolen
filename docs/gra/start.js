@@ -1,7 +1,7 @@
 'use strict';
 const el = id => document.getElementById(id);
 el('again').onclick = () => location.reload();
-el('anyway').onclick = () => { el('rotate').hidden = true; el('canvas').focus(); };
+
 const sha = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
   n => n.toString(16).padStart(2,'0')).join('');
 
@@ -51,7 +51,7 @@ async function launch() {
     const install=navigator.serviceWorker.register('./offline.js').then(()=>navigator.serviceWorker.ready).catch(()=>null);
     await Promise.race([install,new Promise(resolve=>setTimeout(resolve,2400))]);
   }
-  const manifest=await (await fetch('paczka.json?v=9',{cache:'no-cache'})).json();
+  const manifest=await (await fetch('paczka.json?v=10',{cache:'no-cache'})).json();
   let city=0,wasm=0;
   function show() {
     const pct=Math.min(99,Math.floor(100*(city+wasm)/(manifest.total+manifest.wasm)));
@@ -66,7 +66,7 @@ async function launch() {
   });
   let [,pack]=await Promise.all([engine.init('index'),unpack(manifest,n=>{city+=n;show();})]);
   el('bar').value=100;
-  el('info').textContent='Otwieram rynek i przygotowuję światło…';
+  el('info').textContent='Przygotowuję ulice i oświetlenie…';
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   // Pass the binary buffer directly. preloadFile also looks up fileSizes[file],
   // which coerces a large Uint8Array into a string and exceeds V8 limits.
@@ -82,6 +82,10 @@ launch().catch(error=>{
   el('info').textContent=error instanceof Error && !/^(?:Failed|Network|Load|Out of|WebAssembly)/.test(error.message)
     ? error.message : 'Nie udało się otworzyć miasta. Sprawdź sieć i wolną pamięć urządzenia.';
   el('help').textContent='Pierwsze wejście wymaga pobrania około 220 MB. Zamknij zbędne karty lub spróbuj w innej przeglądarce z WebGL 2.';
+  if(!navigator.onLine) {
+    el('info').textContent='W tym urządzeniu brakuje części gry do uruchomienia offline.';
+    el('help').textContent='Połącz się z siecią i otwórz grę ponownie pod tym samym adresem. Zachowaj dane witryny, żeby nie stracić postępów.';
+  }
   if(error?.message?.includes('WebGL 2')) {
     el('help').textContent='Otwórz grę bezpośrednio w aktualnym Chrome, Edge, Firefox lub Safari. Włącz przyspieszenie grafiki w ustawieniach przeglądarki i uruchom ją ponownie. Nie musisz pobierać gry, żeby sprawdzić serwer.';
   }

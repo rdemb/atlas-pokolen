@@ -16,13 +16,17 @@ Przy pierwszym wejściu przeglądarka pobiera około 220 MB. Wymaga WebGL 2 i wy
 | I | Widok Mirska i Gór Izerskich. Współczesny model terenu z elementami interpretacji |
 | K | Warsztat tkacki |
 
-## Spacer po Mirsku · 0.8.1
+## Spacer po Mirsku · 0.8.2
+
+Na każdym z czterech miejsc profilu można wznowić własny spacer. Przed przejściem do menu użyj Q lub wybierz na mapie „Zapisz i wyjdź”. Gra pamięta trasę, odwiedzone miejsca, pogodę, wilgotność płótna i wynik dostawy. Wznowienie nie zmienia historii rodziny. Postęp jest lokalny dla urządzenia i adresu strony. Tryb prywatny i czyszczenie danych przeglądarki mogą go usunąć. W czasie spaceru gra próbuje zapisać stan co cztery sekundy oraz po ważnych decyzjach. Zmiana adresu z GitHub Pages na VPS otworzy osobny zapis.
+
+Na stronie głównej rozwiń „Kopia spaceru i przenoszenie między urządzeniami”. Pobierz plik JSON, a na drugim urządzeniu wczytaj go na puste miejsce. Kopia obejmuje tylko spacer. Plik pozostaje u Ciebie.
 
 W menu możesz stworzyć postać samą myszą, także na komputerze z ekranem dotykowym. Kliknij pole imienia, aby otworzyć klawiaturę z polskimi znakami.
 
 W spacerze naciśnij **B** lub dotknij nazwy pogody. Sześć ustawień zmienia światło, wiatr i opady. Przechodnie przyspieszają podczas ulewy, a na śniegu idą wolniej. Hamowanie zależy od stanu nawierzchni. Po spotkaniu z Oskarem pilnuj wilgotności płótna. Od 55% Mina odłoży jedną z dwóch bułek za suszenie. Po deszczu płótno schnie stopniowo. To zasady tej opowieści, a ceny i tempo schnięcia są umowne.
 
-Z rynku możesz dojść na plac Dworcowy, przez Kościuszki nad Kwisę i wrócić do piekarki. Klawisz M otwiera plan miasta. Wybierz cel myszą lub strzałkami. Enter wskazuje drogę, X przenosi w wybrane miejsce, R wznawia prowadzenie do kolejnej rozmowy. WASD porusza postacią, Shift uruchamia bieg, E lub C zaczyna rozmowę. Na telefonie użyj przycisków na ekranie i lewego drążka. Spacer jest jednoosobowy. Wybory i lista odwiedzonych miejsc są dostępne do wyjścia z tego trybu.
+Z rynku możesz dojść na plac Dworcowy, przez Kościuszki nad Kwisę i wrócić do piekarki. Klawisz M otwiera plan miasta. Wybierz cel myszą lub strzałkami. Enter wskazuje drogę, X przenosi w wybrane miejsce, R wznawia prowadzenie do kolejnej rozmowy. WASD porusza postacią, Shift uruchamia bieg, E lub C zaczyna rozmowę. Na telefonie użyj przycisków na ekranie i lewego drążka. Spacer jest jednoosobowy. Po ponownym wejściu wybierz „Wznów spacer” lub rozpocznij od początku.
 
 W wycinku PRG i BDOT10k znaleźliśmy 36 nazw ulic, placów i osiedli oraz 194 nazwane odcinki o łącznej długości ok. 18,86 km. [Wykaz celów](docs/ulice.csv) zawiera też pełne nazwy PRG, liczbę odcinków i długość przykładowego dojścia. Dane opisują współczesne miasto. Historyczny wygląd domów, drzew i przepraw jest interpretacją. Część bezimiennych dróg i ścieżek tworzy odrębne fragmenty. Plan służy wyłącznie do gry.
 

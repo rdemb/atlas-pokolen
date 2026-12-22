@@ -139,3 +139,68 @@ if(weatherBar) {
     });
   }
 }
+
+// Przyjmujemy wyłącznie lokalny zapis spaceru. Kopia nie zawiera danych kampanii.
+const walkBackup=byId('kopia');
+if(walkBackup) {
+  const profile=byId('miejsce'), status=byId('zapisInfo'), save=byId('pobierz'), load=byId('wczytaj'), file=byId('plik');
+  const keys=i=>[0,1].map(n=>'atlas-pokolen.mirsk.spacer.'+i+'.'+n);
+  const number=(x,low,high)=>Number.isFinite(x)&&x>=low&&x<=high;
+  const integer=(x,low,high)=>Number.isInteger(x)&&number(x,low,high);
+  function checked(raw) {
+    if(!raw||raw.length>12288)return null;
+    let r;
+    try{r=JSON.parse(raw);}catch{return null;}
+    if(!r||r.format!=='mirsk-spacer-1'||!integer(r.rev,1,999999999)||!integer(r.slot,1,4))return null;
+    if(!number(r.x,-2900,3030)||!number(r.z,-2420,3250)||!number(r.pitch,-1.35,1.35)||!number(r.yaw,-2*Math.PI,2*Math.PI))return null;
+    if(!integer(r.sky,0,5)||![r.cloth,r.wet,r.frost].every(v=>number(v,0,1)))return null;
+    if(!integer(r.chosen,0,35)||typeof r.story!=='boolean'||!number(r.distance,0,1e10))return null;
+    if(!Array.isArray(r.seen)||r.seen.length>36||r.seen.some(v=>!integer(v,0,35))||new Set(r.seen).size!==r.seen.length)return null;
+    if(!Array.isArray(r.answers)||r.answers.length>4||r.answers.some(v=>!integer(v,0,1)))return null;
+    if(r.delivered!==(r.answers.length===4?r.cloth:-1))return null;
+    const {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost}=r;
+    return {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost};
+  }
+  function showSlot() {
+    save.disabled=load.disabled=true;
+    try{
+      const slot=Number(profile.value);
+      const raw=keys(slot).map(k=>localStorage.getItem(k));
+      const data=raw.map(checked).filter(v=>v?.slot===slot).sort((a,b)=>b.rev-a.rev)[0];
+      save.disabled=!data;
+      load.disabled=raw.some(v=>v!==null);
+      status.textContent=data?'Odwiedzone miejsca '+data.seen.length+'/36 · Rozmowy '+data.answers.length+'/4':
+        load.disabled?'Nie można odczytać tego zapisu. Zachowano oryginał.':'Puste miejsce. Możesz tu wczytać kopię spaceru.';
+      return data;
+    }catch{status.textContent='Przeglądarka zablokowała dostęp do lokalnych zapisów.';}
+  }
+  walkBackup.hidden=false;
+  walkBackup.addEventListener('toggle',()=>{if(walkBackup.open)showSlot();});
+  profile.onchange=showSlot;
+  window.addEventListener('storage',()=>{if(walkBackup.open)showSlot();});
+  save.onclick=()=>{
+    const r=showSlot();
+    if(!r)return;
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(r)],{type:'application/json'}));
+    link.download='Mirsk-spacer-'+r.slot+'.json';
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  };
+  let target=0;
+  load.onclick=()=>{showSlot();if(!load.disabled){target=Number(profile.value);file.value='';file.click();}};
+  file.onchange=async()=>{
+    const input=file.files?.[0],slot=target;
+    if(!input)return;
+    try {
+      const r=input.size<=12288?checked(await input.text()):null;
+      if(!r){status.textContent='Nieprawidłowa kopia spaceru. Niczego nie zmieniono.';return;}
+      if(slot!==Number(profile.value)||!integer(slot,1,4)){showSlot();return;}
+      const locations=keys(slot);
+      if(locations.some(k=>localStorage.getItem(k)!==null)){showSlot();return;}
+      r.slot=slot;r.rev=1;
+      localStorage.setItem(locations[0],JSON.stringify(r));
+      if(showSlot())status.textContent='Wczytano spacer na miejsce '+slot+'. Wybierz ten numer w menu gry.';
+    }catch{showSlot();status.textContent='Nie udało się wczytać kopii. Sprawdź plik i wolne miejsce.';}
+  };
+}

@@ -166,3 +166,11 @@ aside details a{text-decoration:underline}
 #pogoda button[aria-pressed=true],#pogoda button:hover{background:var(--ink);color:var(--sand)}
 #kwisa{aspect-ratio:16/9}
 @media(prefers-reduced-motion:no-preference){#kwisa{transition:opacity .2s ease}#kwisa[aria-busy=true]{opacity:.75}}
+#kopia p{font-size:16px;margin:14px 0}
+#kopia .guide{font-size:14px}
+#kopia .slots,#kopia .slotActions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+#kopia select{padding:10px 24px;color:var(--ink);background:var(--sand);font:inherit;border:1px solid #7e8776;border-radius:4px}
+#kopia button{font-size:15px;padding:10px 12px}
+#kopia button:not(:disabled){background:var(--ink);color:var(--sand)}
+#kopia button:disabled{opacity:.52;cursor:default}
+#zapisInfo{border-left:3px solid #b38540;padding:7px 12px;background:#eee6d4}
