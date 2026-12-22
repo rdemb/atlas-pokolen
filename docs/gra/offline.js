@@ -1,6 +1,6 @@
 'use strict';
-const version='atlas-mirsk-shell-084-12';
-const shell=['./','index.html','start.js?v=12','index.js','index.audio.position.worklet.js','index.audio.worklet.js','paczka.json?v=12','mirsk.webmanifest','atlas192.png','atlas512.png','../media/targ.webp','../media/noto-serif.ttf'];
+const version='atlas-mirsk-shell-085-13';
+const shell=['./','index.html','start.js?v=13','index.js','index.audio.position.worklet.js','index.audio.worklet.js','paczka.json?v=13','mirsk.webmanifest','atlas192.png','atlas512.png','../media/targ.webp','../media/noto-serif.ttf'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await cache.addAll(shell);
@@ -10,7 +10,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
   // Zachowaj poprzednio pobrany silnik przy aktualizacji samej zawartości gry.
   const engine=new Request(new URL('index.wasm',self.registration.scope));
   const next=await caches.open(version);
-  const old=await caches.open('atlas-mirsk-shell-083-11');
+  const old=await caches.open('atlas-mirsk-shell-084-12');
   const wasm=await old.match(engine);
   if(wasm && !await next.match(engine))await next.put(engine,wasm).catch(()=>{});
   await self.clients.claim();

@@ -149,11 +149,12 @@ if(walkBackup) {
     if(!Array.isArray(r.seen)||r.seen.length>36||r.seen.some(v=>!integer(v,0,35))||new Set(r.seen).size!==r.seen.length)return null;
     if(!Array.isArray(r.answers)||r.answers.length>4||r.answers.some(v=>!integer(v,0,1)))return null;
     if(r.delivered!==(r.answers.length===4?r.cloth:-1))return null;
-    const {water=0,tree=0,book=0,cart=0,flow=0}=r;
+    const {water=0,tree=0,book=0,cart=0,flow=0,omnibus=0,omnibus_mark=0}=r;
+    if(!integer(omnibus,0,5)||!integer(omnibus_mark,0,5))return null;
     if(!integer(water,0,5)||!integer(tree,0,8)||!integer(book,0,6))return null;
     if((book>0&&water<4)||!integer(cart,0,4)||!number(flow,0,1))return null;
     const {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost}=r;
-    return {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost,water,tree,book,cart,flow};
+    return {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost,water,tree,book,cart,flow,omnibus,omnibus_mark};
   }
   function showSlot() {
     save.disabled=load.disabled=true;
@@ -198,3 +199,36 @@ if(walkBackup) {
     }catch{showSlot();status.textContent='Nie udało się wczytać kopii. Sprawdź plik i wolne miejsce.';}
   };
 }
+
+const portraits={
+  "anna": [
+    "Anna · tkaczka",
+    "Słyszysz gwizd? Zdążysz, nim orkiestra złoży nuty.",
+    "Anna w brązowym kapeluszu, na rynku w Mirsku."
+  ],
+  "anna1909": [
+    "Anna · tkaczka",
+    "Wypłowiały brzeg? Zagnij go do środka. Tak uczyła mnie matka.",
+    "Anna po 25 latach. Za jej plecami widać fontannę."
+  ],
+  "robert": [
+    "Robert · kupiec",
+    "Tu przyjmę paczkę. Potwierdzenie bierz ze składu.",
+    "Kupiec Robert w ciemnym surducie i jasnej koszuli."
+  ],
+  "hedwig": [
+    "Hedwig · sadowniczka",
+    "Mama kładła mi pod głowę worek jabłek. Do dziś tak pachnie mi sen.",
+    "Hedwig w czerwonym stroju na rynku."
+  ]
+};
+const people=[...document.querySelectorAll('[data-person]')];
+for(const button of people)button.addEventListener('click',()=>{
+  const key=button.dataset.person;
+  const [name,quote,alt]=portraits[key];
+  select(people,button);
+  byId('portrait').src='media/mirsk85/'+key+'.webp';
+  byId('portrait').alt=alt;
+  byId('sitter').textContent=name;
+  byId('memory').textContent='„'+quote+'”';
+});

@@ -19,6 +19,85 @@ const shots=[
  ['burg','Głowackiego','Od mostu w stronę rynku','Znajdź bramę w zaokrąglonym narożniku. Przesuń linię wzdłuż gzymsów i zobacz, jak ściana skręca razem z ulicą.','Zestawiliśmy widok Burgstraße na karcie 10 ze współczesnym obrysem domu przy Głowackiego 21 i 23. Dzisiejsze numery pomagają w orientacji. Historyczne podziały parcel i wykończenie bramy wymagają potwierdzenia.',['Karta 10 · Burgstraße',article(15)],['Widok od mostu','https://mirsk.eu/wp-content/uploads/2020/07/prom1.jpg']],
  ['fontanna','Fontanna','Przy promenadzie nad Kwisą','Zajrzyj do ogrodu przy moście. Niska obręcz fontanny i słupki wyznaczają początek promenady. Za nimi rozpoznasz łuk narożnej kamienicy.','Na karcie 09 widać okrągłą misę i niskie wygrodzenie. Nie wiemy, czy fontanna stała tu już w 1909 roku. Jej dokładne położenie, wielkość i wygląd strumienia wody pozostają przypuszczeniem.',['Karta 09 · Promenada',article(15)],['Widok fontanny','https://mirsk.eu/wp-content/uploads/2020/07/prom2.jpg']]
 ];
+const revised={folder:'mirsk85',from:'Bez korekty',to:'Po korekcie'};
+const streets=[
+ [
+  "prosta",
+  "Prosta",
+  "Prosta w stronę zachodniej pierzei",
+  "Zacznij od górnej krawędzi domu po prawej. Zamiast kilku kolejnych szczytów widzisz teraz ciąg okapów. Spójrz na linię cienia przy drzwiach.",
+  "Dachy dopasowano do współczesnych danych wysokościowych i obrysów. Okna, drzwi i wykończenie są interpretacją. Widok tego miejsca na przełomie wieków pozostaje do weryfikacji.",
+  [
+   "O pomiarach",
+   "materialy.html#domy"
+  ],
+  [
+   "Geoportal",
+   "https://www.geoportal.gov.pl/"
+  ]
+ ],
+ [
+  "betleja",
+  "Betleja",
+  "Betleja w stronę wieży",
+  "Na pierwszej elewacji po prawej porównaj parapety i obramienia. W głębi widać, jak zmienia się wysokość kolejnych dachów.",
+  "Dachy dopasowano do współczesnych danych wysokościowych i obrysów. Okna, drzwi i wykończenie są interpretacją. Widok tego miejsca na przełomie wieków pozostaje do weryfikacji.",
+  [
+   "O pomiarach",
+   "materialy.html#domy"
+  ],
+  [
+   "Geoportal",
+   "https://www.geoportal.gov.pl/"
+  ]
+ ],
+ [
+  "glowackiego",
+  "Przy Głowackiego",
+  "Głowackiego przy wylocie ulicy",
+  "Przesuń linię wzdłuż podziałów między piętrami po lewej. Sprawdź, gdzie gzyms kończy się przy sąsiedniej fasadzie.",
+  "Dachy dopasowano do współczesnych danych wysokościowych i obrysów. Okna, drzwi i wykończenie są interpretacją. Widok tego miejsca na przełomie wieków pozostaje do weryfikacji.",
+  [
+   "O pomiarach",
+   "materialy.html#domy"
+  ],
+  [
+   "Geoportal",
+   "https://www.geoportal.gov.pl/"
+  ]
+ ],
+ [
+  "mickiewicza",
+  "Mickiewicza",
+  "Mickiewicza w świetle z boku",
+  "Przyjrzyj się cieniom przy oknach i pionowym podziałom ścian. Punktem odniesienia jest oś ulicy w głębi.",
+  "Dachy dopasowano do współczesnych danych wysokościowych i obrysów. Okna, drzwi i wykończenie są interpretacją. Widok tego miejsca na przełomie wieków pozostaje do weryfikacji.",
+  [
+   "O pomiarach",
+   "materialy.html#domy"
+  ],
+  [
+   "Geoportal",
+   "https://www.geoportal.gov.pl/"
+  ]
+ ],
+ [
+  "prosta14",
+  "Prosta z bliska",
+  "Prosta, widok przy numerze 14",
+  "Na niskim domu po lewej poszukaj różnicy wysokości okapu, obramień okien i wejścia od strony bruku.",
+  "Dachy dopasowano do współczesnych danych wysokościowych i obrysów. Okna, drzwi i wykończenie są interpretacją. Widok tego miejsca na przełomie wieków pozostaje do weryfikacji.",
+  [
+   "O pomiarach",
+   "materialy.html#domy"
+  ],
+  [
+   "Geoportal",
+   "https://www.geoportal.gov.pl/"
+  ]
+ ]
+];
+shots.push(...streets);
 const embeddedPhotos=null;
 const photo=file=>embeddedPhotos?embeddedPhotos[file]:'media/'+file+'.webp';
 function shift(value){
@@ -31,7 +110,7 @@ function shift(value){
 function show(index){
  const [id,short,title,note,scope,...links]=shots[index];
  [...byId('choices').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
- const {folder,from,to}=index<8?previous:current;
+ const {folder,from,to}=index<8?previous:index<12?current:revised;
  byId('from').textContent=from;
  byId('to').textContent=to;
  byId('before').src=photo(folder+'/'+id+'-a');
@@ -56,7 +135,7 @@ byId('old').onclick=()=>shift(100);
 byId('new').onclick=()=>shift(0);
 byId('half').onclick=()=>shift(50);
 byId('pan').src=photo('mirsk83/panorama');
-show(shots.findIndex(shot=>shot[0]==='fontanna'));
+show(shots.findIndex(shot=>shot[0]==='prosta'));
 const houses=[
  [
   "pl. Wolności 8",

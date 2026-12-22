@@ -4,7 +4,7 @@ Historyczna gra 3D o losach dwóch pokoleń na Dolnym Śląsku. W rozdziale **�
 
 [Zagraj w przeglądarce](https://rdemb.github.io/atlas-pokolen/gra/) · [Strona gry, kadry i historia](https://rdemb.github.io/atlas-pokolen/)
 
-Przy pierwszym wejściu przeglądarka pobiera około 225 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
+Przy pierwszym wejściu przeglądarka pobiera około 227 MB. Wymaga WebGL 2 i wystarczającej pamięci. Na telefonie obróć ekran poziomo. W zależności od ustawień przeglądarki pliki mogą zostać zapisane lokalnie do ponownego użycia.
 
 | Wybór w menu | Rozgrywka |
 | --- | --- |
@@ -15,8 +15,17 @@ Przy pierwszym wejściu przeglądarka pobiera około 225 MB. Wymaga WebGL 2 i wy
 | O, potem Enter | Dołączenie do wspólnego rynku jako gość |
 | I | Widok Mirska i Gór Izerskich. Współczesny model terenu z elementami interpretacji |
 | K | Warsztat tkacki |
+| B | [Mieszkańcy Mirska](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=portrety) · album portretów z dwóch epok |
 
-## Na powrotny · 0.8.4
+## [Mieszkańcy Mirska](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=portrety)
+
+Wybierz B w menu. Strzałkami zmieniasz postać, T przełącza między 1884 a 1909 rokiem, Tab obraca kamerę, Enter powtarza animację bez lektora, F2 chowa panel. Dostępne są również przyciski ekranowe. Album nie zmienia postępów kampanii.
+
+W spacerze (U) otwórz „Wszystkie miejsca wolne” (O). Przy dworcu zdecyduj, czy wysłać obrusy koleją, czy wozem. Opowieść zapamiętuje zakończenie w profilu spaceru. Kontekst historyczny otwiera I.
+
+Wersja 0.8.5 uwzględnia poprawki brył 152 domów poza rynkiem. Dane wysokościowe z 2021 roku pomagają wyznaczyć dachy. Wykończenie fasad jest interpretacją.
+
+## Na powrotny · 0.8.5
 
 [Wybierz towar i własny znak](https://rdemb.github.io/atlas-pokolen/#rozdzial) albo zrób to po stworzeniu postaci. Wybór z linku dotyczy tylko nowej kampanii. Możesz go zmienić przed nadaniem paczki. Klawisze 1–3 zmieniają towar, 4–9 znak. Enter zatwierdza. W 1909 r. wraca wspomnienie przesyłki. Po podpisaniu zamówienia tkaczek pierwsza płatna trasa pod J zależy od towaru. W kolejnych dniach decyduje zawód postaci.
 
@@ -24,9 +33,9 @@ W osobnym trybie online otwierasz wspólny rynek i pomagasz przy zamówieniu dla
 
 Otwarcie pierwszej linii i uruchomienie połączenia do Bad Flinsberg jesienią 1909 r. są historyczne. Przesyłki, osoby i zlecenia to fikcja. [Kolej w Mirsku](https://mirsk.eu/jak-to-w-mirsku-z-kolejami-bywalo/) · [Historia przędzalni w Skarbkowie](https://mirsk.eu/z-p-l-skarbkow/)
 
-## Spacer po Mirsku · 0.8.4
+## Spacer po Mirsku · 0.8.5
 
-[Porównaj 12 ujęć przed i po zmianach oraz obejrzyj katalog 42 fasad](https://rdemb.github.io/atlas-pokolen/porownanie.html). W grze wybierz **Poznajesz Mirsk?** lub naciśnij **V**. Strzałki zmieniają widok, Enter odsłania nazwę i wskazówkę historyczną. Po odsłonięciu odpowiedzi X przenosi Cię do tego miejsca, a Esc pozwala wrócić na poprzednią trasę.
+[Porównaj 17 ujęć przed i po zmianach oraz obejrzyj katalog 42 fasad](https://rdemb.github.io/atlas-pokolen/porownanie.html). W grze wybierz **Poznajesz Mirsk?** lub naciśnij **V**. Strzałki zmieniają widok, Enter odsłania nazwę i wskazówkę historyczną. Po odsłonięciu odpowiedzi X przenosi Cię do tego miejsca, a Esc pozwala wrócić na poprzednią trasę.
 
 Cztery nowe widoki prowadzą pod browar przy Zdrojowej, nad Młynówkę przy dawnej Gerbergasse (dziś Kościuszki), na Burgstraße (dziś Głowackiego) i pod fontannę przy promenadzie. Przyjrzyj się załamaniu pierzei od strony mostu. Porównaj linię dachów z widokiem dworca i rynku na tle Gór Izerskich.
 

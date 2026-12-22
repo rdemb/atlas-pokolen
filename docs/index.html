@@ -12,15 +12,15 @@
 <meta property="og:locale" content="pl_PL">
 <link rel="icon" href="znak.svg" type="image/svg+xml">
 <link rel="preload" href="media/noto-serif.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styl.css?v=10">
-<script src="strona.js?v=84" defer></script>
+<link rel="stylesheet" href="styl.css?v=11">
+<script src="strona.js?v=85" defer></script>
 </head>
 <body>
 <a href="#rozdzial" class="skip">Przejdź do opowieści</a>
 <header id="poczatek">
  <div class="page bar">
   <a class="brand" href="#poczatek"><img src="znak.svg" width="38" height="38" alt="">Atlas Pokoleń</a>
-  <nav aria-label="Spis treści"><a href="#rozdzial">Opowieść</a><a href="#ulice">Miasto</a><a href="#galeria">Kadry z gry</a><a href="#projekt">O projekcie</a></nav>
+  <nav aria-label="Spis treści"><a href="#rozdzial">Opowieść</a><a href="#ulice">Miasto</a><a href="#mieszkancy">Mieszkańcy</a><a href="#projekt">O projekcie</a></nav>
   <a class="git" href="https://github.com/rdemb/atlas-pokolen">GitHub <span class="arrow" aria-hidden="true"></span></a>
  </div>
 </header>
@@ -33,7 +33,7 @@
    <h1 id="nazwa"><span>Atlas</span><br><span>Pokoleń</span></h1>
    <p>Do Mirska przyjeżdża pierwszy pociąg. Wyślij nim coś od siebie. Za&nbsp;25&nbsp;lat ktoś wysiądzie tu właśnie z&nbsp;twojego powodu.</p>
    <div class="actions"><a class="primary" href="gra/"><i aria-hidden="true"></i>Zagraj w Mirsku</a><a class="sub" id="open" href="media/ida.mp4">Obejrzyj scenę <span class="arrow" aria-hidden="true"></span></a></div>
-   <div class="size">Testy 0.8.4 · WebGL 2 · ok. 225 MB przy pierwszym wejściu</div>
+   <div class="size">Testy 0.8.5 · WebGL 2 · ok. 227 MB przy pierwszym wejściu</div>
   </div>
   <div class="page caption"><span><a href="#rozdzial">↓ &nbsp; Na powrotny</a></span><div class="sequence"><span>Mirsk &nbsp; / &nbsp; 1909</span><div class="timeline" aria-hidden="true"><div id="timebar"></div></div><button hidden id="motion" aria-label="Włącz animację rynku" title="Włącz animację rynku" aria-controls="panorama"><span aria-hidden="true"></span></button></div></div>
  </section>
@@ -71,6 +71,27 @@
   <div><time>1897</time><h3>Kwisa wzbiera</h3><p>Według Feliksa Chojnackiego lipcowa powódź uszkodziła przeprawy i porwała zapasy lnu. W izbie nad sklepem możesz przeczytać, jak tę noc zapamiętała jedna z bohaterek gry.</p></div>
   <div><time>1909</time><h3>Pociągi do wód</h3><p>Jesienią rusza połączenie z Bad Flinsberg, dzisiejszym Świeradowem-Zdrojem. Czy ci, którzy do tej pory przesiadali się tu na wozy, wciąż będą robić zakupy na rynku?</p></div>
  </div></section>
+ <section id="mieszkancy" class="page ride" aria-labelledby="album-title">
+  <figure>
+   <img id="portrait" src="media/mirsk85/anna.webp" width="810" height="810" loading="lazy" alt="Anna w brązowym kapeluszu, na rynku w Mirsku.">
+   <figcaption><span id="sitter">Anna · tkaczka</span><span>Kadr z gry · 0.8.5</span></figcaption>
+   <div id="book" role="group" aria-label="Wybierz postać i rok">
+    <button type="button" aria-pressed="true" data-person="anna">Anna · 1884</button>
+    <button type="button" aria-pressed="false" data-person="anna1909">Anna · 1909</button>
+    <button type="button" aria-pressed="false" data-person="robert">Robert · 1909</button>
+    <button type="button" aria-pressed="false" data-person="hedwig">Hedwig · 1909</button>
+   </div>
+  </figure>
+  <div>
+   <div class="kicker"><b></b>Rynek &nbsp; / &nbsp; Dwa pokolenia</div>
+   <h2 id="album-title">Kto tu został?</h2>
+   <blockquote id="memory" aria-live="polite">„Słyszysz gwizd? Zdążysz, nim orkiestra złoży nuty.”</blockquote>
+   <p>Przy tym samym straganie po latach wciąż spotkasz Annę. Za jabłkami stoi już Hedwig. Wybierz portret, żeby przeczytać, co pamiętają mieszkańcy.</p>
+   <p>W grze poznasz 24 postacie z każdej epoki. Zmień rok, obróć kamerę i przyjrzyj się twarzom podczas rozmowy.</p>
+   <a class="primary" href="gra/?przygoda=portrety"><i aria-hidden="true"></i>Otwórz album w grze</a>
+   <small>W menu wybierz „Mieszkańcy Mirska” (B). Portrety i wypowiedzi są fikcją literacką. Album nie zmienia zapisu gry.</small>
+  </div>
+ </section>
  <section class="page ride" id="ulice" aria-labelledby="spacer">
   <figure>
    <img id="kwisa" src="media/aleja81.webp" loading="lazy" width="1440" height="810" alt="Jesienna aleja przy Kwisie. Wzdłuż drogi ciągnie się szpaler drzew i drewniana poręcz.">
@@ -88,10 +109,11 @@
    <p>Oskar miał przynieść płótno, zanim piekarka wyjmie chleb z pieca. Na placu przed dworcem został po nim tylko woźnica z osobliwą historią.</p>
    <p>Otwórz mapę klawiszem M i ruszaj nad Kwisę. Od tego, czy dostarczysz suche płótno, zależy, ile bułek dostaniesz od Miny. Po deszczu bruk robi się śliski, a w Młynówce wzbiera woda.</p>
    <p>Chcesz ruszyć wozem? Wybierz „Ostatnią przesyłkę” (F). Jedź z pomocnikiem albo poproś drugą osobę przy tym samym ekranie, żeby przytrzymała beczkę na zakręcie.</p>
-   <p>Rozpoznasz miasto bez mapy? W spacerze wybierz „Poznajesz Mirsk?” lub naciśnij V. Możesz też <a href="porownanie.html" style="color:var(--ochre);text-decoration:underline">porównać 12 ujęć i obejrzeć katalog 42 fasad</a> bez pobierania gry.</p>
+   <p>Rozpoznasz miasto bez mapy? W spacerze wybierz „Poznajesz Mirsk?” lub naciśnij V. Możesz też <a href="porownanie.html" style="color:var(--ochre);text-decoration:underline">porównać 17 ujęć i obejrzeć katalog 42 fasad</a> bez pobierania gry.</p>
    <a class="primary" href="gra/?przygoda=miasto"><i aria-hidden="true"></i>Spaceruj po Mirsku</a>
    <small>Współczesny plan miasta z interpretacją dawnych widoków. Postęp spaceru zapisuje się na tym urządzeniu.</small>
    <details><summary>Co jeszcze znajdziesz po drodze?</summary>
+    <p><strong>Wszystkie miejsca wolne (O).</strong> Jesień 1909 roku. Na placu przed dworcem woźnica wyciera pustą ławkę. Jeśli do wieczora nie znajdzie pasażerów, sprzeda omnibus. Wyślesz koleją dwanaście obrusów czy powierzysz mu osiem? Wróć po decyzji i sprawdź, co zostało przy wozie.</p>
     <p><strong>Ślad wody (H).</strong> Karl pisze z Berlina. Chciałby usłyszeć, jak brzmi ranek w Mirsku. Przejdź od browaru przez dawną Gerbergasse do fontanny nad Kwisą. Wybierz, co odpisać.</p>
     <p><strong>List i kronika (K).</strong> Po wysłaniu kartki wróć do spaceru. W opowieści „Dwa końce listu” znajdź brakującą część wiadomości. W kronice zdecyduj, jak zapamiętamy pożegnanie na dworcu.</p>
     <p><strong>Drzewo dla wnuków (J).</strong> Posadź drzewo w 1884 roku. Wróć po 25 latach i rozsądź spór o miejsce w jego cieniu.</p>
@@ -120,11 +142,14 @@
   <p class="lead">Gospoda przy drodze do wód czeka na dostawę. Dołącz do innych mieszkańców przy grządce lnu. Z każdym zbiorem na kramie pojawiają się motki, płótno, wreszcie gotowa paczka.</p>
   <p class="lead">W menu gry wybierz „Wspólny rynek”, potem „Dołącz”. L wskazuje grządkę, V pozwala siać, podlewać lub zbierać. Na telefonie zajrzyj do menu „Więcej”. Zbiory są wspólne do restartu serwera. Twoja przesyłka z 1884 roku należy do osobnej kampanii.</p>
   <div class="frames newshots">
+   <a class="shot" href="media/mirsk85/plac.webp"><img src="media/mirsk85/plac.webp" alt="Woźnica przy pustym omnibusie, przed dworcem w Mirsku." loading="lazy" width="1440" height="810"><span>Wszystkie miejsca wolne</span></a>
+   <a class="shot" href="media/mirsk85/prosta-b.webp"><img src="media/mirsk85/prosta-b.webp" alt="Domy i bruk na Prostej w Mirsku." loading="lazy" width="1440" height="810"><span>Prosta</span></a>
+   <a class="shot" href="media/mirsk85/betleja-b.webp"><img src="media/mirsk85/betleja-b.webp" alt="Widok z ulicy Betleja w stronę wieży." loading="lazy" width="1440" height="810"><span>Betleja</span></a>
    <a class="shot" href="media/mirsk84/fontanna-b.webp"><img src="media/mirsk84/fontanna-b.webp" alt="Fontanna na tle zakrzywionej pierzei przy Głowackiego." loading="lazy" width="1440" height="810"><span>Przy promenadzie</span></a>
    <a class="shot" href="media/mirsk84/deszcz.webp"><img src="media/mirsk84/deszcz.webp" alt="Po deszczu lśni bruk przy Młynówce na dawnej Gerbergasse." loading="lazy" width="1440" height="810"><span>Po deszczu</span></a>
    <a class="shot" href="media/mirsk84/browar-b.webp"><img src="media/mirsk84/browar-b.webp" alt="Widok ku dawnej warzelni przy ulicy Zdrojowej." loading="lazy" width="1440" height="810"><span>Przed browarem</span></a>
   </div>
-  <a class="sub townlink" href="porownanie.html">Zobacz, jak zmienił się Mirsk w 12 kadrach <span class="arrow" aria-hidden="true"></span></a>
+  <a class="sub townlink" href="porownanie.html">Zobacz, jak zmienił się Mirsk w 17 kadrach <span class="arrow" aria-hidden="true"></span></a>
   <div class="kicker"><b></b>Archiwum gry &nbsp; / &nbsp; 0.6.1</div>
   <h2 id="kadry">Ludzie z rynku</h2>
   <p class="lead">Wybierz kadr, żeby obejrzeć go z bliska. Wszystkie ujęcia pochodzą z prototypu w Godocie.</p>

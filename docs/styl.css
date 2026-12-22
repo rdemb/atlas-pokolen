@@ -229,3 +229,10 @@ header{box-shadow:inset 0 -1px #e9c78e38}
  .dispatch img{aspect-ratio:16/9}
  #manifest p{min-height:0}
 }
+
+#mieszkancy figure img{aspect-ratio:1;object-fit:cover}
+#book{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:12px}
+#book button{min-height:44px;padding:8px;font-size:clamp(13px,1.3vw,16px)}
+#book button[aria-pressed=true],#book button:hover{background:var(--ink);color:var(--sand)}
+#memory{margin:1em 0;max-width:29ch;color:var(--ochre);font:clamp(21px,2.1vw,32px)/1.44 Atlas,Georgia,serif}
+@media(min-width:851px){#mieszkancy figure{width:100%;max-width:550px;margin:auto}#memory{min-height:4.32em}}
