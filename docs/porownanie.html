@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirsk przed i po · Atlas Pokoleń</title>
+<meta name="theme-color" content="#102420">
+<style>
+@font-face{font-family:Atlas;src:url('media/noto-serif.ttf') format('truetype');font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#edc47f;--cream:#f6efdb;--line:#ffffff2b}
+body{margin:0 auto;width:min(93%,1160px);background:#102420;color:var(--cream);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--gold);text-underline-offset:.25em}
+header,footer,.dial,nav,section{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+header a:first-child{letter-spacing:.18em;text-decoration:none;text-transform:uppercase;font-weight:600}
+h1,h2,h3{font:400 clamp(25px,3vw,42px)/1.23 Atlas,Georgia,serif;margin:14px 0}
+h2{font-size:clamp(23px,2.4vw,36px)}h3{font-size:24px}
+p{margin:.65em 0;max-width:76ch}small,footer,figcaption{color:#c1d0c8}
+.eyebrow{letter-spacing:.15em;font-size:12px;font-weight:650;color:var(--gold);text-transform:uppercase}
+nav{gap:7px;margin:17px 0}
+button,select{cursor:pointer;font:inherit;color:inherit;background:#17342e;border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px}
+button[aria-pressed=true],button:hover{background:var(--gold);color:#152620}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+figure{margin:0;position:relative}
+#view{aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#1a3731;isolation:isolate;--pos:42%}
+img{width:100%;display:block}
+#view img{position:absolute;inset:0;height:100%}
+#before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#rule{position:absolute;left:var(--pos);top:0;bottom:0;border-left:2px solid #fff7dd;filter:drop-shadow(0 2px 6px #000)}
+#rule:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:46px;height:46px;line-height:43px;text-align:center;background:#fff7dd;color:#142a25;font-size:25px}
+#slide{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+#view:focus-within{outline:3px solid var(--gold);outline-offset:4px}
+.tag{position:absolute;top:12px;left:12px;line-height:1;background:#0d2520de;border-radius:5px;font-size:13px;font-weight:600;padding:9px 11px}
+.tag.r{left:auto;right:12px}
+.dial{margin:14px 0 22px;gap:8px}
+.dial small{margin-left:auto}
+section{border-top:1px solid var(--line);padding:24px 0;justify-content:space-between}
+article{flex:1 1 420px}
+aside{flex:1 1 290px;max-width:46%;align-self:center;border-left:2px solid var(--gold);padding:0 0 0 24px}
+#links a{margin-right:16px;display:inline-block}
+#plan{max-width:440px;width:42%;min-width:290px}
+#pan{margin-bottom:16px;border-radius:9px}
+figcaption{font-size:14px}
+footer{margin:32px 0;border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:760px){body{font-size:15px}header{font-size:12px}nav button,.dial button{padding:7px 10px;font-size:14px}aside{max-width:none;padding-left:15px}#plan{margin:auto;min-width:0;width:96%}.dial small{width:100%}#rule:after{width:32px;height:32px;line-height:30px;font-size:20px}.tag{top:6px;left:6px;font-size:11px;padding:7px}.tag.r{right:6px}}
+</style>
+</head>
+<body>
+<header><a href="./">Atlas Pokoleń</a><a href="gra/?przygoda=miasto">Wejdź do gry ↗</a></header>
+<main>
+<h1>Jak zmienia się Mirsk</h1>
+<p>Przeciągnij linię po kadrze. Po lewej zobaczysz grę w wersji 0.8.2, po prawej w 0.8.3. Kamera w obu wersjach stoi w tym samym miejscu, 1,64 m nad ziemią.</p>
+<nav id="choices" aria-label="Wybierz widok"></nav>
+<figure id="view">
+<img id="after" width="1440" height="810" alt="Wersja 0.8.3">
+<img id="before" width="1440" height="810" alt="Wersja 0.8.2">
+<span class="tag">0.8.2</span><span class="tag r">0.8.3</span><span id="rule"></span>
+<input id="slide" aria-label="Ile pokazać poprzedniej wersji" type="range" min="0" max="100" value="42">
+</figure>
+<div class="dial"><button id="old">Przed</button><button id="half">Pół na pół</button><button id="new">Po</button><small>W grze wybierz „Poznajesz Mirsk?” lub naciśnij V</small></div>
+<section aria-live="polite">
+<article><div class="eyebrow" id="counter"></div><h2 id="name"></h2><p id="note"></p></article>
+<aside><div class="eyebrow">Co wiemy o tym miejscu</div><p id="scope"></p><div id="links"></div></aside>
+</section>
+<section>
+<svg id="plan" viewBox="-57 -77 145 152" role="img" aria-label="Schemat frontów wokół rynku z zaznaczoną wybraną fasadą"></svg>
+<article>
+<div class="eyebrow">Katalog rynku · 42 fronty</div>
+<h2>Odszukaj fasadę</h2>
+<p>Wybierz dom, żeby zobaczyć jego położenie na schemacie i założenia modelu. Północ jest u góry.</p>
+<select aria-label="Wybierz front" id="house"></select>
+<div aria-live="polite"><h3 id="address"></h3><p id="feature"></p><p id="measure"></p></div>
+<small>Wykorzystaliśmy 34 współczesne obrysy. Część dzielimy umownie. Numery służą orientacji, a wymiary dotyczą modelu. Nie znamy dokładnego podziału wszystkich parcel w 1909 roku.</small>
+</article>
+</section>
+<figure><img id="pan" width="1440" height="810" loading="lazy" alt="Zabudowa Mirska i wieże w widoku od strony Wodnej" style="height:auto">
+<figcaption>Panorama od strony Wodnej z kamery badawczej podniesionej o 32 m. <a href="https://mirsk.eu/co-bylo-a-nie-jest-9/">Widok opisywany jako panorama z 1915 roku</a> pomaga porównać sylwety wież. W grze z okolic 1909 roku pomijamy późniejszą wieżę wodociągową.</figcaption></figure>
+</main>
+<footer><span>Kadry z Godot · Rekonstrukcja robocza</span><a href="materialy.html">Materiały i prawa</a></footer>
+<script src="porownanie.js"></script>
+</body></html>

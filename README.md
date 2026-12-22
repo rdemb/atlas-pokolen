@@ -16,7 +16,11 @@ Przy pierwszym wejściu przeglądarka pobiera około 220 MB. Wymaga WebGL 2 i wy
 | I | Widok Mirska i Gór Izerskich. Współczesny model terenu z elementami interpretacji |
 | K | Warsztat tkacki |
 
-## Spacer po Mirsku · 0.8.2
+## Spacer po Mirsku · 0.8.3
+
+[Obejrzyj osiem porównań z tej samej kamery i katalog 42 fasad](https://rdemb.github.io/atlas-pokolen/porownanie.html). W grze wybierz **Poznajesz Mirsk?** lub naciśnij **V**. Strzałki zmieniają widok, Enter odsłania nazwę i wskazówkę historyczną. Po odsłonięciu odpowiedzi X przenosi Cię do tego miejsca, a Esc pozwala wrócić na poprzednią trasę.
+
+W tej wersji zmieniliśmy rynek, dworzec, dwie wieże kościelne i widok zabudowy na tle Gór Izerskich. Rekonstrukcja z okolic 1909 roku opiera się na 34 współczesnych obrysach wokół rynku i dawnych widokach. Podziały części kamienic, barwy i szyldy są hipotetyczne. Poza centrum większość brył powstała proceduralnie.
 
 Na każdym z czterech miejsc profilu można wznowić własny spacer. Przed przejściem do menu użyj Q lub wybierz na mapie „Zapisz i wyjdź”. Gra pamięta trasę, odwiedzone miejsca, pogodę, wilgotność płótna i wynik dostawy. Wznowienie nie zmienia historii rodziny. Postęp jest lokalny dla urządzenia i adresu strony. Tryb prywatny i czyszczenie danych przeglądarki mogą go usunąć. W czasie spaceru gra próbuje zapisać stan co cztery sekundy oraz po ważnych decyzjach. Zmiana adresu z GitHub Pages na VPS otworzy osobny zapis.
 
