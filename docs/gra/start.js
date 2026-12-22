@@ -51,7 +51,7 @@ async function launch() {
     const install=navigator.serviceWorker.register('./offline.js').then(()=>navigator.serviceWorker.ready).catch(()=>null);
     await Promise.race([install,new Promise(resolve=>setTimeout(resolve,2400))]);
   }
-  const manifest=await (await fetch('paczka.json?v=8',{cache:'no-cache'})).json();
+  const manifest=await (await fetch('paczka.json?v=9',{cache:'no-cache'})).json();
   let city=0,wasm=0;
   function show() {
     const pct=Math.min(99,Math.floor(100*(city+wasm)/(manifest.total+manifest.wasm)));

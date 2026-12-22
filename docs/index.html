@@ -12,8 +12,8 @@
 <meta property="og:locale" content="pl_PL">
 <link rel="icon" href="znak.svg" type="image/svg+xml">
 <link rel="preload" href="media/noto-serif.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styl.css?v=7">
-<script src="strona.js?v=5" defer></script>
+<link rel="stylesheet" href="styl.css?v=8">
+<script src="strona.js?v=6" defer></script>
 </head>
 <body>
 <a href="#rozdzial" class="skip">Przejdź do opowieści</a>
@@ -66,14 +66,21 @@
  </section>
  <section class="page ride" id="ulice" aria-labelledby="spacer">
   <figure>
-   <img src="media/aleja.webp" loading="lazy" width="1440" height="810" alt="Jesienna aleja przy Kwisie. Wzdłuż drogi ciągnie się szpaler drzew i drewniana poręcz.">
-   <figcaption><span>Okolice Kwisy</span><span>Kadr z gry · 0.8.0</span></figcaption>
+   <img id="kwisa" src="media/aleja81.webp" loading="lazy" width="1440" height="810" alt="Jesienna aleja przy Kwisie. Wzdłuż drogi ciągnie się szpaler drzew i drewniana poręcz.">
+   <figcaption><span>Nad Kwisą</span><span>Kadry z gry · 0.8.1</span></figcaption>
+   <div id="pogoda" role="group" aria-label="Porównaj tę samą aleję w różnych warunkach" hidden>
+    <button type="button" aria-pressed="true" data-view="aleja81" data-desc="Jesienna aleja przy Kwisie. Cienie drzew padają na suchy bruk.">Jesień</button>
+    <button type="button" aria-pressed="false" data-view="ulewa" data-desc="Ulewa nad Kwisą. Mokry bruk ciemnieje, a w oddali nikną kontury kamienic.">Ulewa</button>
+    <button type="button" aria-pressed="false" data-view="zima" data-desc="Śnieg pokrywa aleję i dachy. Widać konary drzew nad drogą.">Śnieg</button>
+    <button type="button" aria-pressed="false" data-view="lato" data-desc="Letnie południe. Zielone korony drzew ocieniają drogę wzdłuż rzeki.">Lato</button>
+   </div>
   </figure>
   <div>
    <div class="kicker"><b></b>Spacer po Mirsku &nbsp; / &nbsp; 36 miejsc</div>
    <h2 id="spacer">Płótno dla piekarki</h2>
    <p>Oskar miał przynieść płótno, zanim piekarka wyjmie chleb z pieca. Na placu przed dworcem został po nim tylko woźnica z osobliwą historią.</p>
-   <p>Idź za wskazówką lub skręć w boczną ulicę. Mapa pod klawiszem M pokazuje ulice, place i osiedla. Możesz też zacząć spacer w wybranym miejscu.</p>
+   <p>Otwórz mapę klawiszem M i ruszaj nad Kwisę. Gdy zacznie padać, uważaj na śliski bruk. Od tego, czy dostarczysz suche płótno, zależy, ile bułek dostaniesz od Miny.</p>
+   <p>Zmień pogodę klawiszem B lub dotknij jej nazwy w grze.</p>
    <a class="primary" href="gra/?przygoda=miasto"><i aria-hidden="true"></i>Spaceruj po Mirsku</a>
    <small>Próba dla jednej osoby. Współczesny plan miasta z interpretacją dawnych widoków. Wybory obowiązują do wyjścia ze spaceru.</small>
   </div>
@@ -128,7 +135,7 @@
   <p><strong>Trwają otwarte testy.</strong> Zwiedź rynek samodzielnie lub spotkaj się z innymi graczami. Pierwsze uruchomienie wymaga WebGL 2, wolnej pamięci i stabilnego połączenia.</p>
   <a class="primary" href="gra/">Zagraj w przeglądarce <span aria-hidden="true">→</span></a>
   <details><summary>Jak zacząć?</summary>
-  <p>Wybierz Enter, żeby zacząć własną historię. U otwiera spacer po mieście, M pokazuje mapę, a E rozpoczyna rozmowę w pobliżu jednego z czworga bohaterów. Klawisz P otwiera spacer po rynku w 1909 roku. Poruszaj się przez WASD, rozmawiaj przez C. Kliknij w obraz, żeby rozglądać się myszą, albo użyj strzałek. Na telefonie obróć ekran i użyj przycisków dotykowych.</p>
+  <p>Kliknij „Stwórz postać” lub wciśnij Enter. Wybierz imię, zajęcie, strój i kolor. U otwiera spacer po mieście, M pokazuje mapę, a E rozpoczyna rozmowę w pobliżu jednego z czworga bohaterów. Klawisz P otwiera spacer po rynku w 1909 roku. Poruszaj się przez WASD, rozmawiaj przez C. Kliknij w obraz, żeby rozglądać się myszą, albo użyj strzałek. Na telefonie obróć ekran i użyj przycisków dotykowych.</p>
   <p>W trybie online wybierz „Wspólny rynek” albo O, potem „Dołącz”. Enter otwiera czat. Klawisze 1, 2 i 3 zapraszają na kawę, piwo lub herbatę. M wycisza czat, Esc wraca do menu.</p></details>
   <details><summary>Wspólny rynek i prywatność</summary>
   <p>Bez konta. Wszyscy goście widzą wiadomości. Używaj pseudonimu i nie podawaj danych osobowych. Serwer przydziela numer gościa i obsługuje ruch, czat i spotkania w pamięci. Monety gościa znikają po wyjściu. Kampania i jej zapis pozostają na Twoim urządzeniu.</p>

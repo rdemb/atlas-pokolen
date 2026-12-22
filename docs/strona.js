@@ -118,3 +118,24 @@ new MutationObserver(playScene).observe(viewer,{attributes:true,attributeFilter:
 motionPreference.addEventListener?.('change',()=>{automatic=!motionPreference.matches && !navigator.connection?.saveData;playScene();});
 document.addEventListener('visibilitychange',playScene);
 playScene();
+const weatherBar=byId('pogoda');
+if(weatherBar) {
+  const panel=byId('kwisa');
+  let pendingView=0;
+  weatherBar.hidden=false;
+  for(const button of weatherBar.querySelectorAll('button')) {
+    button.addEventListener('click',()=>{
+      const next=new Image(), request=++pendingView;
+      panel.setAttribute('aria-busy','true');
+      next.onload=()=>{
+        if(request!==pendingView)return;
+        panel.src=next.src;
+        panel.alt=button.dataset.desc;
+        for(const other of weatherBar.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===button));
+        panel.removeAttribute('aria-busy');
+      };
+      next.onerror=()=>{if(request===pendingView)panel.removeAttribute('aria-busy');};
+      next.src='media/'+button.dataset.view+'.webp';
+    });
+  }
+}

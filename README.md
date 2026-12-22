@@ -16,7 +16,11 @@ Przy pierwszym wejściu przeglądarka pobiera około 220 MB. Wymaga WebGL 2 i wy
 | I | Widok Mirska i Gór Izerskich. Współczesny model terenu z elementami interpretacji |
 | K | Warsztat tkacki |
 
-## Spacer po Mirsku · 0.8.0
+## Spacer po Mirsku · 0.8.1
+
+W menu możesz stworzyć postać samą myszą, także na komputerze z ekranem dotykowym. Kliknij pole imienia, aby otworzyć klawiaturę z polskimi znakami.
+
+W spacerze naciśnij **B** lub dotknij nazwy pogody. Sześć ustawień zmienia światło, wiatr i opady. Przechodnie przyspieszają podczas ulewy, a na śniegu idą wolniej. Hamowanie zależy od stanu nawierzchni. Po spotkaniu z Oskarem pilnuj wilgotności płótna. Od 55% Mina odłoży jedną z dwóch bułek za suszenie. Po deszczu płótno schnie stopniowo. To zasady tej opowieści, a ceny i tempo schnięcia są umowne.
 
 Z rynku możesz dojść na plac Dworcowy, przez Kościuszki nad Kwisę i wrócić do piekarki. Klawisz M otwiera plan miasta. Wybierz cel myszą lub strzałkami. Enter wskazuje drogę, X przenosi w wybrane miejsce, R wznawia prowadzenie do kolejnej rozmowy. WASD porusza postacią, Shift uruchamia bieg, E lub C zaczyna rozmowę. Na telefonie użyj przycisków na ekranie i lewego drążka. Spacer jest jednoosobowy. Wybory i lista odwiedzonych miejsc są dostępne do wyjścia z tego trybu.
 

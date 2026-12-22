@@ -161,3 +161,8 @@ aside details a{text-decoration:underline}
 .ride .primary{display:inline-flex;margin:25px 0 15px}
 .ride small{display:block;color:#575c4c;max-width:48ch;font-size:14px}
 @media(max-width:850px){.ride{grid-template-columns:1fr;gap:22px}.ride figure img{aspect-ratio:16/9}}
+#pogoda{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+#pogoda button{padding:10px 0;font-size:clamp(13px,1.3vw,16px);min-height:44px}
+#pogoda button[aria-pressed=true],#pogoda button:hover{background:var(--ink);color:var(--sand)}
+#kwisa{aspect-ratio:16/9}
+@media(prefers-reduced-motion:no-preference){#kwisa{transition:opacity .2s ease}#kwisa[aria-busy=true]{opacity:.75}}
