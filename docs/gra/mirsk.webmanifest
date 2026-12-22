@@ -1,0 +1,1 @@
+{"name": "Atlas Pokoleń • Mirsk", "short_name": "Mirsk", "display": "standalone", "orientation": "landscape", "lang": "pl", "start_url": "./", "scope": "./", "background_color": "#102923", "theme_color": "#102923", "icons": [{"src": "atlas192.png", "type": "image/png", "sizes": "192x192"}, {"src": "atlas512.png", "type": "image/png", "sizes": "512x512"}]}
