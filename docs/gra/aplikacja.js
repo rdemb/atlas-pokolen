@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- const BUILD=16, RELEASE='0.8.8';
+ const BUILD=17, RELEASE='0.8.9-rc1';
  const by=id=>document.getElementById(id);
  const setup=!!by('download');
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -19,7 +19,7 @@
  function showRelease(){
   const key='atlas-pokolen.mirsk.nowosci';
   try{if(localStorage.getItem(key)===RELEASE)return;}catch{}
-  news('Co nowego w '+RELEASE+'? W Mirsku online wybierz Razem. Zaproś znajomych, załóżcie pracownię i wybierzcie jej przyszłość.');
+  news('Co nowego w '+RELEASE+'? W kampanii otwórz kartę postaci klawiszem I. Sprawdź swój ekwipunek i umiejętności. Podczas spaceru zajrzyj nad Kwisę o zmierzchu.');
   try{localStorage.setItem(key,RELEASE);}catch{}
  }
  if(setup){

@@ -2,7 +2,7 @@
 
 [Zagraj](https://rdemb.github.io/atlas-pokolen/gra/) · [Strona gry](https://rdemb.github.io/atlas-pokolen/) · [Wróć do README](../README.md)
 
-Klawisze w tym poradniku dotyczą wersji internetowej 0.8.8. Na telefonie trzymaj ekran poziomo, poruszaj się lewym drążkiem i wybieraj polecenia na ekranie. Ten sam klawisz może mieć inne znaczenie w menu i podczas spaceru.
+Klawisze w tym poradniku dotyczą wersji internetowej 0.8.9-rc1. Na telefonie trzymaj ekran poziomo, poruszaj się lewym drążkiem i wybieraj polecenia na ekranie. Ten sam klawisz może mieć inne znaczenie w menu i podczas spaceru.
 
 ## W menu głównym
 
@@ -24,6 +24,17 @@ Wybierz imię, zajęcie i ubranie. Po kliknięciu pola imienia możesz skorzysta
 [Zacznij od paczki](https://rdemb.github.io/atlas-pokolen/#rozdzial) albo wybierz towar w grze klawiszami 1–3. Klawisze 4–9 zmieniają znak. Do chwili nadania paczki możesz zmienić decyzję. Enter potwierdza wysyłkę. Wybór ze strony dotyczy tylko nowej kampanii.
 
 Jesienią 1909 roku, po podpisaniu zamówienia tkaczek, naciśnij J. Pierwsze płatne zlecenie zależy od tego, co trafiło do paczki. Kolejne zależą od zawodu postaci.
+
+## Karta postaci
+
+Podczas rodzinnej opowieści naciśnij **I** albo dotknij **Pauza**. Na karcie wybierz **Ekwipunek** lub **Umiejętności**. Na klawiaturze przełączysz zakładki klawiszami A i D. Strzałkami w górę i w dół wybierzesz pozycję, a spacją potwierdzisz decyzję. Esc wraca do gry.
+
+W 1909 roku za pierwsze ukończone zlecenie dostaniesz 35 fenigów i punkt nauki. Zacznij od **Praktyki**. Każde następne zlecenie przyniesie wtedy o 2 fenigi więcej.
+
+- Jeśli chcesz się targować, kup notes za 18 fenigów. Z czasem możesz zyskać stałego klienta.
+- Jeśli wolisz wozić towar, kup pasy za 22 fenigi. Naucz się pakowania, potem wybierz **Pewny węzeł**.
+
+Premie z obu ścieżek zależą od tego, którego narzędzia teraz używasz. Gra pilnuje, żeby po zakupie zostało ci 10 fenigów na chleb i nocleg. Pieniądze i umiejętności należą do konkretnej postaci. Własny ekwipunek działa w kampanii solo. Kwoty i premie wymyśliliśmy na potrzeby gry.
 
 ## Spacer po mieście
 

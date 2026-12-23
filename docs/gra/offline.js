@@ -1,9 +1,9 @@
 'use strict';
 // Nowa publikacja wymaga zmiany BUILD, RELEASE, PACK i ewentualnie ENGINE.
 // Nie przejmujemy aktywnej rozgrywki. Domyślne oczekiwanie SW chroni stare karty.
-const BUILD=16, RELEASE='0.8.8';
+const BUILD=17, RELEASE='0.8.9-rc1';
 const ENGINE='fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0';
-const PACK='edd6e2ad7486efd034c610ab1d2c7c6954a87396757d05df532e40e223084c7d';
+const PACK='72b6f2078c0d2db79ebb2bd5d680736cae239500dac2f87a41bb8af50938ba66';
 const root=self.registration.scope, url=p=>new URL(p,root).href;
 const shellName='atlas-mirsk-shell-'+RELEASE+'-'+BUILD+'-pwa-'+PACK.slice(0,12);
 const partName='atlas-mirsk-pck-v1', engineName='atlas-mirsk-wasm-v1';

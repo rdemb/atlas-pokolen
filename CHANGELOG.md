@@ -2,6 +2,14 @@
 
 [Zagraj](https://rdemb.github.io/atlas-pokolen/gra/) · [Poradnik](poradnik/GRA.md) · [Wróć do README](README.md)
 
+## 0.8.9-rc1 · Wersja testowa w przeglądarce
+
+- Podczas rodzinnej opowieści naciśnij **I** albo dotknij **Pauza**. Na karcie postaci możesz zmieniać wyposażenie i uczyć się nowych umiejętności.
+- Za wykonane zlecenia w 1909 roku dostajesz punkty nauki. Notes i pasy pozwalają zarabiać więcej, jeśli wybierzesz odpowiednie umiejętności. Stare zapisy otrzymują początkowe wyposażenie.
+- Po zmianie pokolenia mieszkańcy zaczynają z neutralnym wyrazem twarzy. Zmieniliśmy też ruch oczu i wygląd roślinności.
+- Jeśli masz już wersję 0.8.8 zapisaną offline, połącz się z siecią i otwórz [aktualizacje](https://rdemb.github.io/atlas-pokolen/gra/instalacja.html). Po komunikacie o pobraniu zamknij wszystkie karty gry i instalatora. Otwórz grę ponownie w tym samym profilu. Zachowaj dane witryny.
+- Wydanie dotyczy gry w przeglądarce i aplikacji internetowej. Pliki ZIP i APK pozostają w wersji 0.8.7.
+
 ## 0.8.8 · Przeglądarka i aplikacja internetowa
 
 - W Mirsku online można założyć grupę od 2 do 6 osób, wskazać miejsce spotkania i sprawdzić, w którą stronę iść do znajomego.

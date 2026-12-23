@@ -10,7 +10,7 @@ Atlas Pokoleń to bezpłatna gra historyczna 3D. Zaczynamy od Mirska na Dolnym �
 
 ## Pierwsze kroki
 
-Wersja internetowa **0.8.8** przy pierwszym uruchomieniu pobiera około **229 MB**. Potrzebujesz przeglądarki z WebGL 2 i wolnej pamięci. Na telefonie obróć ekran poziomo.
+Wersja internetowa **0.8.9-rc1** przy pierwszym uruchomieniu pobiera około **244 MB**. Potrzebujesz przeglądarki z WebGL 2 i wolnej pamięci. Na telefonie obróć ekran poziomo.
 
 | Mam ochotę… | Od czego zacząć |
 | --- | --- |
@@ -20,6 +20,10 @@ Wersja internetowa **0.8.8** przy pierwszym uruchomieniu pobiera około **229 MB
 | Obejrzeć miasto bez pobierania gry | [Zobacz, jak zmieniały się kamienice i ulice](https://rdemb.github.io/atlas-pokolen/porownanie.html?widok=domy). |
 
 Zagracie bez konta. Limit wynosi 100 gości. W lokalnym teście symulowaliśmy 100 połączeń. Przez internet sprawdziliśmy dwa połączenia, więc płynność gry przy pełnym serwerze pozostaje do sprawdzenia. [Jak działa czat i co zostaje po wyjściu](poradnik/GRA.md#gra-ze-znajomymi).
+
+## Co daje pierwsza wypłata?
+
+Po pierwszym zleceniu w 1909 roku możesz kupić notes kupiecki albo pasy do ładunku. Wolisz zachować pieniądze na nocleg? Miara krawiecka zostaje w torbie. W trakcie rodzinnej opowieści naciśnij **I** lub dotknij **Pauza**, żeby zajrzeć do [ekwipunku i umiejętności](poradnik/GRA.md#karta-postaci).
 
 ## Na telefonie i bez internetu
 
