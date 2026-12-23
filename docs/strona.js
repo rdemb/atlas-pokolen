@@ -50,7 +50,7 @@ if (typeof viewer.showModal === 'function') {
     video.hidden = !movie;
     still.hidden = movie;
     byId('label').textContent = prologue ? 'Od pocztówki do gry' : movie ? 'Rozmowa z Idą' : item.textContent.trim();
-    byId('opis').textContent = prologue ? 'Kamera zagląda na rynek i przed dworzec. Nad Kwisą jesień przechodzi w zimę. Po 25 latach wracamy do Anny. Film z silnika gry, z muzyką i napisami.' : movie ? 'Ida odpowiada na rynku i wraca na swoją trasę z koszem jabłek. Ujęcie z prototypu bez dźwięku, 6,8 s.' : item.querySelector('img').alt;
+    byId('opis').textContent = prologue ? 'Kamera zagląda na rynek i przed dworzec. Nad Kwisą jesień przechodzi w zimę. Po 25 latach wracamy do Anny. W filmie są ujęcia z gry, muzyka i napisy.' : movie ? 'Ida odpowiada na rynku i wraca na swoją trasę z koszem jabłek. Ujęcie z prototypu bez dźwięku, 6,8 s.' : item.querySelector('img').alt;
     if (movie) {
       video.poster = prologue ? 'media/mirsk87/mirsk.webp' : 'media/mijanie.webp';
       video.src = item.href;
@@ -79,7 +79,30 @@ if (typeof viewer.showModal === 'function') {
 // Tło to scena z Godota. Nie pobieraj filmu w trybie oszczędzania danych ani po ograniczeniu ruchu.
 const panorama=byId('panorama'),toggle=byId('motion');
 let automatic=!motionPreference.matches && !navigator.connection?.saveData;
-let inView=true;
+let inView=!location.hash || location.hash==='#poczatek';
+let scene=0;
+const views=[
+  ['ratusz','Rynek w Mirsku','Kramy na rynku i wieża ratusza w Mirsku.'],
+  ['aleja81','Aleja nad Kwisą','Jesienna droga wzdłuż Kwisy, z drewnianą barierą nad wodą.'],
+  ['mirsk87/zachod-b','Przy kamienicach','Zachodnia strona rynku. Za drzewem widać schodkowy szczyt kamienicy.'],
+  ['mirsk87/mirsk','U stóp Izerów','Widok ponad dachami Mirska w stronę gór.']
+];
+function changeScene(step) {
+  scene=(scene+step+views.length)%views.length;
+  const [file,name,description]=views[scene];
+  const photo=byId('panorama-photo');
+  photo.src='media/'+file+'.webp';
+  photo.alt=description;
+  byId('landmark').textContent=name;
+  byId('counter').textContent='0'+(scene+1)+' / 0'+views.length;
+  toggle.hidden=scene!==0;
+  byId('timebar').hidden=scene!==0;
+  panorama.classList.toggle('visible',scene===0 && !panorama.paused);
+  playScene();
+}
+byId('scenes').hidden=false;
+byId('prev').onclick=()=>changeScene(-1);
+byId('next').onclick=()=>changeScene(1);
 function movieButton() {
   const running=!panorama.paused;
   const label=running?'Zatrzymaj animację rynku':'Włącz animację rynku';
@@ -88,7 +111,7 @@ function movieButton() {
   toggle.classList.toggle('running',running);
 }
 function playScene() {
-  if(!automatic || !inView || document.hidden || viewer.open || document.body.classList.contains('opening')) {
+  if(scene!==0 || !automatic || !inView || document.hidden || viewer.open || document.body.classList.contains('opening')) {
     panorama.pause();
     return;
   }
@@ -97,8 +120,9 @@ function playScene() {
   panorama.play().catch(movieButton);
 }
 toggle.hidden=false;
+movieButton();
 toggle.onclick=()=>{automatic=panorama.paused;playScene();};
-panorama.addEventListener('playing',()=>{panorama.classList.add('visible');movieButton();});
+panorama.addEventListener('playing',()=>{panorama.classList.toggle('visible',scene===0);movieButton();});
 panorama.addEventListener('pause',()=>{panorama.classList.remove('dissolve');movieButton();});
 panorama.addEventListener('error',()=>{toggle.hidden=true;panorama.classList.remove('visible');});
 panorama.addEventListener('timeupdate',()=>{

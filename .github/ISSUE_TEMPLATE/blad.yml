@@ -1,0 +1,27 @@
+name: "Błąd gry lub strony"
+description: "Problem z uruchomieniem, zapisem, sterowaniem lub wspólną grą."
+title: "[Błąd] "
+body:
+  - type: markdown
+    attributes:
+      value: "Zgłoszenie jest publiczne. Nie dołączaj plików zapisu, danych konta ani treści czatu."
+  - type: input
+    id: wersja
+    attributes:
+      label: "Wersja, urządzenie i sposób uruchomienia"
+      placeholder: "Np. 0.8.8, Windows 11, Chrome, GitHub Pages"
+    validations:
+      required: true
+  - type: textarea
+    id: droga
+    attributes:
+      label: "Jak odtworzyć problem?"
+      description: "Podaj tryb gry i kolejne czynności. Na mapie wskaż miejsce oraz kierunek marszu."
+    validations:
+      required: true
+  - type: textarea
+    id: objaw
+    attributes:
+      label: "Co się stało? Co miało się wydarzyć?"
+    validations:
+      required: true

@@ -6,52 +6,64 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const bar = get('chapters');
   const viewer = get('viewer');
-  const group = bar.firstElementChild;
-  group.setAttribute('role','tablist');
-  group.setAttribute('aria-label','Atlas Pokoleń');
-  links.forEach((a,i) => {
-    a.setAttribute('role','tab');
-    a.setAttribute('aria-controls',panels[i].id);
-    panels[i].setAttribute('role','tabpanel');
-    panels[i].tabIndex = 0;
+  const mast = get('mast'), menu = get('menu');
+  const compact = matchMedia('(max-width:980px)');
+  const expanded = () => menu.getAttribute('aria-expanded') === 'true';
+  function toggleMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  function sizeMenu() {
+    toggleMenu(false);
+    menu.hidden = !compact.matches;
+  }
+  sizeMenu();
+  compact.addEventListener('change',sizeMenu);
+  menu.addEventListener('click',()=>toggleMenu(!expanded()));
+  document.addEventListener('keydown',e=>{
+    if (expanded() && e.key==='Escape') {
+      toggleMenu(false);
+      menu.focus();
+    }
   });
+  document.addEventListener('focusin',e=>{if (!mast.contains(e.target)) toggleMenu(false);});
+  document.addEventListener('pointerdown',e=>{if (!mast.contains(e.target)) toggleMenu(false);});
+  const barColor = () => mast.classList.toggle('solid',scrollY>32);
+  addEventListener('scroll',barColor,{passive:true});
+  barColor();
   const locate = hash => get(hash.slice(1))?.closest('.chapter');
   function choose(hash, scroll, focus = false) {
     const next = locate(hash) || panels[0];
-    const index = panels.indexOf(next);
+    const target = get(hash.slice(1));
     panels.forEach((p,i) => {
-      p.hidden = i !== index;
-      links[i].tabIndex = i === index ? 0 : -1;
-      links[i].setAttribute('aria-selected',String(i === index));
+      p.hidden = p !== next;
+      p.tabIndex = -1;
+      if (p === next && locate(hash)) links[i].setAttribute('aria-current','location');
+      else links[i].removeAttribute('aria-current');
     });
-    if (focus) links[index].focus({preventScroll:true});
-    if (scroll) {
-      const target = get(hash.slice(1));
-      const spot = target === next ? next : target;
-      spot?.scrollIntoView({block:'start',behavior:reduced.matches ? 'instant' : 'smooth'});
+    toggleMenu(false);
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    if (focus) {
+      const dest = target instanceof HTMLDetailsElement ? target.querySelector('summary') : next;
+      dest.focus({preventScroll:true});
     }
-  }
-  function navigate(hash, fromBar) {
-    if (viewer.open) viewer.close();
-    if (location.hash !== hash) history.pushState(null,'',hash);
-    choose(hash,true,fromBar);
-    if (!fromBar) locate(hash)?.focus({preventScroll:true});
+    if (scroll) (target || get('poczatek')).scrollIntoView({block:'start',behavior:reduced.matches ? 'instant' : 'smooth'});
   }
   document.addEventListener('click',e => {
-    const anchor = e.target.closest('a[href^="#"]');
-    if (!anchor || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    if (!locate(anchor.hash)) return;
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (!locate(a.hash) && a.hash!=='#poczatek') return;
     e.preventDefault();
-    navigate(anchor.hash,bar.contains(anchor));
+    if (viewer.open) viewer.close();
+    if (location.hash!==a.hash) history.pushState(null,'',a.hash);
+    choose(a.hash,true,!!locate(a.hash));
   });
-  group.addEventListener('keydown',e => {
-    const i = links.indexOf(e.target);
+  bar.addEventListener('keydown',e=>{
+    const i=links.indexOf(e.target);
     if (i<0) return;
-    const offsets = {ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:links.length-1,' ':i};
+    const offsets={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:links.length-1};
     if (!Object.hasOwn(offsets,e.key)) return;
     e.preventDefault();
-    const next = (offsets[e.key]+links.length)%links.length;
-    navigate(links[next].hash,true);
+    links[(offsets[e.key]+links.length)%links.length].focus();
   });
   choose(location.hash,false);
   function restore() {
@@ -81,6 +93,7 @@
     cover.inert = true;
     rest.forEach(el => {el.inert = false;});
     if (manual) replay.focus({preventScroll:true});
+    else if (cover.contains(document.activeElement)) get('mast').querySelector('.brand').focus({preventScroll:true});
     if (fast || reduced.matches) cover.hidden = true;
     else hiding = setTimeout(()=> {cover.hidden=true;},950);
     try {sessionStorage.setItem(sessionKey,'1');} catch {}
@@ -104,7 +117,7 @@
     else film.currentTime = 0;
     safety = setTimeout(()=>close(true),3500);
     deadline = setTimeout(()=>close(),10500);
-    if (explicit) skip.focus({preventScroll:true});
+    skip.focus({preventScroll:true});
     film.play().catch(()=>close(true));
   }
   film.addEventListener('playing', () => {

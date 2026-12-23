@@ -1,0 +1,30 @@
+name: "Poprawka do historii lub mapy"
+description: "Zauważyłeś różnicę w wyglądzie ulicy, nazwie lub dacie?"
+title: "[Mirsk] "
+body:
+  - type: markdown
+    attributes:
+      value: "To publiczne zgłoszenie. Podaj link albo sygnaturę zamiast cudzego skanu. Pomiń prywatne dane."
+  - type: input
+    id: miejsce
+    attributes:
+      label: "Które miejsce lub wydarzenie?"
+      placeholder: "Ulica, numer domu, nazwa rozdziału lub kierunek widoku"
+    validations:
+      required: true
+  - type: input
+    id: rok
+    attributes:
+      label: "Którego roku dotyczy poprawka?"
+      description: "Przybliżony okres też pomoże. Jeśli nie znasz daty, zostaw to pole puste."
+  - type: textarea
+    id: zmiana
+    attributes:
+      label: "Co jest w grze i co warto zmienić?"
+    validations:
+      required: true
+  - type: textarea
+    id: zrodlo
+    attributes:
+      label: "Skąd to wiesz?"
+      description: "Może to być wspomnienie, hipoteza, adres strony, sygnatura lub książka i numer strony."

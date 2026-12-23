@@ -9,7 +9,7 @@
   if (location.origin === 'https://rdemb.github.io') {
     // Dane gry offline pozostają na tej domenie. Tylko VPS przechowuje ZIP i APK.
     section.querySelector('.install-head p').textContent =
-      'Do wspólnego Mirska wejdź przez przeglądarkę. Paczki na Windows i Android pobierzesz z serwera gry po sprawdzeniu sumy pliku.';
+      'Ze znajomymi zagrasz w przeglądarce. ZIP i APK to starsze wydanie do gry solo lub na prywatnym serwerze. Pobierzesz je ze strony serwera gry.';
     for (const item of items) {
       const link = document.createElement('a');
       link.href = host + '/#pobieranie';

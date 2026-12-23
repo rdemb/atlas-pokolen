@@ -3,73 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas Pokoleń — Mirsk, 1884–1909</title>
+<title>Atlas Pokoleń · Gra historyczna w Mirsku, 1884–1909</title>
 <meta name="theme-color" content="#12251f">
-<meta name="description" content="Gra historyczna 3D z Dolnego Śląska. Zobacz, jak dawny Mirsk wraca do życia. Od pierwszego pociągu do spotkania po 25 latach.">
+<meta name="description" content="Przejdź się po dawnym Mirsku, nadaj paczkę pierwszym pociągiem do Gryfowa albo spotkaj się ze znajomymi na rynku. Bezpłatna gra 3D w przeglądarce.">
 <meta property="og:title" content="Atlas Pokoleń · Na powrotny">
 <meta property="og:description" content="Mirsk, 1884 i 1909. Poznaj historię dwóch pokoleń i zobacz, jak powstaje gra.">
+<meta property="og:image" content="https://rdemb.github.io/atlas-pokolen/media/ratusz.webp">
+<meta property="og:image:alt" content="Ratusz i kramy na rynku w Mirsku w grze Atlas Pokoleń">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <link rel="icon" href="znak.svg" type="image/svg+xml">
 <link rel="preload" href="media/noto-serif.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="styl.css?v=15">
-<script src="strona.js?v=87" defer></script>
+<script src="strona.js?v=88.1" defer></script>
 <link rel="stylesheet" href="pobieranie.css?v=87">
-<script src="pobieranie.js?v=87.2" defer></script>
-<link rel="stylesheet" href="kino.css?v=87">
-<script src="kino.js?v=87" defer></script>
+<script src="pobieranie.js?v=88.1" defer></script>
+<link rel="stylesheet" href="kino.css?v=88.1">
+<script src="kino.js?v=88.1" defer></script>
 </head>
 <body id="poczatek">
-<a href="#prolog" class="skip">Przejdź do prologu</a>
+<a href="#prolog" class="skip">Przejdź do opisu gry</a>
 <div id="otwarcie" hidden aria-label="Filmowe otwarcie" role="region">
  <video id="lot" muted playsinline preload="none" poster="media/mirsk87/mirsk.webp" aria-hidden="true"></video>
  <div class="place"><span>Dolny Śląsk</span><strong>Mirsk</strong><span>U stóp Gór Izerskich</span></div>
- <div class="skip-controls"><button id="sound" type="button" aria-pressed="false">Włącz dźwięk</button><button type="button" id="omin">Pomiń intro <span aria-hidden="true">→</span></button></div>
+ <div class="skip-controls"><button id="sound" type="button" aria-pressed="false">Włącz dźwięk</button><button type="button" id="omin">Pomiń film <span aria-hidden="true">→</span></button></div>
  <div class="elapsed"></div>
 </div>
-<header>
+<header id="mast">
  <div class="page bar">
-  <a class="brand" href="#poczatek"><img src="znak.svg" width="38" height="38" alt="">Atlas Pokoleń</a>
-  <div class="mast-actions">
-   <button id="replay" aria-label="Powtórz intro" type="button" hidden><span aria-hidden="true">↺</span> Powtórz intro</button>
-   <a class="about" href="#info"><span aria-hidden="true">i</span> Info</a>
-  </div>
+  <a class="brand" href="#poczatek"><img src="znak.svg" width="43" height="43" alt="">Atlas Pokoleń</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="chapters" hidden><span aria-hidden="true"></span>Menu</button>
+  <nav id="chapters" aria-label="Menu główne"><div>
+   <a id="zak-prolog" href="#prolog">O grze</a>
+   <a id="zak-rozdzial" href="#rozdzial">Fabuła</a>
+   <a id="zak-miasto" href="#miasto">Zwiedzanie</a>
+   <a id="zak-ludzie" href="#ludzie">Mieszkańcy</a>
+   <a id="zak-razem" href="#razem">Gra online</a>
+   <a id="zak-info" href="#info">Pomoc</a>
+   <a id="zak-pobieranie" href="#pobieranie"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Pobierz grę</a>
+  </div></nav>
  </div>
 </header>
 <main>
  <section class="hero" aria-labelledby="nazwa">
-  <img class="sky" src="media/ratusz.webp" width="1152" height="648" fetchpriority="high" alt="Rynek Mirska w prototypie gry. Jesienne słońce oświetla wieżę ratuszową i stragany.">
+  <img id="panorama-photo" class="sky" src="media/ratusz.webp" width="1152" height="648" fetchpriority="high" alt="Rynek Mirska w grze. Za straganami widać wieżę ratusza.">
   <video id="panorama" class="sky" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-src="media/mirsk.mp4"></video>
   <div class="page front">
-   <div class="kicker"><b></b>Mirsk &nbsp; · &nbsp; 1884 – 1909</div>
-   <h1 id="nazwa"><span>Atlas</span><br><span>Pokoleń</span></h1>
-   <p>Stawiasz swój znak na&nbsp;paczce. Ćwierć wieku później obca kobieta kreśli go palcem na&nbsp;zaparowanej szybie pociągu.</p>
-   <div class="actions"><a class="primary" href="gra/"><i aria-hidden="true"></i>Zagraj w Mirsku</a><a class="get-game" href="#pobieranie"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Pobierz grę</a></div>
-   <a class="play-prologue" id="open" href="media/mirsk87/prolog.mp4" data-movie="prolog">
-    <span class="reel" aria-hidden="true"><i></i></span>
-    <span class="reel-label">Obejrzyj prolog <small>00:25</small></span>
-   </a>
+   <div class="kicker"><b></b>Mirsk &nbsp;·&nbsp; Dolny Śląsk &nbsp;·&nbsp; 1884–1909</div>
+   <h1 id="nazwa"><span>Atlas</span> <span>Pokoleń</span></h1>
+   <p>Na paczce do Gryfowa zostawiasz swój znak. Po&nbsp;25 latach obca kobieta kreśli go palcem na&nbsp;szybie pociągu.</p>
+   <div class="actions">
+    <a class="primary" href="gra/">Zagraj w przeglądarce <span aria-hidden="true">→</span></a>
+    <a class="play-prologue" id="open" href="media/mirsk87/prolog.mp4" data-movie="prolog"><span class="reel" aria-hidden="true"><i></i></span>Obejrzyj prolog <span class="runtime">0:25</span></a>
+   </div>
+   <small>Bezpłatna gra 3D <span>·</span> Wersja testowa 0.8.8 <span>·</span> Na&nbsp;start ok.&nbsp;229&nbsp;MB</small>
   </div>
-  <div class="page caption"><span><a href="#prolog">↓ &nbsp; Poznaj projekt</a></span><div class="sequence"><span>Rynek &nbsp; / &nbsp; Mirsk</span><div class="timeline" aria-hidden="true"><div id="timebar"></div></div><button hidden id="motion" aria-label="Włącz animację rynku" title="Włącz animację rynku" aria-controls="panorama"><span aria-hidden="true"></span></button></div></div>
+  <div class="page scene-bar">
+   <a class="explore" href="#prolog"><span aria-hidden="true">↓</span> Poznaj grę</a>
+   <div id="scenes" hidden role="group" aria-label="Widoki z gry">
+    <div class="scene-name" aria-live="polite"><span id="counter">01 / 04</span><strong id="landmark">Rynek w Mirsku</strong></div>
+    <button class="scene-btn" aria-label="Poprzedni widok" id="prev" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="scene-btn" aria-label="Następny widok" id="next" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button hidden id="motion" aria-label="Włącz animację rynku" title="Włącz animację rynku" aria-controls="panorama"><span aria-hidden="true"></span></button>
+   </div>
+  </div>
+  <div id="timebar" aria-hidden="true"></div>
  </section>
-<nav id="chapters" aria-label="Odkrywaj Mirsk"><div class="page">
- <a id="zak-prolog" href="#prolog">Prolog</a>
- <a id="zak-rozdzial" href="#rozdzial">Opowieść</a>
- <a id="zak-miasto" href="#miasto">Miasto</a>
- <a id="zak-ludzie" href="#ludzie">Mieszkańcy</a>
- <a id="zak-razem" href="#razem">Wspólnie</a>
- <a id="zak-info" href="#info">Info</a>
- <a id="zak-pobieranie" href="#pobieranie">Pobierz</a>
-</div></nav>
 <div id="prolog" class="chapter" aria-labelledby="zak-prolog">
  <section class="page prologue" aria-labelledby="opis-prologu">
   <div>
-   <div class="kicker"><b></b>Prolog &nbsp; / &nbsp; Od pocztówki do gry</div>
-   <h2 id="opis-prologu">Za rogiem kadru</h2>
-   <p class="question">Patrzysz na starą pocztówkę z Mirska. A gdyby tak wejść na ten rynek i skręcić za róg?</p>
-   <p>Od tego pytania zaczęliśmy. Zestawiliśmy pocztówki z planem miasta. Okno po oknie odtwarzamy pierzeje. Nad piekarnią znów można przeczytać nazwisko Oskara Beiera.</p>
-   <p>W listopadzie 1884 roku do Mirska dotarła kolej. Tu zaczyna się twoja opowieść. Nadaj pierwszą przesyłkę, poznaj ludzi z rynku i wróć po latach, by zobaczyć, kto pamięta twój znak.</p>
-   <a href="#rozdzial" class="thread">Wybierz, co wyślesz <span aria-hidden="true">→</span></a>
+   <div class="kicker"><b></b>O grze &nbsp; / &nbsp; Mirsk</div>
+   <h2 id="opis-prologu">Co było za rogiem?</h2>
+   <p class="question">Na starej pocztówce widać piekarnię Oskara Beiera. Tuż obok zaczyna się ulica. Zdjęcie kończy się tam, gdzie najchętniej poszłoby się dalej.</p>
+   <p>Tak powstał pomysł na Atlas Pokoleń. Porównujemy dawne zdjęcia z planami Mirska. Czasem udaje się odczytać nazwisko na szyldzie, czasem zostaje nam tylko zarys dachu.</p>
+   <p>Możesz stworzyć własną postać i poznać losy dwóch pokoleń albo po prostu <a class="cinelink" href="gra/?przygoda=miasto">wybrać się na spacer</a>. Jeżeli gracie razem, <a class="cinelink" href="#razem">umówcie się na rynku</a>.</p>
+   <a href="#rozdzial" class="thread">Nadaj pierwszą paczkę <span aria-hidden="true">→</span></a>
+   <button id="replay" type="button" hidden>↻ &nbsp; Powtórz przelot nad miastem</button>
   </div>
   <figure>
    <a class="film-still" href="media/mirsk87/prolog.mp4" data-movie="prolog">
@@ -85,7 +94,7 @@
   <article>
    <div class="kicker"><b></b>1 listopada 1884 &nbsp; / &nbsp; Rynek</div>
    <h2 id="tytul">Na powrotny</h2>
-   <p>Słychać jeszcze orkiestrę. Woźnica odstawia kosz na bruk i z miną urzędnika robi ostatni spis towarów.</p>
+   <p>Pierwszy pociąg z Gryfowa właśnie przyjechał do Mirska. Orkiestra jeszcze gra, a woźnica już zbiera paczki na drogę powrotną.</p>
    <blockquote>„Pół miasta witało pociąg, a na powrotny mam jedną cebulę. I&nbsp;to moją. Co dorzucisz?”</blockquote>
    <div class="waybill" hidden>
     <fieldset><legend>01 &nbsp; Co wysyłasz do Gryfowa?</legend>
@@ -106,12 +115,12 @@
      <p id="slad">Twój wybór wróci jesienią 1909 roku, kiedy otworzy się linia do uzdrowiska.</p>
     </div>
     <a class="primary" id="send" href="gra/"><i aria-hidden="true"></i>Rozpocznij opowieść</a>
-    <small>Wybór trafi do nowej kampanii. Wcześniejszy zapis pozostanie bez zmian.</small>
+    <small>Gra zapamięta ten wybór przy tworzeniu nowej postaci. Przed wysyłką możesz jeszcze zmienić zdanie. Twój poprzedni zapis zostanie na miejscu.</small>
    </div>
   </div>
  </section>
  <section class="century" aria-label="Historia Mirska"><div class="page chronology">
-  <div><time>1884</time><h3>Przyjazd z Gryfowa</h3><p>1 listopada otwiera się linia do Mirska. W mieście działały już tkalnie adamaszku. Miejscowe pieczywo chwalono nawet w słowniku geograficznym.</p></div>
+  <div><time>1884</time><h3>Przyjazd z Gryfowa</h3><p>1 listopada do Mirska dociera kolej. Miejscowi tkacze wyrabiają adamaszek, wzorzystą tkaninę, z której szyje się m.in. obrusy.</p></div>
   <div><time>1897</time><h3>Kwisa wzbiera</h3><p>Według Feliksa Chojnackiego lipcowa powódź uszkodziła przeprawy i porwała zapasy lnu. W izbie nad sklepem możesz przeczytać, jak tę noc zapamiętała jedna z bohaterek gry.</p></div>
   <div><time>1909</time><h3>Pociągi do wód</h3><p>Jesienią rusza połączenie z Bad Flinsberg, dzisiejszym Świeradowem-Zdrojem. Czy ci, którzy do tej pory przesiadali się tu na wozy, wciąż będą robić zakupy na rynku?</p></div>
  </div></section>
@@ -131,15 +140,16 @@
   <div>
    <div class="kicker"><b></b>Spacer po Mirsku &nbsp; / &nbsp; 36 miejsc</div>
    <h2 id="spacer">Płótno dla piekarki</h2>
-   <p>Oskar miał przynieść płótno, zanim piekarka wyjmie chleb z pieca. Na placu przed dworcem został po nim tylko woźnica z osobliwą historią.</p>
-   <p>Po prostu wyjdź z rynku drogą na Mickiewicza, Zdrojową, Kościuszki, Głowackiego, Betleja lub Prostą. Możesz też wybrać „Ulice Mirska” (U). Po powrocie na plac w kampanii czeka na Ciebie ta sama rodzina i rok.</p>
-   <p>Otwórz mapę klawiszem M i ruszaj nad Kwisę. Od tego, czy dostarczysz suche płótno, zależy, ile bułek dostaniesz od Miny. Po deszczu bruk robi się śliski, a w Młynówce wzbiera woda.</p>
-   <p>Chcesz ruszyć wozem? Wybierz „Ostatnią przesyłkę” (F). Jedź z pomocnikiem albo poproś drugą osobę przy tym samym ekranie, żeby przytrzymała beczkę na zakręcie.</p>
-   <p>Odszukaj dwa łuki nad piekarnią Oskara Beiera i orła na fasadzie hotelu. Z rynku skręć w Mickiewicza. Za numerem 20 wypatruj po prawej dużego łuku na piętrze dawnego zajazdu. <a href="porownanie.html?widok=domy" style="text-decoration:underline">Porównaj fasady ze starszą wersją gry</a>.</p>
-   <p>Rozpoznasz miasto bez mapy? W spacerze wybierz „Poznajesz Mirsk?” lub naciśnij V. Możesz też <a href="porownanie.html?widok=ulice" style="color:var(--ochre);text-decoration:underline">porównać 49 par ujęć i obejrzeć katalog 42 fasad</a> bez pobierania gry.</p>
+   <p>Oskar miał dostarczyć płótno, zanim Mina wyjmie chleb z pieca. Zacznij od woźnicy na placu Dworcowym. Zapytaj, co się stało z chłopcem, kiedy spłoszył się koń.</p>
+   <p>Gdy złapie cię deszcz, daj płótnu wyschnąć. Jeśli przyniesiesz mokre, Mina odda ci tylko jedną bułkę zamiast dwóch.</p>
+   <p>Wolisz iść własną drogą? Wyjdź z rynku w stronę Kwisy. Na mapie (<kbd>M</kbd>) możesz wskazać cel albo od razu przenieść się na wybraną ulicę.</p>
    <a class="primary" href="gra/?przygoda=miasto"><i aria-hidden="true"></i>Spaceruj po Mirsku</a>
-   <small>Współczesny plan miasta z interpretacją dawnych widoków. Postęp spaceru zapisuje się na tym urządzeniu.</small>
-   <details><summary>Co jeszcze znajdziesz po drodze?</summary>
+   <small>Spacer otworzy pierwszy zapis na tym urządzeniu. Aby użyć innego, wybierz go w menu gry.</small>
+   <details><summary>Jak wyjść z rynku i rozpoznać ulice?</summary>
+    <p>Z rynku wyjdziesz na Mickiewicza, Zdrojową, Kościuszki, Głowackiego, Betleja i Prostą. Możesz też wybrać „Ulice Mirska” (<kbd>U</kbd>). Domy poza rynkiem pokazujemy tak, jak mogły wyglądać około 1909 roku, także gdy twoja rodzinna historia zaczyna się w 1884.</p>
+    <p>Wybierz „Poznajesz Mirsk?” (<kbd>V</kbd>) i spróbuj nazwać miejsce ze zdjęcia. Po odsłonięciu odpowiedzi możesz się tam przenieść. <a class="cinelink" href="porownanie.html?widok=ulice">Porównaj widoki bez uruchamiania gry</a>.</p>
+   </details>
+   <details><summary>Inne opowieści podczas spaceru</summary>
     <p><strong>Wszystkie miejsca wolne (O).</strong> Jesień 1909 roku. Na placu przed dworcem woźnica wyciera pustą ławkę. Jeśli do wieczora nie znajdzie pasażerów, sprzeda omnibus. Wyślesz koleją dwanaście obrusów czy powierzysz mu osiem? Wróć po decyzji i sprawdź, co zostało przy wozie.</p>
     <p><strong>Ślad wody (H).</strong> Karl pisze z Berlina. Chciałby usłyszeć, jak brzmi ranek w Mirsku. Przejdź od browaru przez dawną Gerbergasse do fontanny nad Kwisą. Wybierz, co odpisać.</p>
     <p><strong>List i kronika (K).</strong> Po wysłaniu kartki wróć do spaceru. W opowieści „Dwa końce listu” znajdź brakującą część wiadomości. W kronice zdecyduj, jak zapamiętamy pożegnanie na dworcu.</p>
@@ -178,10 +188,10 @@
   </figure>
   <div>
    <div class="kicker"><b></b>Rynek &nbsp; / &nbsp; Dwa pokolenia</div>
-   <h2 id="album-title">Kto tu został?</h2>
+   <h2 id="album-title">Pamiętasz Annę?</h2>
    <blockquote id="memory" aria-live="polite">„Słyszysz gwizd? Zdążysz, nim orkiestra złoży nuty.”</blockquote>
-   <p>Przy tym samym straganie po latach wciąż spotkasz Annę. Za jabłkami stoi już Hedwig. Wybierz portret, żeby przeczytać, co pamiętają mieszkańcy.</p>
-   <p>W grze poznasz 24 postacie z każdej epoki. Zmień rok, obróć kamerę i wybierz „Zbliżenie twarzy” (Z). Przyjrzyj się, jak podczas rozmowy poruszają się usta i brwi. <a href="porownanie.html?widok=twarze" style="color:var(--ochre);text-decoration:underline">Porównaj osiem portretów</a> z poprzednią wersją gry.</p>
+   <p>W 1884 roku spotykasz Annę przy straganie. Po latach nadal tam pracuje. Za to jabłka sprzedaje już Hedwig. Wybierz portret, żeby przeczytać, co każda z tych osób zapamiętała z rynku.</p>
+   <p>W albumie znajdziesz 24 postacie z każdej epoki. Klawisz <kbd>T</kbd> zmienia rok, a <kbd>Z</kbd> przybliża twarz. Możesz też <a class="cinelink" href="porownanie.html?widok=twarze">porównać portrety z dwóch wersji gry</a>.</p>
    <a class="primary" href="gra/?przygoda=portrety"><i aria-hidden="true"></i>Otwórz album w grze</a>
    <small>W menu wybierz „Mieszkańcy Mirska” (B). Portrety i wypowiedzi są fikcją literacką. Album nie zmienia zapisu gry.</small>
   </div>
@@ -210,17 +220,33 @@
 </div>
 <div id="razem" class="chapter" aria-labelledby="zak-razem">
  <section class="dark" id="galeria" aria-labelledby="zamowienie"><div class="page block">
-  <div class="kicker"><b></b>Wspólny Mirsk &nbsp; / &nbsp; Test online</div>
-  <h2 id="zamowienie">Z czyjej strony jest prosto?</h2>
-  <p class="lead">— Krzywo. — Z mojej strony prosto. — To stań po mojej.</p>
-  <p class="lead">Jeden trzyma szyld, drugi szuka gwoździ. Tak zaczyna się historia pracowni na Prostej. Przynieście drewno z placu Dworcowego i przygotujcie płótno przy grządce lnu na rynku. Po latach gospoda poprosi o obrusy na rano. Kto w takim razie zostanie przy krośnie z uczniami?</p>
-  <p class="lead"><strong>Mirsk online · 0.8.8</strong> Wybierz „Dołącz”. Podejdź do znajomego na pięć metrów i otwórz „Razem” przy czacie lub klawiszem R. Zaproś gościa po numerze. Po przyjęciu możecie pisać do grupy, wskazać miejsce spotkania i ruszyć po drewno. Strzałka pokazuje kierunek w linii prostej. Ulice znajdziesz na mapie.</p>
-  <p class="lead">Pracownia jest wspólna do restartu serwera. Jeśli szyld już wisi, zajrzyjcie do księgi na Prostej. Każda grupa osobno przechodzi przez lata 1884, 1896 i 1909. Wszyscy muszą wyrazić zgodę. To fikcyjna kronika na tle historii Mirska. Wspólne miasto pozostaje w 1909 roku.</p>
+  <div class="kicker"><b></b>Gra online &nbsp; / &nbsp; Grupy od 2 do 6 osób</div>
+  <h2 id="zamowienie">Spotkajmy się na rynku</h2>
+  <div class="coop">
+   <div>
+    <p class="lead">Umówcie się pod ratuszem. Możecie ruszyć nad Kwisę, zaprosić kogoś na kawę albo pomóc przy otwarciu pracowni na Prostej.</p>
+    <ol>
+     <li>Otwórzcie grę w przeglądarce. W menu wybierzcie <strong>Mirsk online → Dołącz</strong>. Zagracie bez konta.</li>
+     <li>Podejdź do znajomego na kilka kroków (do 5 metrów). Wybierz <strong>Razem</strong> przy czacie lub naciśnij <kbd>R</kbd>. Wyślij zaproszenie na numer gościa.</li>
+     <li>Gdy znajomy przyjmie zaproszenie, wybierz „Pisz do grupy”. Klawisz <kbd>Y</kbd> rozwija czat, a <kbd>Enter</kbd> pozwala pisać. Na telefonie dotknij „Napisz”.</li>
+    </ol>
+    <a class="primary" href="gra/">Otwórz menu gry <span aria-hidden="true">→</span></a>
+   </div>
+   <div class="workshop">
+    <h3>Pracownia na Prostej</h3>
+    <p>Przynieście drewno z placu Dworcowego, przygotujcie płótno przy grządce lnu i zawieście szyld. Pracownię otworzycie we dwoje lub w większej grupie.</p>
+    <p>Szyld już wisi? Otwórzcie księgę na Prostej. Gospoda potrzebuje obrusów na rano. Kto w tym czasie zostanie z uczniami przy krośnie?</p>
+    <details><summary>Co zostaje po wyjściu z gry?</summary>
+     <p>Z pracowni korzystają wszyscy gracze. Po restarcie serwera trzeba ją otworzyć od nowa. Własną kronikę piszecie w grupie. O przejściu do kolejnego roku decydujecie jednomyślnie. Zmienia się tylko opowieść, a miasto pozostaje w 1909 roku.</p>
+     <p>Kiedy ostatnia osoba się rozłączy, kronika grupy znika. Twój zapis gry jednoosobowej jest niezależny. <a class="cinelink" href="#prywatnosc">Jak działa czat i kto widzi mój numer?</a></p>
+    </details>
+   </div>
+  </div>
   <div class="frames newshots">
    <a class="shot" href="media/mirsk85/plac.webp"><img src="media/mirsk85/plac.webp" alt="Woźnica przy pustym omnibusie, przed dworcem w Mirsku." loading="lazy" width="1440" height="810"><span>Wszystkie miejsca wolne</span></a>
    <a class="shot" href="media/mirsk86/prosta-b.webp"><img src="media/mirsk86/prosta-b.webp" alt="Domy i bruk na Prostej w Mirsku." loading="lazy" width="1440" height="810"><span>Prosta</span></a>
    <a class="shot" href="media/mirsk86/betleja-b.webp"><img src="media/mirsk86/betleja-b.webp" alt="Widok z ulicy Betleja w stronę wieży." loading="lazy" width="1440" height="810"><span>Betleja</span></a>
-   <a class="shot" href="media/mirsk84/fontanna-b.webp"><img src="media/mirsk84/fontanna-b.webp" alt="Fontanna na tle zakrzywionej pierzei przy Głowackiego." loading="lazy" width="1440" height="810"><span>Przy promenadzie</span></a>
+   <a class="shot" href="media/mirsk84/fontanna-b.webp"><img src="media/mirsk84/fontanna-b.webp" alt="Fontanna i kamienica przy Głowackiego. Nie wiemy, czy fontanna stała tu już w 1909 roku." loading="lazy" width="1440" height="810"><span>Fontanna · data niepewna</span></a>
    <a class="shot" href="media/mirsk84/deszcz.webp"><img src="media/mirsk84/deszcz.webp" alt="Po deszczu lśni bruk przy Młynówce na dawnej Gerbergasse." loading="lazy" width="1440" height="810"><span>Po deszczu</span></a>
    <a class="shot" href="media/mirsk84/browar-b.webp"><img src="media/mirsk84/browar-b.webp" alt="Widok ku dawnej warzelni przy ulicy Zdrojowej." loading="lazy" width="1440" height="810"><span>Przed browarem</span></a>
   </div>
@@ -230,26 +256,29 @@
 <div id="info" class="chapter" aria-labelledby="zak-info">
  <section class="page block notes" id="projekt" aria-labelledby="badania">
   <div><div class="kicker"><b></b>Historia i fikcja</div>
-   <h2 id="badania">Co wiemy o Mirsku?</h2>
-   <p>1 listopada 1884 roku do Mirska dotarła kolej. W lokalnym opracowaniu Feliksa Chojnackiego znajdziemy też informację o montażu lamp na rynku w 1896 roku. W grze latarnie pojawiają się w późniejszej epoce.</p>
-   <p>W latach 1884 i 1909 Mirsk nosił nazwę Friedeberg am Queis. Ludzie, nadane przez nich przesyłki, gospoda i jej zamówienia są fikcją. Wygląd dawnej Burgstraße, dzisiejszej Głowackiego, to interpretacja. Znamy widok fontanny, lecz jej położenie i obecność w 1909 roku pozostają niepewne. Szukamy datowanych planów i fotografii, które pomogą ją zweryfikować.</p>
+   <h2 id="badania">Jak wyglądał dawny Mirsk?</h2>
+   <p>Na mapach z obu epok szukaj nazwy <em>Friedeberg am Queis</em>. Kolej z Gryfowa dotarła tu 1 listopada 1884 roku. W 1909 roku pasażerowie mogli już jechać dalej, do dzisiejszego Świeradowa-Zdroju.</p>
+   <p>Losy rodzin i zamówienie dla gospody wymyśliliśmy na potrzeby gry. Układ ulic opieramy na współczesnych mapach. Dawne zdjęcia pomagają odtworzyć kształty domów. Kolorów wielu fasad wciąż nie znamy. Na jednym ze zdjęć widać fontannę przy moście na Rębiszów. Zdjęcie nie ma daty, więc wciąż szukamy potwierdzenia, czy fontanna stała tam już w 1909 roku.</p>
+   <p><a class="cinelink" href="porownanie.html?widok=domy#fasady">Obejrzyj katalog 42 fasad</a> albo <a class="cinelink" href="https://github.com/rdemb/atlas-pokolen/issues/new/choose">zgłoś poprawkę do historii miasta</a>.</p>
    <details><summary>Źródła historyczne</summary>
    <ul><li><a href="https://www.atlaskolejowy.net/pl/dolnoslaskie/?id=baza&amp;poz=801">Atlas Kolejowy Polski, stacja Mirsk</a></li>
     <li><a href="https://dir.icm.edu.pl/pl/Slownik_geograficzny/Tom_II/408">„Słownik geograficzny Królestwa Polskiego”, t. II, 1881, s. 408–409</a></li>
     <li><a href="https://mirsk.eu/z-p-l-skarbkow/">Przędzalnia lnu w Skarbkowie</a></li>
     <li><a href="https://mirsk.eu/jak-to-w-mirsku-z-kolejami-bywalo/">Feliks Chojnacki, „Jak to w Mirsku z kolejami bywało”</a></li>
-    <li>Feliks Chojnacki o <a href="https://mirsk.eu/co-bylo-a-nie-jest-5/">browarze przy Zdrojowej</a>, <a href="https://mirsk.eu/co-bylo-a-nie-jest-6/">Młynówce</a>, <a href="https://mirsk.eu/co-bylo-a-nie-jest-15/">Burgstraße</a> i <a href="https://mirsk.eu/co-bylo-a-nie-jest-11/">fontannie przy moście</a></li>
+    <li>Feliks Chojnacki o <a href="https://mirsk.eu/co-bylo-a-nie-jest-5/">browarze przy Zdrojowej</a>, <a href="https://mirsk.eu/co-bylo-a-nie-jest-6/">Młynówce</a>, <a href="https://mirsk.eu/co-bylo-a-nie-jest-15/">promenadzie i fontannie przy moście na Rębiszów</a> oraz <a href="https://mirsk.eu/co-bylo-a-nie-jest-11/">fontannie „Z chłopcem” na rynku</a></li>
     <li><a href="https://mirsk.eu/burmistrz-przelomu-wiekow/">Feliks Chojnacki, „Burmistrz przełomu wieków”</a></li></ul></details>
   </div>
-  <aside><img src="znak.svg" width="44" height="44" alt=""><h3>Informacje o grze</h3>
-  <p>Mirsk to pierwsze miasto projektu. Z rynku można wyjść sześcioma ulicami, dojść do dworca, przejść nad Kwisę i dotrzeć do 36 ulic, placów i osiedli z naszego wykazu adresów. W przyszłości chcemy wspólnie odtworzyć kolejne miejscowości.</p>
-  <p><strong>Wersja do testów.</strong> Zwiedź rynek samodzielnie lub spotkaj się z innymi graczami. Wydanie 0.8.8 w przeglądarce wymaga WebGL 2, wolnej pamięci i pobrania około 229 MB. Na telefonie obróć ekran poziomo. Wersję internetową możesz zapisać do gry offline.</p><p><a class="cinelink" href="#pobieranie">Pobieranie i instalacja</a> · <a class="cinelink" href="materialy.html">Materiały i prawa</a></p>
+  <aside><img src="znak.svg" width="44" height="44" alt=""><h3>Jak zacząć grę?</h3>
+  <p>Przy pierwszym uruchomieniu pobierzesz około 229 MB. Użyj przeglądarki z WebGL 2. Na telefonie obróć ekran poziomo.</p>
   <a class="primary" href="gra/">Zagraj w przeglądarce <span aria-hidden="true">→</span></a>
-  <details><summary>Jak zacząć?</summary>
-  <p>Kliknij „Stwórz postać” lub wciśnij Enter. Wybierz imię, zajęcie, strój i kolor. W prologu wybierz towar i znak. Potwierdź nadanie przesyłki. U otwiera spacer po mieście, M pokazuje mapę, a E rozpoczyna rozmowę w pobliżu jednego z czworga bohaterów. Klawisz P otwiera spacer po rynku w 1909 roku. Poruszaj się przez WASD, rozmawiaj przez C. Kliknij w obraz, żeby rozglądać się myszą, albo użyj strzałek. Na telefonie obróć ekran i użyj przycisków dotykowych.</p>
-  <p>Wybierz „Mirsk online” (O), potem „Dołącz”. R otwiera „Razem”, Y rozwija rozmowy, Enter pozwala pisać. Na telefonie dotknij „Napisz”. Klawisze 1, 2 i 3 zapraszają na kawę, piwo lub herbatę. Na ulicach M otwiera mapę, Q prowadzi z powrotem na rynek. Na rynku Esc kończy sesję.</p></details>
-  <details id="kopia" hidden><summary>Kopia spaceru i przenoszenie między urządzeniami</summary>
-   <p>Zakończ spacer przez „Zapisz i wyjdź” i zamknij kartę z grą. Plik zawiera tylko postęp spaceru uruchomionego z menu. Wyjścia na miasto w trakcie kampanii zapisują się razem z historią rodziny. Historia rodziny i konna przygoda mają oddzielne zapisy.</p>
+  <details><summary>Postać, spacer czy gra ze znajomymi?</summary>
+   <p>Wybierz „Stwórz postać”, żeby rozpocząć rodzinną historię. Nadaj postaci imię, wybierz zajęcie i strój, a potem przygotuj paczkę do Gryfowa.</p>
+   <p>Do zwiedzania służy „Spacer po Mirsku” (<kbd>U</kbd>). Poruszasz się klawiszami WASD. Kliknij widok, żeby rozglądać się myszą. <kbd>M</kbd> otwiera mapę, a <kbd>E</kbd> zaczyna rozmowę. Na telefonie użyj drążka i przycisków na ekranie.</p>
+   <p>Jeśli chcesz kogoś spotkać, wybierz „Mirsk online”, a potem „Dołącz”. <a class="cinelink" href="#razem">Zobacz, jak stworzyć grupę</a>.</p>
+  </details>
+  <details><summary>Gdzie zapisuje się gra?</summary><p>Postęp znajdziesz w tej samej przeglądarce i pod tym samym adresem. Strona GitHub Pages, strona serwera i aplikacja mogą mieć osobne zapisy. Tryb prywatny i czyszczenie danych przeglądarki mogą je usunąć.</p></details>
+  <details id="kopia" hidden><summary>Jak przenieść spacer na inne urządzenie?</summary>
+   <p>Na mapie wybierz „Zapisz i wyjdź”, po czym zamknij kartę z grą. Tutaj wybierz numer zapisu i pobierz plik. Kopia zawiera tylko samodzielny spacer. Rodzinna historia i wyjścia do miasta w trakcie kampanii mają osobny zapis.</p>
    <div class="slots">
     <label for="miejsce">Miejsce zapisu</label>
     <select id="miejsce"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
@@ -262,10 +291,12 @@
    </div>
    <p class="guide">Plik jest odczytywany na urządzeniu. Możesz go wczytać tylko na puste miejsce. W menu gry wybierz ten sam numer, a potem „Spacer po Mirsku”. Bezpośredni link do spaceru otwiera miejsce 1.</p>
   </details>
-  <details><summary>Mirsk online i prywatność</summary>
-  <p>W przeglądarce dołączysz do wspólnej sesji na rynku i ulicach Mirska. Wybierz 2, żeby zaprosić znajomych na piwo. Zaproszenie jest publiczne i trwa minutę. Druga osoba może podejść, wybrać zaproszenie klawiszem Tab i dołączyć przez E. Na telefonie służą do tego przyciski ekranowe. ZIP i APK w wersji 0.8.7 obsługują serwer lokalny lub prywatną sieć Tailscale.</p>
-  <p>Historia rozmów obejmuje do 40 ostatnich wpisów na czas połączenia. Bez konta. Wszyscy widzą czat ogólny. „Mów do osób obok” obejmuje promień 12 m. „Pisz do grupy” obejmuje uczestników spaceru od 2 do 6 osób. Grupa może sprawdzić twój kierunek i odległość w grze. Wybierz „Opuść grupę”, by zakończyć udostępnianie. Używaj pseudonimu i nie podawaj danych osobowych. Serwer przydziela numer gościa i obsługuje ruch, czat i spotkania w pamięci. Monety gościa znikają po wyjściu. Kampania i jej zapis pozostają na Twoim urządzeniu.</p>
-  <p>Testowy limit wynosi 100 jednoczesnych sesji. Tyle połączeń sprawdziliśmy w lokalnej symulacji. Trwa weryfikacja wydajności serwera w internecie. W pobliżu widać do 12 innych gości. Płynność zależy od urządzenia i sieci. <a href="materialy.html">Więcej o danych i prawach</a>.</p></details>
+  <details id="prywatnosc"><summary>Kto widzi mój numer i wiadomości?</summary>
+   <p>Grasz jako gość. Inni gracze mogą zobaczyć twój numer. Czat ogólny czytają wszyscy w sesji. „Mów do osób obok” obejmuje 12 metrów, a „Pisz do grupy” wysyła wiadomość uczestnikom wspólnego spaceru. Podczas gry zobaczysz do 40 ostatnich wpisów od chwili dołączenia.</p>
+   <p>Grupa widzi, w którą stronę i jak daleko trzeba iść, żeby cię znaleźć. Wybierz „Opuść grupę”, żeby przestać udostępniać te wskazówki. Zaproszenia na napój są publiczne przez minutę. Naciśnij 1, żeby zaprosić kogoś na kawę, 2 na piwo lub 3 na herbatę. Wybierz zaproszenie klawiszem Tab i dołącz przez E.</p>
+   <p>Używaj pseudonimu. Nie wpisuj prywatnych danych. Serwer przetwarza rozmowy, pozycje i spotkania w pamięci. Monety gościa znikają po wyjściu. <a class="cinelink" href="materialy.html">Dane i prawa do materiałów</a>.</p>
+  </details>
+  <details><summary>Ile osób może grać jednocześnie?</summary><p>Ustawiliśmy limit 100 gości. W pobliżu zobaczysz do 12 innych osób. Na jednym komputerze sprawdziliśmy 100 symulowanych połączeń, a przez internet dwa połączenia. Nie wiemy jeszcze, jak płynnie zagra razem 100 osób.</p></details>
   <a class="sub" href="https://github.com/rdemb/atlas-pokolen">Zobacz projekt na GitHubie <span class="arrow" aria-hidden="true"></span></a></aside>
  </section>
 </div>
@@ -275,7 +306,7 @@
   <div class="page">
    <div class="kicker"><b></b>Mirsk &nbsp; / &nbsp; przeglądarka 0.8.8 &nbsp; / &nbsp; ZIP i APK 0.8.7</div>
    <div class="install-head"><h2 id="download-title">Pobierz grę</h2>
-   <p>Wybierz urządzenie. Przed zapisem ZIP lub APK sprawdzimy rozmiar i sumę SHA-256 pliku.</p></div>
+   <p>Chcesz zagrać ze znajomymi? Wybierz przeglądarkę. Starsze pliki ZIP i APK służą do gry solo lub na prywatnym serwerze.</p></div>
    <p id="pack-note" role="status">Do sprawdzenia plików potrzebujesz JavaScriptu i bezpiecznego połączenia.</p>
    <div class="platforms">
    <article data-pack="win" data-file="Atlas-Pokolen-0.8.7-Windows-x64.zip" data-bytes="213995359">
@@ -293,7 +324,7 @@
    <article data-pack="android" data-file="Atlas-Pokolen-0.8.7-Android-arm64.apk" data-bytes="207369782">
     <div class="platform"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2 16a10 10 0 0 1 4.7-8.5L4 3l1-.6L7.8 7a10 10 0 0 1 8.4 0L19 2.4l1 .6-2.7 4.5A10 10 0 0 1 22 16zm6-4a1 1 0 1 0-2 0 1 1 0 1 0 2 0zm10 0a1 1 0 1 0-2 0 1 1 0 1 0 2 0z" fill-rule="evenodd"/></svg>ARM64 · 207,4 MB</div>
     <h3>Android</h3>
-    <p>Podpis testowy projektu. Aplikacja instaluje się obok starszej próby. Aktualizujesz ją ręcznie.</p>
+    <p>APK ma testowy podpis projektu. Aplikacja instaluje się obok starszej wersji. Aktualizacje instalujesz ręcznie.</p>
     <div class="pack-controls">
      <button type="button" class="take" aria-label="Pobierz APK na Android" disabled><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Pobierz APK</button>
      <a class="save-pack" hidden>Zapisz APK</a>
@@ -311,13 +342,13 @@
    </article>
    </div>
    <p class="pack-tip"><a href="gra/">Zagraj ze znajomymi w przeglądarce</a> · <a href="gra/instalacja.html">Zapisz wersję internetową offline</a></p>
-   <p class="pack-tip">ZIP i APK 0.8.7 obsługują grę solo i połączenie z lokalnym serwerem lub przez Tailscale. Zgodna suma potwierdza zgodność pliku z tą wersją strony. Zachowaj włączoną ochronę systemu.</p>
+   <p class="pack-tip">Przed zapisem ZIP i APK strona sprawdza rozmiar i sumę SHA-256. To pozwala wykryć uszkodzony lub inny plik. Nie wyłączaj ochrony systemu. Wersja 0.8.7 łączy się z serwerem lokalnym lub przez Tailscale.</p>
   </div>
  </section>
  <!-- koniec wydania -->
 </div>
 </main>
-<footer><div class="page bar"><a class="brand" href="#poczatek"><img src="znak.svg" width="32" height="32" alt="">Atlas Pokoleń</a><a href="materialy.html">Materiały i prawa</a><a href="#poczatek">Na górę ↑</a></div></footer>
+<footer><div class="page bar"><a class="brand" href="#poczatek"><img src="znak.svg" width="32" height="32" alt="">Atlas Pokoleń</a><a href="porownanie.html">Galeria</a><a href="materialy.html">Źródła i prawa</a><a href="https://github.com/rdemb/atlas-pokolen">GitHub ↗</a><a href="#poczatek">Na górę ↑</a></div></footer>
 <dialog id="viewer" aria-labelledby="label">
  <div class="top"><h3 id="label">Scena z rynku</h3><button id="close" aria-label="Zamknij podgląd">×</button></div>
  <video id="film" playsinline controls preload="none" poster="media/mirsk87/mirsk.webp" aria-describedby="opis" hidden></video>
