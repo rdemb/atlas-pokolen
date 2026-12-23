@@ -6,11 +6,11 @@
 
 [![Rynek w Mirsku. Jesienne słońce oświetla ratusz i kramy. Kadr z gry.](docs/media/ratusz.webp)](https://rdemb.github.io/atlas-pokolen/)
 
-Atlas Pokoleń to bezpłatna gra historyczna 3D. Zaczynamy od Mirska na Dolnym Śląsku. Możesz poznać historię dwóch pokoleń, pojechać konno z listem lub spotkać się ze znajomymi nad Kwisą. Gra jest w fazie testów.
+Atlas Pokoleń to bezpłatna gra historyczna 3D. Zaczynamy od Mirska na Dolnym Śląsku. Możesz poznać historię dwóch pokoleń, pojechać konno z listem lub spotkać się ze znajomymi nad Kwisą. To otwarta beta. Możesz dołączyć bez konta i kodu.
 
 ## Pierwsze kroki
 
-Wersja internetowa **0.8.9-rc1** przy pierwszym uruchomieniu pobiera około **244 MB**. Potrzebujesz przeglądarki z WebGL 2 i wolnej pamięci. Na telefonie obróć ekran poziomo.
+Wersja internetowa **0.9.0-beta.5** przy pierwszym uruchomieniu pobiera około **251 MB**. Potrzebujesz przeglądarki z WebGL 2 i wolnej pamięci. Na telefonie obróć ekran poziomo.
 
 | Mam ochotę… | Od czego zacząć |
 | --- | --- |
@@ -19,7 +19,7 @@ Wersja internetowa **0.8.9-rc1** przy pierwszym uruchomieniu pobiera około **24
 | Spotkać znajomych | W przeglądarce wybierz **Mirsk online → Dołącz**. Podejdź do znajomego i otwórz **Razem**. Grupa liczy od 2 do 6 osób. |
 | Obejrzeć miasto bez pobierania gry | [Zobacz, jak zmieniały się kamienice i ulice](https://rdemb.github.io/atlas-pokolen/porownanie.html?widok=domy). |
 
-Zagracie bez konta. Limit wynosi 100 gości. W lokalnym teście symulowaliśmy 100 połączeń. Przez internet sprawdziliśmy dwa połączenia, więc płynność gry przy pełnym serwerze pozostaje do sprawdzenia. [Jak działa czat i co zostaje po wyjściu](poradnik/GRA.md#gra-ze-znajomymi).
+Zagracie bez konta. Wspólny świat przyjmuje do 100 sesji. Na ekranie zobaczysz do 12 innych graczy. Osoby z twojej grupy w pobliżu mają pierwszeństwo. [Jak działa czat i co zostaje po wyjściu](poradnik/GRA.md#gra-ze-znajomymi).
 
 ## Co daje pierwsza wypłata?
 
@@ -29,7 +29,7 @@ Po pierwszym zleceniu w 1909 roku możesz kupić notes kupiecki albo pasy do ła
 
 [Zapisz wersję internetową na urządzeniu](https://rdemb.github.io/atlas-pokolen/gra/instalacja.html). Po pobraniu plików możesz grać samodzielnie bez sieci. Do spotkań i czatu potrzebujesz internetu. Używaj tego samego adresu i tej samej przeglądarki, żeby wrócić do swojego zapisu.
 
-[ZIP dla Windows x64 i APK dla Androida ARM64](https://rdemb.github.io/atlas-pokolen/#pobieranie) to starsza wersja **0.8.7**. Obsługuje grę solo i połączenie z prywatnym serwerem. Do publicznej gry ze znajomymi wybierz przeglądarkę. [Pobieranie i kopie zapisów](poradnik/GRA.md#pobieranie-i-zapisy).
+[ZIP dla Windows x64 i APK dla Androida ARM64](https://rdemb.github.io/atlas-pokolen/#pobieranie) to ta sama beta. Wybierz **Mirsk online** i pozostaw adres pusty, aby dołączyć do wspólnego świata. Aktualizacje obu plików instalujesz ręcznie. [Pobieranie i kopie zapisów](poradnik/GRA.md#pobieranie-i-zapisy).
 
 ## Poznajesz to miejsce?
 

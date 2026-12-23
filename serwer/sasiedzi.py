@@ -26,6 +26,8 @@ class Crew:
     year:int=1884
     ready:set=field(default_factory=set)
     evening:str=""
+    caller:int=0
+    heard:bool=False
 
 class Neighbours:
     def __init__(self):
@@ -51,6 +53,32 @@ class Neighbours:
                     bool(c and (c.year>1884 or self.builders.intersection(c.members))),
                     list(c.pin) if c and c.pin else []])
 
+            p.push(["brzegi",1,c.caller if c else 0,bool(c and c.heard)])
+
+    def moved(self,w,p):
+        c=self.crews.get(p.key)
+        if c and c.caller==p.key and math.dist(p.loc[:2],(209.1,-39.4))>8.:
+            c.caller=0
+            self.sync(w,c.members)
+            self.send(w,c,"Na promenadzie zapadła cisza. Wróćcie pod fontannę i zawołajcie jeszcze raz.")
+
+    def banks(self,w,p,c,cmd):
+        if c.heard:return tell(p,"Macie już pamiątkę ze spaceru. Zajrzyjcie do karty Dwa brzegi Kwisy.")
+        if cmd=="/wolaj":
+            if math.dist(p.loc[:2],(209.1,-39.4))>7:return tell(p,"Podejdź do fontanny na promenadzie.")
+            if c.caller:return tell(p,"Ktoś już woła. Druga osoba odpowiada zza mostu.")
+            c.caller=p.key
+            self.sync(w,c.members)
+            self.send(w,c,f"Gość {p.key} woła znad fontanny. — Hej! Znalazła się moja czapka?")
+            return
+        if not c.caller or c.caller==p.key:return tell(p,"Poczekaj, aż ktoś z grupy zawoła spod fontanny.")
+        if math.dist(p.loc[:2],(267.,-35.7))>7:return tell(p,"Przejdź na drugi brzeg Kwisy.")
+        c.heard=True
+        c.caller=0
+        self.sync(w,c.members)
+        self.send(w,c,f"Gość {p.key} odpowiada. — Tak! Chodź ją odebrać, zanim znów nauczy się pływać!")
+        self.send(w,c,"Otwórzcie Razem i wybierzcie Nad Kwisę. Czeka tam pamiątka z promenady.")
+
     def leave(self,world,k,disconnect=False):
         self.ask={a:b for a,b in self.ask.items() if k not in (a,b[0])}
         crew=self.crews.pop(k,None)
@@ -62,6 +90,7 @@ class Neighbours:
             return
         led=crew.members[0]==k
         crew.members.remove(k)
+        if crew.caller==k:crew.caller=0
         crew.ready.clear()
         if len(crew.members)==1:
             last=crew.members[0]
@@ -147,6 +176,7 @@ class Neighbours:
             self.send(w,new,f"Razem · Dołącza Gość {k}. W grupie {len(new.members)} os. · /my tekst · /gdzie")
         elif cmd in ("/miasto","/praca"):self.project(w,p,cmd=="/praca")
         elif not crew:tell(p,"/razem numer · /tu tekst · /miasto · /praca")
+        elif cmd in ("/wolaj","/odpowiedz"):self.banks(w,p,crew,cmd)
         elif cmd=="/my" and args and p.ready("team",.9):self.send(w,crew,f"Spacer · {k} · {args[:80]}")
         elif cmd=="/cel":
             if not p.ready("pin",2.):return

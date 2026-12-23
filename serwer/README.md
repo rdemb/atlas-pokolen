@@ -2,7 +2,7 @@
 
 [Jak dołączyć do znajomych](../poradnik/GRA.md#gra-ze-znajomymi) · [Próby lokalne](#próby-lokalne) · [Wróć do projektu](../README.md)
 
-Serwer obsługuje wspólny spacer po mieście i starsze wersje gry ograniczone do rynku. W testach przyjmujemy do 100 gości w jednej sesji. Gracz widzi najwyżej 12 najbliższych osób. Wszyscy mają wspólny czat, czas, pogodę i uprawę lnu na rynku. Kampania indywidualna, pozostałe przedmioty fizyczne oraz oszczędności bohatera pozostają lokalne.
+Serwer obsługuje wspólny spacer po mieście i starsze wersje gry ograniczone do rynku. W testach przyjmujemy do 100 gości w jednej sesji. Serwer wybiera do 12 postaci. Członkowie grupy w promieniu 155 m mają pierwszeństwo. Wszyscy mają wspólny czat, czas, pogodę i uprawę lnu na rynku. Kampania indywidualna, pozostałe przedmioty fizyczne oraz oszczędności bohatera pozostają lokalne.
 
 ## Zgodność wersji
 

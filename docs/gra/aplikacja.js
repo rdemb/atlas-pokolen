@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- const BUILD=17, RELEASE='0.8.9-rc1';
+ const BUILD=18, RELEASE='0.9.0-beta.5';
  const by=id=>document.getElementById(id);
  const setup=!!by('download');
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -19,7 +19,7 @@
  function showRelease(){
   const key='atlas-pokolen.mirsk.nowosci';
   try{if(localStorage.getItem(key)===RELEASE)return;}catch{}
-  news('Co nowego w '+RELEASE+'? W kampanii otwórz kartę postaci klawiszem I. Sprawdź swój ekwipunek i umiejętności. Podczas spaceru zajrzyj nad Kwisę o zmierzchu.');
+  news('Otwarta beta. Wybierz Mirsk online i dołącz bez konta. Podejdź do znajomego, otwórz Razem i ruszcie na dwa brzegi Kwisy.');
   try{localStorage.setItem(key,RELEASE);}catch{}
  }
  if(setup){

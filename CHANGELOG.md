@@ -2,6 +2,13 @@
 
 [Zagraj](https://rdemb.github.io/atlas-pokolen/gra/) · [Poradnik](poradnik/GRA.md) · [Wróć do README](README.md)
 
+## 0.9.0-beta.5 · Otwarta beta
+
+- W przeglądarce, na Windows i na Androidzie wybierz **Mirsk online**. Wspólny spacer działa bez kodu i konta.
+- W panelu **Razem** znajdziesz wyprawę na dwa brzegi Kwisy dla 2–6 osób. W tłumie łatwiej zobaczysz członków swojej grupy.
+- Po deszczu przyjrzyj się nawierzchni rynku. Na fasadzie nr 15 rozdzieliliśmy tablice. Wygląd szyldu jest przypuszczeniem.
+- Limit sesji wynosi 100 gości. Wydajność obrazu zależy od urządzenia i ustawień.
+
 ## 0.8.9-rc1 · Wersja testowa w przeglądarce
 
 - [Kopia spaceru](https://rdemb.github.io/atlas-pokolen/#kopia) rozpoznaje też Mroczkowice, Giebułtów, zmierzch i noc. Jeśli wcześniej pobrałeś starszy stan spaceru, wróć na urządzenie, na którym grasz, i pobierz kopię jeszcze raz.

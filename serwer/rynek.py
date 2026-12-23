@@ -115,6 +115,7 @@ class World:
     def move(self,p,x,z,yaw):
         if not valid_pose(p.city,x,z,yaw):return
         p.loc=[round(v,3) for v in (x,z,yaw)]
+        self.hood.moved(self,p)
         inv=self.invitations.get(p.key)
         if not inv:return
         # Miejsce spotkania jest stałe. Po wyjściu gospodarza schowaj również
@@ -131,12 +132,24 @@ class World:
             if not p.loc:continue
             x,z,_=p.loc
             pool=positions if p.city else market
-            near=nsmallest(12,(r for r in pool if r[0]!=p.key),
-                           key=lambda r:(r[1]-x)**2+(r[2]-z)**2)
+            # Rezerwuj miejsca dla bliskich członków własnej drużyny.
+            # Klient odrzuca postaci poza promieniem widoczności ulic.
+            crew=self.hood.crews.get(p.key)
+            party=set(crew.members) if crew else ()
+            def rank(r):
+                dx,dz=r[1]-x,r[2]-z
+                d=dx*dx+dz*dz
+                return d-24026 if d<=24025 and r[0] in party else d
+            near=nsmallest(12,(r for r in pool if r[0]!=p.key),key=rank)
             p.push(['frame',near,len(self.people)])
     async def snapshots(self):
+        # Stały rytm 10 Hz. Przy opóźnieniu pomijamy zaległe klatki.
+        due=time.monotonic()
         while True:
-            await asyncio.sleep(.1)
+            due+=.1
+            now=time.monotonic()
+            if now>due:due=now+.1
+            await asyncio.sleep(due-now)
             if not self.people: continue
             if time.monotonic()-self.last>=1.:self.cycle(time.monotonic())
             for key,inv in list(self.invitations.items()):

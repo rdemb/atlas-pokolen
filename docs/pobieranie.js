@@ -9,7 +9,7 @@
   if (location.origin === 'https://rdemb.github.io') {
     // Dane gry offline pozostają na tej domenie. Tylko VPS przechowuje ZIP i APK.
     section.querySelector('.install-head p').textContent =
-      'Ze znajomymi zagrasz w przeglądarce. ZIP i APK to starsze wydanie do gry solo lub na prywatnym serwerze. Pobierzesz je ze strony serwera gry.';
+      'Ze znajomymi zagrasz w przeglądarce. Otwarta beta jest też dostępna na Windows i Androida. Pobierzesz je ze strony serwera gry.';
     for (const item of items) {
       const link = document.createElement('a');
       link.href = host + '/#pobieranie';
@@ -20,7 +20,7 @@
     note.hidden = true;
     return;
   }
-  const fileURL = file => new URL('/pobieranie/0.8.7/' + file, location.origin);
+  const fileURL = file => new URL('/pobieranie/0.9.0-beta.5/' + file, location.origin);
   async function packagesAvailable() {
     if (loopback) return true;
     if (location.origin !== host || !window.AbortController) return false;
@@ -56,7 +56,7 @@
     web.querySelector('h3').textContent = 'iPhone i iPad';
     web.querySelector('p').textContent = 'W Safari otwórz stronę instalacji. W menu udostępniania wybierz „Do ekranu początkowego”. Otwórz grę z ikony, korzystając z Wi-Fi.';
     web.querySelector('.on-phone').remove();
-    section.querySelector('.pack-tip:last-child').textContent = 'Około 244 MB · Wymagany WebGL 2. Pobieranie ZIP i APK jest chwilowo niedostępne.';
+    section.querySelector('.pack-tip:last-child').textContent = 'Około 251 MB · Wymagany WebGL 2. Pobieranie ZIP i APK jest chwilowo niedostępne.';
     return;
   }
   if (!window.isSecureContext || !window.crypto?.subtle || !window.ReadableStream || !window.AbortController) {
@@ -91,7 +91,7 @@
     const hash = item.querySelector('code').textContent.trim();
     const label = button.getAttribute('aria-label');
     const children = [...button.childNodes];
-    if (!/^Atlas-Pokolen-0\.8\.7-(Windows-x64\.zip|Android-arm64\.apk)$/.test(file)
+    if (!/^Atlas-Pokolen-0\.9\.0\-beta\.5-(Windows-x64\.zip|Android-arm64\.apk)$/.test(file)
       || !Number.isSafeInteger(size) || size <= 0 || size > 300000000 || !/^[0-9a-f]{64}$/.test(hash)) {
       status.textContent = 'Błędny opis wydania. Zapis zablokowany.';
       continue;

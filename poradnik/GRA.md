@@ -2,7 +2,7 @@
 
 [Zagraj](https://rdemb.github.io/atlas-pokolen/gra/) · [Strona gry](https://rdemb.github.io/atlas-pokolen/) · [Wróć do README](../README.md)
 
-Klawisze w tym poradniku dotyczą wersji internetowej 0.8.9-rc1. Na telefonie trzymaj ekran poziomo, poruszaj się lewym drążkiem i wybieraj polecenia na ekranie. Ten sam klawisz może mieć inne znaczenie w menu i podczas spaceru.
+Klawisze w tym poradniku dotyczą wersji internetowej 0.9.0-beta.5. Na telefonie trzymaj ekran poziomo, poruszaj się lewym drążkiem i wybieraj polecenia na ekranie. Ten sam klawisz może mieć inne znaczenie w menu i podczas spaceru.
 
 ## W menu głównym
 
@@ -81,6 +81,8 @@ Strzałkami wybierasz mieszkańca, T zmienia rok, Tab obraca kamerę, Z przybli�
 
 **Rozmowa.** Y rozwija czat. Enter otwiera pole i wysyła wiadomość. Na telefonie wybierz „Napisz”. Czat ogólny widzą wszyscy. „Mów do osób obok” obejmuje 12 m. „Pisz do grupy” obejmuje członków grupy. Gra pokazuje do 40 ostatnich wpisów od chwili dołączenia. Na rynku M wycisza rozmowy, a Esc kończy sesję. Nie wpisuj prywatnych danych.
 
+**Dwa brzegi Kwisy** · W panelu **Razem** wybierz **Nad Kwisę**. Podzielcie się na dwa brzegi i ruszajcie za wskazówkami. Jedna osoba woła, druga odpowiada. Wspólna pamiątka zostaje w grupie do końca spotkania.
+
 **Spotkanie.** Zaproś kogoś na kawę (1), piwo (2) albo herbatę (3). Publiczne zaproszenie trwa minutę. Pozostań w miejscu spotkania. Drugi gracz może podejść, wybrać zaproszenie klawiszem Tab i dołączyć przez E. Oboje musicie być najwyżej 3,5 m od miejsca zaproszenia.
 
 **Pracownia.** Przynieście drewno z placu Dworcowego, przygotujcie płótno przy grządce lnu i zawieście szyld na Prostej. Podejdźcie na 8 m do każdego miejsca. Pracę muszą wykonać co najmniej dwie osoby. Na rynku L wskazuje grządkę, a V pozwala siać, podlewać i zbierać. Na telefonie wybierz „Więcej”. Po trzech zbiorach na kramie pojawia się paczka.
@@ -92,7 +94,7 @@ Monety gościa znikają po wyjściu. Kronika grupy znika po rozłączeniu wszyst
 ## Pobieranie i zapisy
 
 - [Instalacja z przeglądarki](https://rdemb.github.io/atlas-pokolen/gra/instalacja.html) działa na komputerze i telefonie. Otwórz ikonę z dostępem do sieci i zaczekaj na zapisanie gry. Nowe pliki pobierają się przy wejściu online. Zamknij wszystkie karty gry i instalatora, aby zastosować aktualizację.
-- [ZIP i APK 0.8.7](https://rdemb.github.io/atlas-pokolen/#pobieranie) pobierzesz z serwera gry. Strona sprawdzi rozmiar i sumę SHA-256. Windows nie ma podpisu wydawcy. APK ma podpis testowy i wymaga ręcznej aktualizacji. Nie wyłączaj ochrony urządzenia. Gra ze znajomymi w tych plikach wymaga lokalnego serwera lub Tailscale.
+- [ZIP i APK 0.9.0-beta.5](https://rdemb.github.io/atlas-pokolen/#pobieranie) pobierzesz z serwera gry. Strona sprawdzi rozmiar i sumę SHA-256. Windows nie ma podpisu wydawcy. APK ma podpis testowy i wymaga ręcznej aktualizacji. Nie wyłączaj ochrony urządzenia. Wybierz **Mirsk online** i zostaw adres pusty. Wpisz adres tylko wtedy, gdy chcesz użyć prywatnego serwera.
 
 Postęp zależy od profilu, urządzenia i adresu strony. GitHub Pages, strona serwera i aplikacja mogą mieć osobne zapisy. Czyszczenie danych i tryb prywatny grożą utratą postępu.
 
