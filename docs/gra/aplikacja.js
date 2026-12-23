@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- const BUILD=18, RELEASE='0.9.0-beta.5';
+ const BUILD=19, RELEASE='0.9.0-beta.6';
  const by=id=>document.getElementById(id);
  const setup=!!by('download');
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -19,7 +19,7 @@
  function showRelease(){
   const key='atlas-pokolen.mirsk.nowosci';
   try{if(localStorage.getItem(key)===RELEASE)return;}catch{}
-  news('Otwarta beta. Wybierz Mirsk online i dołącz bez konta. Podejdź do znajomego, otwórz Razem i ruszcie na dwa brzegi Kwisy.');
+  news('Wyrusz do Krobicy. W spacerze solo wybierz na mapie „Za miastem”, a potem „Krobica”. Możesz iść pieszo lub dosiąść Róży.');
   try{localStorage.setItem(key,RELEASE);}catch{}
  }
  if(setup){

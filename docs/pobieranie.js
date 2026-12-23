@@ -56,7 +56,7 @@
     web.querySelector('h3').textContent = 'iPhone i iPad';
     web.querySelector('p').textContent = 'W Safari otwórz stronę instalacji. W menu udostępniania wybierz „Do ekranu początkowego”. Otwórz grę z ikony, korzystając z Wi-Fi.';
     web.querySelector('.on-phone').remove();
-    section.querySelector('.pack-tip:last-child').textContent = 'Około 251 MB · Wymagany WebGL 2. Pobieranie ZIP i APK jest chwilowo niedostępne.';
+    section.querySelector('.pack-tip:last-child').textContent = 'Około 252 MB · Wymagany WebGL 2. Pobieranie ZIP i APK jest chwilowo niedostępne.';
     return;
   }
   if (!window.isSecureContext || !window.crypto?.subtle || !window.ReadableStream || !window.AbortController) {

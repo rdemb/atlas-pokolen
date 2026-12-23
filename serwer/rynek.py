@@ -1,5 +1,6 @@
 """Atlas Pokoleń. Wspólna sesja Mirska. Dane wyłącznie w RAM."""
 from sasiedzi import Neighbours
+import re
 from heapq import nsmallest
 import asyncio, json, logging, math, time, unicodedata, os, sys, socket, contextlib
 from dataclasses import dataclass, field
@@ -19,6 +20,41 @@ def valid_pose(city,x,z,yaw):
     if city:return -2900<=x<=3030 and -2420<=z<=3250
     return on_market(x,z)
 
+
+def nick(s):
+    if type(s) is not str:
+        return ''
+    s=unicodedata.normalize("NFC",s).strip(' ')
+    if not re.fullmatch(r'[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9 _-]{2,16}',s):
+        return ''
+    key=re.sub(r'[ _-]','',s.casefold())
+    if not any(c.isalpha() for c in key) or len(key)<2 or '  ' in s:
+        return ''
+    if key.rstrip('0123456789') in {'admin','administrator','moderator','kustosz','system','serwer','gość','gosc','wędrowiec','wedrowiec','atlaspokoleń','atlaspokolen'}:
+        return ''
+    return s
+
+def create_profile(world,p,values):
+    if p.profile or len(values)!=5 or not p.ready('profil',1.):
+        return
+    _,user,style,skirt,dye=values
+    if not all(type(v) is int and 0<=v<limit for v,limit in zip((style,skirt,dye),(12,2,4))):
+        return
+    user=f"Wędrowiec-{p.key}" if user=="" else nick(user)
+    if not user:
+        p.push(['profile_error','invalid'])
+        return
+    existing=[other.profile for other in world.people.values() if other.profile]
+    if any(v[1].casefold()==user.casefold() for v in existing):
+        p.push(['profile_error','taken'])
+        return
+    p.profile=[p.key,user,style,skirt,dye]
+    # Metadane jednorazowo, wyłącznie do klientów obsługujących kreator.
+    p.push(['profiles',existing+[p.profile]])
+    for other in world.people.values():
+        if other is not p and other.profile:
+            other.push(['profiles',[p.profile]])
+
 def clean(s):
     if not isinstance(s,str): return ''
     s=unicodedata.normalize('NFC',s)
@@ -35,6 +71,7 @@ class Guest:
     out:asyncio.Queue=field(default_factory=lambda:asyncio.Queue(128))
     city:bool=False
     rpg:bool=False
+    profile:list=field(default_factory=list)
     def ready(self,key,period):
         now=time.monotonic()
         if now<self.times.get(key,0): return False
@@ -158,6 +195,9 @@ class World:
     def act(self,p,m):
         if type(m)!=list or not m or type(m[0])!=str: return
         op=m[0]
+        if op=="profile":
+            create_profile(self,p,m)
+            return
         # Oddzielna wiadomość, by tekst grupy nigdy nie trafiał na kanał ogólny.
         if op=="rpg" and len(m)==2 and type(m[1])==int and m[1]==1 and p.city and not p.rpg:
             p.rpg=True
@@ -212,7 +252,7 @@ class World:
         self.serial+=1
         p=Guest(self.serial,ws)
         self.people[p.key]=p
-        p.push(["hello",p.key,LIMIT])
+        p.push(["hello",p.key,LIMIT,"profile1"])
         self.replay(p,True)
         self.note(f'Gość {p.key} wchodzi na rynek.')
         writer=asyncio.create_task(p.write())
@@ -233,6 +273,9 @@ class World:
             await asyncio.gather(writer,return_exceptions=True)
             self.hood.leave(self,p.key,True)
             del self.people[p.key]
+            if p.profile:
+                for other in self.people.values():
+                    if other.profile:other.push(['unprofile',p.key])
             self.remove_invite(p.key)
             for inv in self.invitations.values():inv['joined'].discard(p.key)
             self.note(f'Gość {p.key} opuszcza rynek.')

@@ -49,7 +49,7 @@ async function launch() {
   if(Engine.getMissingFeatures({threads:false}).length) throw Error('Zaktualizuj przeglądarkę, aby pobrać grę.');
   // Aktualizacja oczekująca na zamknięcie kart nie zatrzymuje bieżącej sesji.
   if(window.mirskPWA)await Promise.race([window.mirskPWA,new Promise(resolve=>setTimeout(resolve,2400))]);
-  const manifest=await (await fetch('paczka.json?v=18',{cache:'no-cache'})).json();
+  const manifest=await (await fetch('paczka.json?v=19',{cache:'no-cache'})).json();
   let city=0,wasm=0;
   function show() {
     const pct=Math.min(99,Math.floor(100*(city+wasm)/(manifest.total+manifest.wasm)));
@@ -80,7 +80,7 @@ launch().catch(error=>{
   console.error(error);
   el('info').textContent=error instanceof Error && !/^(?:Failed|Network|Load|Out of|WebAssembly)/.test(error.message)
     ? error.message : 'Nie udało się otworzyć miasta. Sprawdź sieć i wolną pamięć urządzenia.';
-  el('help').textContent='Pierwsze wejście wymaga pobrania około 251 MB. Zamknij zbędne karty lub spróbuj w innej przeglądarce z WebGL 2.';
+  el('help').textContent='Pierwsze wejście wymaga pobrania około 252 MB. Zamknij zbędne karty lub spróbuj w innej przeglądarce z WebGL 2.';
   if(!navigator.onLine) {
     el('info').textContent='W tym urządzeniu brakuje części gry do uruchomienia offline.';
     el('help').textContent='Połącz się z siecią i otwórz grę ponownie pod tym samym adresem. Zachowaj dane witryny, żeby nie stracić postępów.';

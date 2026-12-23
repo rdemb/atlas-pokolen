@@ -6,10 +6,12 @@ Serwer obsługuje wspólny spacer po mieście i starsze wersje gry ograniczone d
 
 ## Zgodność wersji
 
-1. Po połączeniu serwer zwraca `["hello", numer_gościa, 100]`. Domyślnie obie współrzędne są ograniczone do zakresu od −75 do 75 m. Dotychczasowy klient może od razu grać.
+1. Po połączeniu serwer zwraca `["hello", numer_gościa, 100, "profile1"]`. Domyślnie obie współrzędne są ograniczone do zakresu od −75 do 75 m. Dotychczasowy klient może od razu grać.
 2. Klient obsługujący ulice wysyła `["city", 1]`. Tylko on dostaje jednokrotne potwierdzenie `["city", 1]`. Do czasu jego otrzymania klient pozostaje na rynku, także podczas połączenia ze starszym serwerem.
 3. Pakiet ruchu `["go", x, z, kąt]` zachowuje układ współrzędnych i skalę 1 m na jednostkę. W trybie miasta X mieści się między −2900 i 3030 m, Z między −2420 i 3250 m. Obrót w radianach mieści się między −3,15 i 3,15. Granice są domknięte. Serwer odrzuca błędne wartości i pozostawia poprzednią pozycję. Weryfikuje zakres współrzędnych, bez sprawdzania geometrii budynków ani prędkości.
 4. W `["frame", sąsiedzi, liczba_gości]` ostatnie pole zawsze opisuje całą sesję. Dla starszego klienta serwer odrzuca pozycje spoza rynku przed wyborem 12 najbliższych sąsiadów. Wiersz ma postać `[numer_gościa, x, z, kąt]`.
+
+Klient beta.6 po odebraniu znacznika `profile1` wysyła `["profile", nick, wygląd, sylwetka, kolor]`. Serwer sprawdza długość i znaki, zajętość nicku bez rozróżniania wielkości liter oraz zakresy 0–11, 0–1 i 0–3. Pusty nick daje nazwę Wędrowiec z numerem gościa. Profil trafia do pamięci tylko na czas połączenia. Komunikaty `profiles` i `unprofile` odbierają wyłącznie uczestnicy z profilem. Pseudonim nie potwierdza tożsamości i nie daje uprawnień.
 
 Zaproszenie na kawę, herbatę lub piwo jest ważne minutę w miejscu wysłania. Gospodarz i dołączający muszą być najwyżej 3,5 m od tego miejsca. Po wejściu gość dostaje do 12 aktualnych zaproszeń z rynku. Po potwierdzeniu trybu miasta dostaje dodatkowo do 12 pozostałych. Zaproszenia spoza rynku trafiają tylko do klientów obsługujących miasto. Gdy gospodarz opuszcza rynek, jego lokalne zaproszenie znika ze starszych klientów. Jeśli wróci przed upływem minuty, nadal ważne zaproszenie pojawia się ponownie.
 
@@ -32,7 +34,7 @@ Wymagane są Python 3.12 i dołączone źródła websockets 16.0 (BSD, zobacz LI
 
 | Polecenie | Zakres |
 | --- | --- |
-| `python3 -B -S -m unittest testy proba_rpg` | Próby podstawowe i grupa online, zgody, rozmowy i warsztat |
+| `python3 -B -S -m unittest testy proba_rpg testy_profil` | Próby podstawowe i grupa online, zgody, rozmowy i warsztat |
 | `python3 -B -S testy.py Session -v` | Logika sesji, uprawnienia, granice, zaproszenia i zgodność wersji bez otwierania gniazd |
 | `python3 -B -S testy.py -v` | Powyższe oraz spotkanie daleko od rynku i współpraca dwóch wersji przez lokalne WebSocket |
 | `python3 -B -S testy.py --miasto-100` | 100 połączeń w mieście, ruch, zaproszenie, toast, czat, pogoda, odmowa 101. połączenia i sprzątanie sesji |

@@ -250,6 +250,7 @@ async def city_smoke():
     ids=[]
     frames=[0]*LIMIT
     moved=set()
+    profiles=[{} for _ in range(LIMIT)]
     seen={name:set() for name in ('invite','toast','sky','say')}
     invited=a.Event()
     joined=a.Event()
@@ -264,6 +265,10 @@ async def city_smoke():
         async for message in ws:
             row=json.loads(message)
             kind=row[0]
+            if kind=='profiles':
+                for key,name,style,skirt,dye in row[1]:
+                    assert [name,style,skirt,dye]==[f'Podróżny{key}',key%12,key%2,key%4]
+                    profiles[i][key]=name
             if kind=='frame' and row[2]==LIMIT:
                 neighbors=row[1]
                 if len(neighbors)<12:continue
@@ -293,6 +298,9 @@ async def city_smoke():
                     ids.append(hello[1])
                     await ws.send('["city",1]')
                     assert await receive(ws,'city')==['city',1]
+                    assert hello[3]=='profile1'
+                    key=ids[-1]
+                    await ws.send(json.dumps(['profile',f'Podróżny{key}',key%12,key%2,key%4]))
                     readers.append(a.create_task(consume(ws,i)))
                     await ws.send(go(i,0))
                 async with client(server) as extra:
@@ -311,6 +319,8 @@ async def city_smoke():
                 await a.gather(*(ws.close() for ws in sockets),return_exceptions=True)
                 await a.gather(*readers)
         assert not world.people and not world.invitations
+    assert all(len(names)==LIMIT for names in profiles)
+    print("Odebrane profile",sum(map(len,profiles)))
     assert min(frames)>=10 and len(moved)==LIMIT
     assert all(len(guests)==LIMIT for guests in seen.values())
     print(json.dumps(dict(city_ack=len(ids),additional_guest='full',go_sent=LIMIT*(rounds+1),

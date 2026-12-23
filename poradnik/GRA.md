@@ -2,7 +2,7 @@
 
 [Zagraj](https://rdemb.github.io/atlas-pokolen/gra/) · [Strona gry](https://rdemb.github.io/atlas-pokolen/) · [Wróć do README](../README.md)
 
-Klawisze w tym poradniku dotyczą wersji internetowej 0.9.0-beta.5. Na telefonie trzymaj ekran poziomo, poruszaj się lewym drążkiem i wybieraj polecenia na ekranie. Ten sam klawisz może mieć inne znaczenie w menu i podczas spaceru.
+Klawisze w tym poradniku dotyczą wersji internetowej 0.9.0-beta.6. Na telefonie trzymaj ekran poziomo, poruszaj się lewym drążkiem i wybieraj polecenia na ekranie. Ten sam klawisz może mieć inne znaczenie w menu i podczas spaceru.
 
 ## W menu głównym
 
@@ -73,9 +73,15 @@ W prowadzi stępem, Shift + W włącza kłus na wolnej drodze, a A i D obracają
 
 Strzałkami wybierasz mieszkańca, T zmienia rok, Tab obraca kamerę, Z przybliża twarz. Enter powtarza animację bez lektora, a F2 chowa panel. Album nie zmienia zapisów kampanii.
 
+## Z Mirska do Krobicy
+
+W przeglądarce włącz spacer solo. Na mapie wybierz **Za miastem → Krobica → Prowadź**. Idź pieszo albo dosiądź Róży (**L**). Na mokrej drodze zacznij hamować przed zakrętem. Pod koniec drogi wypatruj listu. Gdy spotkasz Idę, zsiądź z konia i porozmawiaj z nią (**E**).
+
+Droga i rzeźba terenu opierają się na współczesnych danych GUGiK. Zabudowa to przybliżenie. List i postać Idy są fikcją. Ten odcinek jest na razie dostępny tylko solo.
+
 ## Gra ze znajomymi
 
-1. Każdy wybiera w przeglądarce **Mirsk online → Dołącz**. Umówcie się przy ratuszu. Serwer przydzieli każdemu numer gościa.
+1. Każdy wybiera w przeglądarce **Mirsk online → Dołącz**. Umówcie się przy ratuszu. W kreatorze wybierz strój i wpisz nick liczący 2–16 znaków. Wpisz przynajmniej jedną literę. Nie podawaj danych osobowych. Jeśli serwer jest starszy, dołącz z pustym polem. Na serwerze z obsługą profili nick widać nad postacią i na czacie. Po rozłączeniu może go wybrać ktoś inny.
 2. Stań w odległości najwyżej 5 m od znajomego. Otwórz **Razem** przy czacie lub naciśnij R. Wybierz numer znajomego i wyślij zaproszenie. Ma 45 sekund na przyjęcie zaproszenia.
 3. W grupie może być od 2 do 6 osób. Zobaczycie odległość i kierunek do pozostałych. Strzałka wskazuje linię prostą. Mapa pomoże znaleźć przejście. Wybierz **Opuść grupę**, by przestać udostępniać te wskazówki.
 

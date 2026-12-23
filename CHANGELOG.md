@@ -2,6 +2,12 @@
 
 [Zagraj](https://rdemb.github.io/atlas-pokolen/gra/) · [Poradnik](poradnik/GRA.md) · [Wróć do README](README.md)
 
+## 0.9.0-beta.6 · Droga do Krobicy
+
+- W przeglądarce możesz dotrzeć z rynku do Krobicy pieszo lub konno. Nowy odcinek ma 527 m i działa w spacerze solo. Po drodze możesz znaleźć list do Idy.
+- W menu **Mirsk online** wybierzesz sylwetkę, wygląd i kolor ubrania. Na serwerze z obsługą profili nick widać nad postacią i w rozmowie. Na starszym serwerze zostaw pole puste.
+- Podstawą terenu jest model wysokościowy GUGiK z 2021 roku oraz współczesne dane BDOT10k. Nie znamy jeszcze wyglądu wszystkich domów i przepraw z epoki.
+
 ## 0.9.0-beta.5 · Otwarta beta
 
 - W przeglądarce, na Windows i na Androidzie wybierz **Mirsk online**. Wspólny spacer działa bez kodu i konta.
