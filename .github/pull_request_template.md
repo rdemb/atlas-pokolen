@@ -4,7 +4,7 @@
 
 ## Jak to sprawdzić?
 
-<!-- Podaj kolejne kroki i wynik próby. Przy zmianach wyglądu dodaj widok z telefonu i komputera. Usuń dane prywatne. -->
+<!-- Podaj kolejne kroki i wynik próby. Jeśli zmienił się wygląd strony, dodaj zrzuty ekranu z telefonu i komputera. Usuń z nich prywatne dane. -->
 
 ## Źródła i prawa do materiałów
 

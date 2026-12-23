@@ -4,12 +4,12 @@ title: "[Błąd] "
 body:
   - type: markdown
     attributes:
-      value: "Zgłoszenie jest publiczne. Nie dołączaj plików zapisu, danych konta ani treści czatu."
+      value: "Zgłoszenie jest publiczne. Nie dołączaj zapisów gry, danych logowania ani rozmów z czatu."
   - type: input
     id: wersja
     attributes:
       label: "Wersja, urządzenie i sposób uruchomienia"
-      placeholder: "Np. 0.8.8, Windows 11, Chrome, GitHub Pages"
+      placeholder: "Np. 0.9.0-beta.6, Windows 11, Chrome, GitHub Pages"
     validations:
       required: true
   - type: textarea

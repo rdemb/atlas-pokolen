@@ -1,5 +1,5 @@
 name: "Poprawka do historii lub mapy"
-description: "Zauważyłeś różnicę w wyglądzie ulicy, nazwie lub dacie?"
+description: "Zgłoś nieścisłość w wyglądzie ulicy, nazwie miejsca lub dacie wydarzenia."
 title: "[Mirsk] "
 body:
   - type: markdown
@@ -8,7 +8,7 @@ body:
   - type: input
     id: miejsce
     attributes:
-      label: "Które miejsce lub wydarzenie?"
+      label: "Jakiego miejsca lub wydarzenia dotyczy zgłoszenie?"
       placeholder: "Ulica, numer domu, nazwa rozdziału lub kierunek widoku"
     validations:
       required: true
@@ -27,4 +27,4 @@ body:
     id: zrodlo
     attributes:
       label: "Skąd to wiesz?"
-      description: "Może to być wspomnienie, hipoteza, adres strony, sygnatura lub książka i numer strony."
+      description: "Podaj adres strony, sygnaturę albo tytuł książki i numer strony. Jeśli to wspomnienie lub przypuszczenie, zaznacz to."

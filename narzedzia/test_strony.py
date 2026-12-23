@@ -75,14 +75,16 @@ def test_walk_backup(page):
     old = dict(format="mirsk-spacer-1", rev=7, slot=1, x=1, z=2, pitch=0, yaw=0,
                sky=5, cloth=1, wet=0, frost=0, chosen=35, seen=[0, 35],
                story=False, distance=128, answers=[], delivered=-1)
-    latest = dict(old, rev=8, chosen=37, seen=list(range(38)), sky=7)
+    latest = dict(old, rev=8, chosen=38, seen=list(range(39)), sky=7,
+                  x=-1893.29, z=3730.16, krobica=4, stamina=0.32,
+                  answers=[1, 0, 0, 1], delivered=1, meal=2)
     for suffix, data in [("1.0", old), ("1.1", latest)]:
         page.evaluate("([k,v])=>localStorage.setItem(k,JSON.stringify(v))", [key + suffix, data])
     profile = page.locator("#miejsce")
     status = page.locator("#zapisInfo")
     profile.select_option("2")
     profile.select_option("1")
-    expect(status).to_contain_text("38/38")
+    expect(status).to_contain_text("39/39")
     expect(page.locator("#wczytaj")).to_be_disabled()
     with page.expect_download() as downloaded:
         page.locator("#pobierz").click()
@@ -96,16 +98,22 @@ def test_walk_backup(page):
         picker.value.set_files(dict(name="spacer.json", mimeType="application/json",
                                     buffer=json.dumps(record).encode()))
 
-    for invalid in [dict(old, sky=8), dict(old, chosen=38), dict(old, seen=[38]),
+    for invalid in [dict(old, sky=8), dict(old, chosen=39), dict(old, seen=[39]),
+                    dict(latest, z=3851), dict(latest, x=-2101), dict(latest, x=-1549),
+                    dict(latest, krobica=6), dict(latest, krobica=-1), dict(latest, krobica=2.5),
+                    dict(latest, stamina=-0.1), dict(latest, stamina=1.01),
+                    dict(latest, meal=3), dict(old, meal=1),
                     dict(old, seen=[36, 36]), dict(old, sky=-1)]:
         restore(2, invalid)
         expect(status).to_contain_text("Nieprawidłowa kopia")
         assert page.evaluate("k=>localStorage.getItem(k)", key + "2.0") is None
-    for slot, data in [(2, exported), (3, dict(old, sky=6, chosen=36, seen=[36])), (4, old)]:
+    for slot, data in [(2, exported), (3, dict(old, sky=6, chosen=37, seen=[36, 37])), (4, old)]:
         restore(slot, data)
         expect(status).to_contain_text(f"Wczytano spacer na miejsce {slot}")
         restored = page.evaluate("k=>JSON.parse(localStorage.getItem(k))", key + str(slot) + ".0")
         assert all(restored[k] == v for k,v in dict(data, slot=slot, rev=1).items())
+        if "krobica" not in data:
+            assert (restored["krobica"], restored["stamina"], restored["meal"]) == (0, 1, 0)
         expect(page.locator("#wczytaj")).to_be_disabled()
 
 

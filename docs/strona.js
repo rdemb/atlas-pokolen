@@ -85,7 +85,7 @@ const views=[
   ['ratusz','Rynek w Mirsku','Kramy na rynku i wieża ratusza w Mirsku.'],
   ['aleja81','Aleja nad Kwisą','Jesienna droga wzdłuż Kwisy, z drewnianą barierą nad wodą.'],
   ['mirsk87/zachod-b','Przy kamienicach','Zachodnia strona rynku. Za drzewem widać schodkowy szczyt kamienicy.'],
-  ['mirsk87/mirsk','U stóp Izerów','Widok ponad dachami Mirska w stronę gór.']
+  ['mirsk87/mirsk','U stóp Gór Izerskich','Widok ponad dachami Mirska w stronę gór.']
 ];
 function changeScene(step) {
   scene=(scene+step+views.length)%views.length;
@@ -161,8 +161,8 @@ if(weatherBar) {
 // Przyjmujemy wyłącznie lokalny zapis spaceru. Kopia nie zawiera danych kampanii.
 const walkBackup=byId('kopia');
 if(walkBackup) {
-  // Gra 0.8.9 ma 36 celów w Mirsku i dwa poza miastem.
-  const places=38, weatherModes=8;
+  // W beta.6 do 36 celów w Mirsku i dwóch za miastem dołączyła Krobica.
+  const places=39, weatherModes=8;
   const profile=byId('miejsce'), status=byId('zapisInfo'), save=byId('pobierz'), load=byId('wczytaj'), file=byId('plik');
   const keys=i=>[0,1].map(n=>'atlas-pokolen.mirsk.spacer.'+i+'.'+n);
   const number=(x,low,high)=>Number.isFinite(x)&&x>=low&&x<=high;
@@ -172,18 +172,23 @@ if(walkBackup) {
     let r;
     try{r=JSON.parse(raw);}catch{return null;}
     if(!r||r.format!=='mirsk-spacer-1'||!integer(r.rev,1,999999999)||!integer(r.slot,1,4))return null;
-    if(!number(r.x,-2900,3030)||!number(r.z,-2420,3250)||!number(r.pitch,-1.35,1.35)||!number(r.yaw,-2*Math.PI,2*Math.PI))return null;
+    if(!number(r.x,-2900,3030)||!number(r.z,-2420,3850)||!number(r.pitch,-1.35,1.35)||!number(r.yaw,-2*Math.PI,2*Math.PI))return null;
+    // Granice spaceru solo i pola zapisu muszą odpowiadać wersji gry.
+    if(r.z>3250&&!number(r.x,-2100,-1550))return null;
+    const {krobica=0,stamina=1,meal=0}=r;
+    if(!integer(krobica,0,5)||!number(stamina,0,1)||!integer(meal,0,2))return null;
     if(!integer(r.sky,0,weatherModes-1)||![r.cloth,r.wet,r.frost].every(v=>number(v,0,1)))return null;
     if(!integer(r.chosen,0,places-1)||typeof r.story!=='boolean'||!number(r.distance,0,1e10))return null;
     if(!Array.isArray(r.seen)||r.seen.length>places||r.seen.some(v=>!integer(v,0,places-1))||new Set(r.seen).size!==r.seen.length)return null;
     if(!Array.isArray(r.answers)||r.answers.length>4||r.answers.some(v=>!integer(v,0,1)))return null;
+    if(r.answers.length<4&&meal!==0)return null;
     if(r.delivered!==(r.answers.length===4?r.cloth:-1))return null;
     const {water=0,tree=0,book=0,cart=0,flow=0,omnibus=0,omnibus_mark=0}=r;
     if(!integer(omnibus,0,5)||!integer(omnibus_mark,0,5))return null;
     if(!integer(water,0,5)||!integer(tree,0,8)||!integer(book,0,6))return null;
     if((book>0&&water<4)||!integer(cart,0,4)||!number(flow,0,1))return null;
     const {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost}=r;
-    return {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost,water,tree,book,cart,flow,omnibus,omnibus_mark};
+    return {format,slot,rev,x,z,yaw,pitch,seen,story,chosen,answers,distance,delivered,sky,cloth,wet,frost,water,tree,book,cart,flow,omnibus,omnibus_mark,krobica,stamina,meal};
   }
   function showSlot() {
     save.disabled=load.disabled=true;
