@@ -161,6 +161,8 @@ if(weatherBar) {
 // Przyjmujemy wyłącznie lokalny zapis spaceru. Kopia nie zawiera danych kampanii.
 const walkBackup=byId('kopia');
 if(walkBackup) {
+  // Gra 0.8.9 ma 36 celów w Mirsku i dwa poza miastem.
+  const places=38, weatherModes=8;
   const profile=byId('miejsce'), status=byId('zapisInfo'), save=byId('pobierz'), load=byId('wczytaj'), file=byId('plik');
   const keys=i=>[0,1].map(n=>'atlas-pokolen.mirsk.spacer.'+i+'.'+n);
   const number=(x,low,high)=>Number.isFinite(x)&&x>=low&&x<=high;
@@ -171,9 +173,9 @@ if(walkBackup) {
     try{r=JSON.parse(raw);}catch{return null;}
     if(!r||r.format!=='mirsk-spacer-1'||!integer(r.rev,1,999999999)||!integer(r.slot,1,4))return null;
     if(!number(r.x,-2900,3030)||!number(r.z,-2420,3250)||!number(r.pitch,-1.35,1.35)||!number(r.yaw,-2*Math.PI,2*Math.PI))return null;
-    if(!integer(r.sky,0,5)||![r.cloth,r.wet,r.frost].every(v=>number(v,0,1)))return null;
-    if(!integer(r.chosen,0,35)||typeof r.story!=='boolean'||!number(r.distance,0,1e10))return null;
-    if(!Array.isArray(r.seen)||r.seen.length>36||r.seen.some(v=>!integer(v,0,35))||new Set(r.seen).size!==r.seen.length)return null;
+    if(!integer(r.sky,0,weatherModes-1)||![r.cloth,r.wet,r.frost].every(v=>number(v,0,1)))return null;
+    if(!integer(r.chosen,0,places-1)||typeof r.story!=='boolean'||!number(r.distance,0,1e10))return null;
+    if(!Array.isArray(r.seen)||r.seen.length>places||r.seen.some(v=>!integer(v,0,places-1))||new Set(r.seen).size!==r.seen.length)return null;
     if(!Array.isArray(r.answers)||r.answers.length>4||r.answers.some(v=>!integer(v,0,1)))return null;
     if(r.delivered!==(r.answers.length===4?r.cloth:-1))return null;
     const {water=0,tree=0,book=0,cart=0,flow=0,omnibus=0,omnibus_mark=0}=r;
@@ -191,7 +193,7 @@ if(walkBackup) {
       const data=raw.map(checked).filter(v=>v?.slot===slot).sort((a,b)=>b.rev-a.rev)[0];
       save.disabled=!data;
       load.disabled=raw.some(v=>v!==null);
-      status.textContent=data?'Odwiedzone miejsca '+data.seen.length+'/36 · Rozmowy '+data.answers.length+'/4':
+      status.textContent=data?'Odwiedzone miejsca '+data.seen.length+'/'+places+' · Rozmowy '+data.answers.length+'/4':
         load.disabled?'Nie można odczytać tego zapisu. Zachowano oryginał.':'Puste miejsce. Możesz tu wczytać kopię spaceru.';
       return data;
     }catch{status.textContent='Przeglądarka zablokowała dostęp do lokalnych zapisów.';}

@@ -4,6 +4,7 @@
 
 ## 0.8.9-rc1 · Wersja testowa w przeglądarce
 
+- [Kopia spaceru](https://rdemb.github.io/atlas-pokolen/#kopia) rozpoznaje też Mroczkowice, Giebułtów, zmierzch i noc. Jeśli wcześniej pobrałeś starszy stan spaceru, wróć na urządzenie, na którym grasz, i pobierz kopię jeszcze raz.
 - Podczas rodzinnej opowieści naciśnij **I** albo dotknij **Pauza**. Na karcie postaci możesz zmieniać wyposażenie i uczyć się nowych umiejętności.
 - Za wykonane zlecenia w 1909 roku dostajesz punkty nauki. Notes i pasy pozwalają zarabiać więcej, jeśli wybierzesz odpowiednie umiejętności. Stare zapisy otrzymują początkowe wyposażenie.
 - Po zmianie pokolenia mieszkańcy zaczynają z neutralnym wyrazem twarzy. Zmieniliśmy też ruch oczu i wygląd roślinności.

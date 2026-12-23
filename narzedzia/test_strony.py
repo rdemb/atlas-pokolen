@@ -2,6 +2,7 @@
 
 Playwright dostarcza pliki z docs bez połączenia z GitHubem i serwerem gry.
 """
+import json
 from pathlib import Path
 import os
 from urllib.parse import unquote, urlsplit
@@ -68,6 +69,46 @@ def test_navigation(page):
     expect(page.locator("#pobierz")).to_be_disabled()
 
 
+def test_walk_backup(page):
+    page.goto(ORIGIN + "#kopia")
+    key = "atlas-pokolen.mirsk.spacer."
+    old = dict(format="mirsk-spacer-1", rev=7, slot=1, x=1, z=2, pitch=0, yaw=0,
+               sky=5, cloth=1, wet=0, frost=0, chosen=35, seen=[0, 35],
+               story=False, distance=128, answers=[], delivered=-1)
+    latest = dict(old, rev=8, chosen=37, seen=list(range(38)), sky=7)
+    for suffix, data in [("1.0", old), ("1.1", latest)]:
+        page.evaluate("([k,v])=>localStorage.setItem(k,JSON.stringify(v))", [key + suffix, data])
+    profile = page.locator("#miejsce")
+    status = page.locator("#zapisInfo")
+    profile.select_option("2")
+    profile.select_option("1")
+    expect(status).to_contain_text("38/38")
+    expect(page.locator("#wczytaj")).to_be_disabled()
+    with page.expect_download() as downloaded:
+        page.locator("#pobierz").click()
+    exported = json.loads(downloaded.value.path().read_bytes())
+    assert all(exported[k] == v for k, v in latest.items())
+
+    def restore(slot, record):
+        profile.select_option(str(slot))
+        with page.expect_file_chooser() as picker:
+            page.locator("#wczytaj").click()
+        picker.value.set_files(dict(name="spacer.json", mimeType="application/json",
+                                    buffer=json.dumps(record).encode()))
+
+    for invalid in [dict(old, sky=8), dict(old, chosen=38), dict(old, seen=[38]),
+                    dict(old, seen=[36, 36]), dict(old, sky=-1)]:
+        restore(2, invalid)
+        expect(status).to_contain_text("Nieprawidłowa kopia")
+        assert page.evaluate("k=>localStorage.getItem(k)", key + "2.0") is None
+    for slot, data in [(2, exported), (3, dict(old, sky=6, chosen=36, seen=[36])), (4, old)]:
+        restore(slot, data)
+        expect(status).to_contain_text(f"Wczytano spacer na miejsce {slot}")
+        restored = page.evaluate("k=>JSON.parse(localStorage.getItem(k))", key + str(slot) + ".0")
+        assert all(restored[k] == v for k,v in dict(data, slot=slot, rev=1).items())
+        expect(page.locator("#wczytaj")).to_be_disabled()
+
+
 def test_parcels(page):
     navigate(page, "rozdzial")
     for good in range(3):
@@ -106,10 +147,11 @@ if __name__ == "__main__":
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
             test_navigation(page)
+            test_walk_backup(page)
             test_parcels(page)
             test_gallery(page)
             if errors:
                 raise AssertionError("\n".join(errors))
         finally:
             browser.close()
-    print("Menu, odnośniki do gry, przesyłki i galeria działają.")
+    print("Menu, kopie spaceru, odnośniki do gry, przesyłki i galeria działają.")
