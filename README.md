@@ -1,54 +1,53 @@
 # Atlas Pokoleń · Mirsk
 
-[**Zagraj w przeglądarce**](https://rdemb.github.io/atlas-pokolen/gra/) · [Strona gry](https://rdemb.github.io/atlas-pokolen/) · [Pobierz grę](https://rdemb.github.io/atlas-pokolen/#pobieranie) · [Poradnik](poradnik/GRA.md)
+[**Zagraj w przeglądarce**](https://rdemb.github.io/atlas-pokolen/gra/) · [Pobierz grę](https://rdemb.github.io/atlas-pokolen/#pobieranie) · [Przeczytaj poradnik](poradnik/GRA.md)
 
-Jak wyglądała droga z mirskiego rynku na dworzec, kiedy do miasta przyjechał pierwszy pociąg? A co można było zobaczyć z mostu nad Kwisą? W **Atlasie Pokoleń** odtwarzamy dawny Mirsk na podstawie map, fotografii, pocztówek i wspomnień mieszkańców.
+**Atlas Pokoleń** to bezpłatna gra historyczna 3D. Opowieść zaczyna się w Mirsku na Dolnym Śląsku w 1884 roku, kiedy do miasta przyjeżdża pierwszy pociąg z Gryfowa. W 1909 roku wcielisz się w kolejną osobę z tej samej rodziny i poznasz skutki wcześniejszych decyzji.
 
-[![Rynek w Mirsku w jesiennym słońcu. Na pierwszym planie kramy, za nimi ratusz. Kadr z gry.](docs/media/ratusz.webp)](https://rdemb.github.io/atlas-pokolen/)
+Chcemy, żeby mieszkaniec Mirska mógł rozpoznać swoją ulicę bez zaglądania do mapy. Dlatego na starych pocztówkach szukamy nawet takich szczegółów jak kształt okien nad sklepem czy napis na szyldzie. [Zobacz, jak zmieniały się kamienice w kolejnych wersjach gry](https://rdemb.github.io/atlas-pokolen/porownanie.html?widok=domy).
 
-To bezpłatna gra historyczna 3D w otwartej wersji beta. Możesz poznać losy dwóch pokoleń jednej rodziny, wyruszyć konno do Krobicy albo umówić się ze znajomymi pod ratuszem. Do gry nie potrzebujesz konta ani zaproszenia.
+[![Rynek w Mirsku w jesiennym słońcu. Za kramami widać ratusz. Kadr z gry.](docs/media/ratusz.webp)](https://rdemb.github.io/atlas-pokolen/)
 
-## Pierwsze kroki
+## Jak zacząć grę?
 
-Przy pierwszym uruchomieniu wersji **0.9.0-beta.6** przeglądarka pobierze około **252 MB**. Upewnij się, że przeglądarka obsługuje WebGL 2. Jeśli grasz na telefonie, obróć go poziomo.
+[Otwórz grę w przeglądarce](https://rdemb.github.io/atlas-pokolen/gra/). Nie musisz zakładać konta. Przy pierwszym uruchomieniu przeglądarka pobierze około 252 MB danych. Gra wymaga obsługi WebGL 2. Jeśli grasz na telefonie, trzymaj go poziomo.
 
-| Co chcesz zrobić? | Jak zacząć? |
-| --- | --- |
-| Poznać historię rodziny | Wybierz **Stwórz postać**. Pierwszą [paczkę do Gryfowa](https://rdemb.github.io/atlas-pokolen/#rozdzial) możesz przygotować jeszcze przed uruchomieniem gry. |
-| Zwiedzić Mirsk | [Rozpocznij spacer](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=miasto). Naciśnij **M** i wybierz cel na mapie. |
-| Dotrzeć do Krobicy | Podczas samodzielnego spaceru otwórz mapę i wybierz **Za miastem → Krobica → Prowadź**. Idź pieszo albo naciśnij **L**, żeby dosiąść klaczy Róży. |
-| Spotkać się ze znajomymi | Otwórz [Mirsk online](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=razem). Wybierz wygląd postaci i kliknij **Dołącz**. Podejdź do znajomego i otwórz panel **Razem**. |
-| Obejrzeć miasto bez uruchamiania gry | [Porównaj wygląd ulic i kamienic w dwóch wersjach gry](https://rdemb.github.io/atlas-pokolen/porownanie.html?widok=domy). |
+Jeśli chcesz poznać historię rodziny, wybierz w menu **Stwórz postać**. Nadaj bohaterowi imię, wybierz zawód i strój. Na rynku czeka woźnica, który zabierze twoją paczkę do Gryfowa. [Wybierz, co wyślesz i jaki znak zostawisz na przesyłce](https://rdemb.github.io/atlas-pokolen/#rozdzial).
 
-### Gra ze znajomymi
+Jeśli chcesz zwiedzić miasto, wybierz [Spacer po Mirsku](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=miasto). Naciśnij **M**, żeby otworzyć mapę. Wybierz miejsce, do którego chcesz dotrzeć, i kliknij **Prowadź**.
 
-**Na publicznym serwerze zostaw na razie pole nicku puste.** Serwer przydzieli ci numer gościa. Nowy kreator obsługuje pseudonimy, ale do wyświetlania ich nad postaciami potrzebna jest jeszcze aktualizacja serwera.
+### Jak dotrzeć do Krobicy?
 
-W jednej sesji może grać do 100 osób. W pobliżu zobaczysz do 12 innych graczy, w pierwszej kolejności członków swojej grupy. W grupie może być od 2 do 6 osób. [Sprawdź, jak zaprosić znajomych, rozmawiać i razem otworzyć pracownię](poradnik/GRA.md#gra-ze-znajomymi).
+Podczas samodzielnego spaceru otwórz mapę. W zakładce **Za miastem** wybierz **Krobica**, a następnie **Prowadź**. Z rynku jest tam około 4,5 km. Możesz iść pieszo albo dosiąść klaczy o imieniu Róża. Naciśnij **L**, żeby wsiąść na konia. Naciśnij ten klawisz ponownie, żeby zsiąść.
 
-## Na co wydasz pierwszą wypłatę?
+Po drodze wypatruj listu do Idy. Gdy już ją spotkasz, zsiądź z konia i naciśnij **E**, żeby z nią porozmawiać. [Dowiedz się, jak odtworzyliśmy trasę](poradnik/MIRSK.md#droga-do-krobicy).
 
-W 1909 roku za pierwsze zlecenie dostaniesz 35 fenigów. Notes kupiecki przyda się podczas targowania, a pasy pomogą zabezpieczyć ładunek. Możesz też odłożyć pieniądze na nocleg. W trakcie rodzinnej opowieści naciśnij **I** lub dotknij przycisku **Pauza**, żeby zajrzeć do [ekwipunku i umiejętności](poradnik/GRA.md#karta-postaci).
+### Jak zagrać ze znajomymi?
 
-## Na telefonie i bez internetu
+Otwórz [Mirsk online](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=razem). Na publicznym serwerze pozostaw na razie pole nicku puste i kliknij **Dołącz**. Otrzymasz numer gościa. Własne nicki pojawią się nad postaciami po aktualizacji serwera.
 
-[Zapisz grę na urządzeniu](https://rdemb.github.io/atlas-pokolen/gra/instalacja.html). Po pobraniu plików możesz grać samodzielnie bez dostępu do sieci. Do spotkań i rozmów na czacie potrzebujesz internetu. Żeby wrócić do zapisu, otwórz grę pod tym samym adresem i w tym samym profilu przeglądarki.
+Umówcie się przy ratuszu. Gdy znajomy będzie w pobliżu, otwórz panel **Razem** i wyślij mu zaproszenie. Możecie wybrać się nad Kwisę, zaprosić kogoś na kawę albo wspólnie otworzyć pracownię przy ulicy Prostej.
 
-Na [stronie pobierania](https://rdemb.github.io/atlas-pokolen/#pobieranie) znajdziesz pliki **0.9.0-beta.5** dla systemów Windows (ZIP, x64) i Android (APK, ARM64). Obie wersje aktualizujesz ręcznie. Nowa trasa do Krobicy jest już dostępna w przeglądarce. [Jak przenieść zapis spaceru na inne urządzenie?](poradnik/GRA.md#pobieranie-i-zapisy)
+W jednej sesji może grać do 100 osób. Grupa liczy od 2 do 6 osób. Na ekranie zobaczysz maksymalnie 12 innych graczy. Gra w pierwszej kolejności pokazuje osoby z twojej grupy. [Sprawdź, jak działa czat i co dzieje się po wyjściu z gry](poradnik/GRA.md#gra-ze-znajomymi).
 
-## Poznajesz to miejsce?
+## Jak pobrać grę i zachować postępy?
 
-W obu okresach przedstawionych w grze Mirsk nosił nazwę *Friedeberg am Queis*. Daty otwarcia linii kolejowych znamy ze źródeł. Losy bohaterów wymyśliliśmy na potrzeby gry. Współczesne mapy pomagają nam wyznaczyć przebieg ulic, a na starych zdjęciach szukamy szczegółów, od podziałów okien po napisy nad sklepami.
+W przeglądarce działa **wersja 0.9.0-beta.6**. [Zapisz ją na komputerze lub telefonie](https://rdemb.github.io/atlas-pokolen/gra/instalacja.html), żeby móc grać samodzielnie bez dostępu do internetu. Do spotkań ze znajomymi i rozmów na czacie potrzebujesz połączenia z siecią.
 
-Jeśli pamiętasz inny szyld lub wiesz, kiedy powstało zdjęcie, [opisz miejsce](https://github.com/rdemb/atlas-pokolen/issues/new/choose). Podaj adres, przybliżony rok i wskazówkę, gdzie szukać źródła. Przyda się też rodzinna opowieść. Zaznacz tylko, skąd ją znasz.
+Na [stronie pobierania](https://rdemb.github.io/atlas-pokolen/#pobieranie) znajdziesz jeszcze wersję **0.9.0-beta.5** dla systemów Windows (ZIP, x64) i Android (APK, ARM64). Jeśli chcesz już teraz wybrać się do Krobicy, uruchom grę w przeglądarce.
 
-[Jak odtwarzamy Mirsk](poradnik/MIRSK.md) · [Wykaz ulic](docs/ulice.csv) · [Materiały i prawa](https://rdemb.github.io/atlas-pokolen/materialy.html)
+Gra zapisuje postępy na twoim urządzeniu. Żeby kontynuować rozgrywkę, wróć pod ten sam adres i użyj tego samego profilu przeglądarki. Jeśli zmieniasz urządzenie, [zrób kopię zapisu spaceru](poradnik/GRA.md#pobieranie-i-zapisy). Kopia nie obejmuje historii rodziny.
+
+## Pamiętasz, jak wyglądał dawny Mirsk?
+
+Na mapach i pocztówkach z przełomu XIX i XX wieku szukaj nazwy *Friedeberg am Queis*. Współczesne mapy pomagają nam ustalić odległości między budynkami. Dawny wygląd ulic odtwarzamy ze zdjęć i opisów. Tam, gdzie brakuje źródeł, wygląd budynków jest przybliżony. Bohaterów i ich rodzinne historie wymyśliliśmy na potrzeby gry.
+
+Jeśli rozpoznajesz sklep, wiesz, dokąd prowadziła dawna ścieżka, albo znasz datę wykonania zdjęcia, [podziel się tym z nami](https://github.com/rdemb/atlas-pokolen/issues/new/choose). Wskaż miejsce i opisz, co warto poprawić. Jeśli to rodzinne wspomnienie, zaznacz to w zgłoszeniu. Nie podawaj danych osobowych.
+
+[Jak odtwarzamy Mirsk](poradnik/MIRSK.md) · [Wykaz ulic](docs/ulice.csv) · [Źródła i prawa do materiałów](https://rdemb.github.io/atlas-pokolen/materialy.html)
 
 ## Dla współtwórców
 
-- [Jak zgłosić poprawkę i uruchomić stronę u siebie](CONTRIBUTING.md)
-- [Strona, filmy i pliki gry w wersji przeglądarkowej](docs/)
-- [Serwer gry, zasady komunikacji i testy lokalne](serwer/README.md)
-- [Historia zmian](CHANGELOG.md)
+W repozytorium znajdziesz [stronę i grę w wersji przeglądarkowej](docs/), [kod serwera i instrukcje testowania](serwer/README.md) oraz [historię zmian](CHANGELOG.md). Jeśli chcesz pomóc, [sprawdź, jak zgłosić poprawkę i uruchomić stronę u siebie](CONTRIBUTING.md).
 
-Kod źródłowy gry tworzonej w silniku Godot pozostaje prywatny. [Licencja MIT](LICENSE) obejmuje własny kod strony i serwera. Prawa do gry, jej danych, tekstów, scenariusza, grafiki, kadrów, nagrań i filmów są zastrzeżone. Silnik i materiały innych autorów mają własne licencje.
+Kod źródłowy gry pozostaje prywatny. [Licencja MIT](LICENSE) obejmuje autorski kod strony i serwera. Prawa do gry, jej danych, tekstów, scenariusza, grafiki, kadrów, nagrań i filmów są zastrzeżone. Silnik Godot i materiały innych autorów mają własne licencje.
