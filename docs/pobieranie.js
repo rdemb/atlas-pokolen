@@ -9,7 +9,7 @@
   if (location.origin === 'https://rdemb.github.io') {
     // Dane gry offline pozostają na tej domenie. Tylko VPS przechowuje ZIP i APK.
     section.querySelector('.install-head p').textContent =
-      'Ze znajomymi zagrasz w przeglądarce. Otwarta beta jest też dostępna na Windows i Androida. Pobierzesz je ze strony serwera gry.';
+      'Wersję 0.9.0-beta.6 dla systemów Windows i Android pobierzesz bezpośrednio z serwera gry. Żeby widzieć nicki nad postaciami, zaktualizuj grę lub otwórz ją w przeglądarce.';
     for (const item of items) {
       const link = document.createElement('a');
       link.href = host + '/#pobieranie';
@@ -20,7 +20,7 @@
     note.hidden = true;
     return;
   }
-  const fileURL = file => new URL('/pobieranie/0.9.0-beta.5/' + file, location.origin);
+  const fileURL = file => new URL('/pobieranie/0.9.0-beta.6/' + file, location.origin);
   async function packagesAvailable() {
     if (loopback) return true;
     if (location.origin !== host || !window.AbortController) return false;
@@ -91,7 +91,7 @@
     const hash = item.querySelector('code').textContent.trim();
     const label = button.getAttribute('aria-label');
     const children = [...button.childNodes];
-    if (!/^Atlas-Pokolen-0\.9\.0\-beta\.5-(Windows-x64\.zip|Android-arm64\.apk)$/.test(file)
+    if (!/^Atlas-Pokolen-0\.9\.0\-beta\.6-(Windows-x64\.zip|Android-arm64\.apk)$/.test(file)
       || !Number.isSafeInteger(size) || size <= 0 || size > 300000000 || !/^[0-9a-f]{64}$/.test(hash)) {
       status.textContent = 'Błędny opis wydania. Zapis zablokowany.';
       continue;

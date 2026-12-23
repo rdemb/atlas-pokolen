@@ -12,9 +12,9 @@ Chcemy, żeby mieszkaniec Mirska mógł rozpoznać swoją ulicę bez zaglądania
 
 [Otwórz grę w przeglądarce](https://rdemb.github.io/atlas-pokolen/gra/). Nie musisz zakładać konta. Przy pierwszym uruchomieniu przeglądarka pobierze około 252 MB danych. Gra wymaga obsługi WebGL 2. Jeśli grasz na telefonie, trzymaj go poziomo.
 
-Jeśli chcesz poznać historię rodziny, wybierz w menu **Stwórz postać**. Nadaj bohaterowi imię, wybierz zawód i strój. Na rynku czeka woźnica, który zabierze twoją paczkę do Gryfowa. [Wybierz, co wyślesz i jaki znak zostawisz na przesyłce](https://rdemb.github.io/atlas-pokolen/#rozdzial).
+Żeby rozpocząć rodzinną opowieść, wybierz w menu **Stwórz postać**. Nadaj bohaterowi imię, wybierz zawód i strój. Na rynku czeka woźnica, który zabierze twoją paczkę do Gryfowa. [Wybierz, co wyślesz i jaki znak zostawisz na przesyłce](https://rdemb.github.io/atlas-pokolen/#rozdzial).
 
-Jeśli chcesz zwiedzić miasto, wybierz [Spacer po Mirsku](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=miasto). Naciśnij **M**, żeby otworzyć mapę. Wybierz miejsce, do którego chcesz dotrzeć, i kliknij **Prowadź**.
+Możesz też od razu zwiedzić miasto. Wybierz [Spacer po Mirsku](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=miasto). Naciśnij **M**, żeby otworzyć mapę. Wybierz miejsce, do którego chcesz dotrzeć, i kliknij **Prowadź**.
 
 ### Jak dotrzeć do Krobicy?
 
@@ -24,7 +24,7 @@ Po drodze wypatruj listu do Idy. Gdy już ją spotkasz, zsiądź z konia i naci�
 
 ### Jak zagrać ze znajomymi?
 
-Otwórz [Mirsk online](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=razem). Na publicznym serwerze pozostaw na razie pole nicku puste i kliknij **Dołącz**. Otrzymasz numer gościa. Własne nicki pojawią się nad postaciami po aktualizacji serwera.
+Otwórz [Mirsk online](https://rdemb.github.io/atlas-pokolen/gra/?przygoda=razem). Wpisz nick, wybierz wygląd postaci i kliknij **Dołącz**. Gracze z wersją beta.6 zobaczą twój nick nad postacią i na czacie. W starszych wersjach widać numer gościa. Jeśli zostawisz pole puste, serwer przydzieli ci nazwę „Wędrowiec” z numerem.
 
 Umówcie się przy ratuszu. Gdy znajomy będzie w pobliżu, otwórz panel **Razem** i wyślij mu zaproszenie. Możecie wybrać się nad Kwisę, zaprosić kogoś na kawę albo wspólnie otworzyć pracownię przy ulicy Prostej.
 
@@ -34,11 +34,11 @@ W jednej sesji może grać do 100 osób. Grupa liczy od 2 do 6 osób. Na ekranie
 
 W przeglądarce działa **wersja 0.9.0-beta.6**. [Zapisz ją na komputerze lub telefonie](https://rdemb.github.io/atlas-pokolen/gra/instalacja.html), żeby móc grać samodzielnie bez dostępu do internetu. Do spotkań ze znajomymi i rozmów na czacie potrzebujesz połączenia z siecią.
 
-Na [stronie pobierania](https://rdemb.github.io/atlas-pokolen/#pobieranie) znajdziesz jeszcze wersję **0.9.0-beta.5** dla systemów Windows (ZIP, x64) i Android (APK, ARM64). Jeśli chcesz już teraz wybrać się do Krobicy, uruchom grę w przeglądarce.
+Na [stronie pobierania](https://rdemb.github.io/atlas-pokolen/#pobieranie) znajdziesz tę samą wersję dla systemów Windows (ZIP, x64) i Android (APK, ARM64). Jeśli masz wcześniejsze wydanie, pobierz aktualizację, żeby widzieć nicki pozostałych graczy.
 
 Gra zapisuje postępy na twoim urządzeniu. Żeby kontynuować rozgrywkę, wróć pod ten sam adres i użyj tego samego profilu przeglądarki. Jeśli zmieniasz urządzenie, [zrób kopię zapisu spaceru](poradnik/GRA.md#pobieranie-i-zapisy). Kopia nie obejmuje historii rodziny.
 
-## Pamiętasz, jak wyglądał dawny Mirsk?
+## Poznajesz to miejsce na starej pocztówce?
 
 Na mapach i pocztówkach z przełomu XIX i XX wieku szukaj nazwy *Friedeberg am Queis*. Współczesne mapy pomagają nam ustalić odległości między budynkami. Dawny wygląd ulic odtwarzamy ze zdjęć i opisów. Tam, gdzie brakuje źródeł, wygląd budynków jest przybliżony. Bohaterów i ich rodzinne historie wymyśliliśmy na potrzeby gry.
 

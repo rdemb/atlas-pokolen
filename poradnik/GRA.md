@@ -81,11 +81,11 @@ Ten odcinek jest na razie dostępny tylko podczas samodzielnego spaceru. [Przebi
 
 ## Gra ze znajomymi
 
-1. Otwórz **Mirsk online**. Na publicznym serwerze zostaw na razie pole nicku puste i kliknij **Dołącz**. Otrzymasz numer gościa.
+1. Otwórz **Mirsk online**. Wpisz nick i wybierz wygląd postaci. Kliknij **Dołącz**. Jeśli nie wpiszesz nicku, serwer nada ci nazwę „Wędrowiec” z numerem.
 2. Umów się ze znajomym przy ratuszu. Podejdź do niego na odległość do 5 m i otwórz panel **Razem** przy czacie lub naciśnij **R**. Wybierz **Zaproś** przy nazwie znajomego. Ma on 45 sekund na przyjęcie zaproszenia.
 3. Do grupy może należeć od 2 do 6 osób. Zobaczycie, w jakim kierunku i jak daleko są pozostali. Strzałka wskazuje kierunek w linii prostej. Na mapie sprawdzisz, którędy przejść. Wybierz **Opuść grupę**, aby wyłączyć te wskazówki.
 
-**Nick i wygląd postaci.** Na serwerze z obsługą profili wybierz wygląd i kolor ubrania przed dołączeniem. Nick może mieć od 2 do 16 znaków. Użyj co najmniej dwóch liter lub litery i cyfry. Dozwolone są także pojedyncze spacje, łączniki i podkreślenia. Nick widać nad postacią i na czacie. Po rozłączeniu może go wybrać ktoś inny.
+**Nick i wygląd postaci.** Aby zobaczyć nicki i indywidualne stroje, zaktualizuj grę do wersji 0.9.0-beta.6. Nick może mieć od 2 do 16 znaków. Użyj co najmniej dwóch liter lub litery i cyfry. Dozwolone są także pojedyncze spacje, łączniki i podkreślenia. Nick widać nad postacią i na czacie. Po rozłączeniu może go wybrać ktoś inny.
 
 **Rozmowa.** Naciśnij **Y**, żeby rozwinąć czat. Klawiszem **Enter** otworzysz pole tekstowe, a po wpisaniu wiadomości wyślesz ją tym samym klawiszem. Na telefonie wybierz **Napisz**. Na rynku **M** wycisza rozmowy, a **Esc** kończy sesję. Gra pokazuje do 40 ostatnich wiadomości otrzymanych od chwili dołączenia. Nie podawaj danych osobowych.
 
@@ -106,7 +106,7 @@ Monety gościa znikają po wyjściu. Kronika grupy znika po rozłączeniu wszyst
 ## Pobieranie i zapisy
 
 - [Instalacja z przeglądarki](https://rdemb.github.io/atlas-pokolen/gra/instalacja.html) działa na komputerze i telefonie. Połącz się z internetem, uruchom grę za pomocą ikony i zaczekaj, aż wszystkie pliki się pobiorą. Nowe pliki pobierają się przy wejściu online. Zamknij wszystkie karty gry i instalatora, aby zastosować aktualizację.
-- [ZIP i APK 0.9.0-beta.5](https://rdemb.github.io/atlas-pokolen/#pobieranie) pobierzesz z serwera gry. Strona sprawdzi rozmiar i sumę SHA-256. Plik EXE dla systemu Windows nie ma podpisu wydawcy. Pakiet APK ma podpis testowy. Obie wersje aktualizujesz ręcznie. Nie wyłączaj ochrony urządzenia. Wybierz **Mirsk online** i zostaw adres pusty. Wpisz adres tylko wtedy, gdy chcesz użyć prywatnego serwera.
+- [ZIP i APK 0.9.0-beta.6](https://rdemb.github.io/atlas-pokolen/#pobieranie) pobierzesz z serwera gry. Strona sprawdzi rozmiar i sumę SHA-256. Plik EXE dla systemu Windows nie ma podpisu wydawcy. Pakiet APK ma podpis testowy. Obie wersje aktualizujesz ręcznie. Nie wyłączaj ochrony urządzenia. Wybierz **Mirsk online** i zostaw adres pusty. Wpisz adres tylko wtedy, gdy chcesz użyć prywatnego serwera.
 
 Gra zapisuje postępy lokalnie, osobno dla każdego profilu, urządzenia i adresu strony. GitHub Pages, strona serwera i aplikacja mogą mieć osobne zapisy. Czyszczenie danych i tryb prywatny grożą utratą postępu.
 

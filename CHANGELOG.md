@@ -4,8 +4,9 @@
 
 ## 0.9.0-beta.6 · Droga do Krobicy
 
-- W przeglądarce możesz dotrzeć z rynku do Krobicy pieszo lub konno. Nowy odcinek ma 527 m. Przemierzysz go podczas samodzielnego spaceru. Po drodze możesz znaleźć list do Idy.
-- W menu **Mirsk online** wybierzesz sylwetkę, wygląd i kolor ubrania. Na serwerze z obsługą profili nick widać nad postacią i w rozmowie. Na starszym serwerze zostaw pole puste.
+- Z rynku w Mirsku dotrzesz do Krobicy pieszo lub konno. Nowy odcinek ma 527 m. Przemierzysz go podczas samodzielnego spaceru. Po drodze możesz znaleźć list do Idy.
+- W menu **Mirsk online** możesz wpisać nick, wybrać sylwetkę postaci i kolor ubrania. Gracze z wersją beta.6 widzą nicki nad postaciami i na czacie. Jeśli zostawisz pole puste, dostaniesz nazwę „Wędrowiec” z numerem.
+- Wersja beta.6 jest dostępna w przeglądarce, na Windows i na Androidzie. [Pobierz ZIP lub APK](https://rdemb.github.io/atlas-pokolen/#pobieranie).
 - Teren odtworzyliśmy na podstawie modelu wysokościowego GUGiK z 2021 roku i danych BDOT10k z 2025 roku. Nie znamy jeszcze wyglądu wszystkich domów i przepraw z epoki.
 - [Kopia spaceru](https://rdemb.github.io/atlas-pokolen/#kopia) uwzględnia Krobicę, etap doręczania listu, kondycję konia i posiłek. Jeśli masz starszą kopię, pobierz ją ponownie na urządzeniu, na którym grasz.
 
